@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "fecha": "2026-12-02",
+  "descripcion": "Pesos del ranking de barrios. Editables desde la app; los subíndices (0-100) están en ranking.json.",
+  "principal": {
+    "construccion": 0.25,
+    "precio": 0.2,
+    "seguridad": 0.15,
+    "aparcamiento": 0.15,
+    "acceso": 0.15,
+    "vida": 0.1
+  },
+  "vida_resto": {
+    "ruido": 0.45,
+    "servicios": 0.35,
+    "verde": 0.2
+  },
+  "acceso": {
+    "andar_tendillas": 0.5,
+    "coche_ronda": 0.5
+  },
+  "bonus_casa_max": 15,
+  "penalizaciones": {
+    "descripcion": "Puntos que se restan a la nota (piso y casa). Riesgo 0-100 calculado en riesgo_stats.json.",
+    "inundable_max": 20,
+    "suelo_rustico_max": 20,
+    "inundable_formula": "riesgo = 2*%T10 + 1*%(T100-T10) + 0.5*%(T500-T100)",
+    "suelo_rustico_formula": "riesgo = 3*%viviendas en suelo rustico"
+  }
+}

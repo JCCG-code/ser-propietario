@@ -1,0 +1,1316 @@
+{
+ "entradas_ronda": [
+  [
+   37.8545397,
+   -4.7836175
+  ],
+  [
+   37.859405,
+   -4.7906115
+  ],
+  [
+   37.8623552,
+   -4.7942652
+  ],
+  [
+   37.8655125,
+   -4.7997152
+  ],
+  [
+   37.8737613,
+   -4.8038875
+  ],
+  [
+   37.8793365,
+   -4.804748
+  ],
+  [
+   37.8830883,
+   -4.8068999
+  ],
+  [
+   37.8891013,
+   -4.8088243
+  ],
+  [
+   37.8939586,
+   -4.8072228
+  ],
+  [
+   37.8977677,
+   -4.8001415
+  ]
+ ],
+ "lugares": {
+  "San Miguel-Capuchinos": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8867046,
+   "lon": -4.778090274484736,
+   "area_ha": 11.7,
+   "andar_tendillas_min": 4,
+   "andar_tendillas_km": 0.33,
+   "coche_ronda_min": 6.0
+  },
+  "Huerta de Santa Isabel": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.8848435,
+   "lon": -4.803710546238294,
+   "area_ha": 40.1,
+   "andar_tendillas_min": 32,
+   "andar_tendillas_km": 2.4,
+   "coche_ronda_min": 1.5
+  },
+  "El Brillante": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.9152502,
+   "lon": -4.799526407533122,
+   "area_ha": 433.1,
+   "andar_tendillas_min": 55,
+   "andar_tendillas_km": 4.14,
+   "coche_ronda_min": 4.9
+  },
+  "Cañero": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sureste",
+   "lat": 37.8889036,
+   "lon": -4.755215292518753,
+   "area_ha": 35.8,
+   "andar_tendillas_min": 36,
+   "andar_tendillas_km": 2.68,
+   "coche_ronda_min": 7.5
+  },
+  "Sector Sur": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sur",
+   "lat": 37.865946199999996,
+   "lon": -4.779448569457651,
+   "area_ha": 91.9,
+   "andar_tendillas_min": 37,
+   "andar_tendillas_km": 2.76,
+   "coche_ronda_min": 2.1
+  },
+  "Viñuela-Rescatado": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.89003835,
+   "lon": -4.762446635179,
+   "area_ha": 24.8,
+   "andar_tendillas_min": 26,
+   "andar_tendillas_km": 1.93,
+   "coche_ronda_min": 5.3
+  },
+  "San Cayetano": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.894058650000005,
+   "lon": -4.774764931275105,
+   "area_ha": 14.4,
+   "andar_tendillas_min": 19,
+   "andar_tendillas_km": 1.39,
+   "coche_ronda_min": 4.4
+  },
+  "Sagunto": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.8937511,
+   "lon": -4.7603792327949535,
+   "area_ha": 29.7,
+   "andar_tendillas_min": 30,
+   "andar_tendillas_km": 2.23,
+   "coche_ronda_min": 6.2
+  },
+  "San Francisco-Ribera": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.88124085,
+   "lon": -4.773756890531887,
+   "area_ha": 9.1,
+   "andar_tendillas_min": 11,
+   "andar_tendillas_km": 0.84,
+   "coche_ronda_min": 6.2
+  },
+  "Arroyo del Moro": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.888910499999994,
+   "lon": -4.798000484682802,
+   "area_ha": 46.8,
+   "andar_tendillas_min": 27,
+   "andar_tendillas_km": 2.05,
+   "coche_ronda_min": 2.5
+  },
+  "Asomadilla": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.90572605,
+   "lon": -4.782461696646388,
+   "area_ha": 90.3,
+   "andar_tendillas_min": 40,
+   "andar_tendillas_km": 2.96,
+   "coche_ronda_min": 4.7
+  },
+  "Palmeras": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.882791749999996,
+   "lon": -4.820620353696716,
+   "area_ha": 14.7,
+   "andar_tendillas_min": 58,
+   "andar_tendillas_km": 4.34,
+   "coche_ronda_min": 3.0
+  },
+  "Ribera": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8825322,
+   "lon": -4.769094599588417,
+   "area_ha": 13.4,
+   "andar_tendillas_min": 15,
+   "andar_tendillas_km": 1.16,
+   "coche_ronda_min": 7.1
+  },
+  "Cercadilla-Medina Azahara": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.88828545,
+   "lon": -4.7889979535854295,
+   "area_ha": 27.4,
+   "andar_tendillas_min": 16,
+   "andar_tendillas_km": 1.24,
+   "coche_ronda_min": 4.4
+  },
+  "Parque Figueroa": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.8902315,
+   "lon": -4.805610401138595,
+   "area_ha": 30.4,
+   "andar_tendillas_min": 40,
+   "andar_tendillas_km": 2.98,
+   "coche_ronda_min": 1.9
+  },
+  "Huerta de San Rafael": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.89652035,
+   "lon": -4.782779669987973,
+   "area_ha": 25.3,
+   "andar_tendillas_min": 22,
+   "andar_tendillas_km": 1.68,
+   "coche_ronda_min": 3.9
+  },
+  "Cerro de la Golondrina": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8878466,
+   "lon": -4.766265518137704,
+   "area_ha": 18.5,
+   "andar_tendillas_min": 19,
+   "andar_tendillas_km": 1.43,
+   "coche_ronda_min": 6.4
+  },
+  "Catedral": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.87892465,
+   "lon": -4.779977697972846,
+   "area_ha": 27.7,
+   "andar_tendillas_min": 10,
+   "andar_tendillas_km": 0.73,
+   "coche_ronda_min": 4.9
+  },
+  "Huerta de la Reina": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.8933423,
+   "lon": -4.785809664852353,
+   "area_ha": 24.2,
+   "andar_tendillas_min": 18,
+   "andar_tendillas_km": 1.38,
+   "coche_ronda_min": 3.1
+  },
+  "Centro Comercial": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.887953800000005,
+   "lon": -4.783174726174455,
+   "area_ha": 58.3,
+   "andar_tendillas_min": 9,
+   "andar_tendillas_km": 0.68,
+   "coche_ronda_min": 4.2
+  },
+  "Arcángel": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sureste",
+   "lat": 37.879372950000004,
+   "lon": -4.7662087250278296,
+   "area_ha": 28.0,
+   "andar_tendillas_min": 21,
+   "andar_tendillas_km": 1.57,
+   "coche_ronda_min": 4.9
+  },
+  "San Pedro": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8830024,
+   "lon": -4.773709596245213,
+   "area_ha": 13.8,
+   "andar_tendillas_min": 9,
+   "andar_tendillas_km": 0.65,
+   "coche_ronda_min": 6.5
+  },
+  "Vista Alegre": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.87694845,
+   "lon": -4.789865603170858,
+   "area_ha": 32.9,
+   "andar_tendillas_min": 21,
+   "andar_tendillas_km": 1.54,
+   "coche_ronda_min": 2.5
+  },
+  "Miralbaida": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.885574649999995,
+   "lon": -4.8121622739621746,
+   "area_ha": 18.3,
+   "andar_tendillas_min": 45,
+   "andar_tendillas_km": 3.35,
+   "coche_ronda_min": 1.2
+  },
+  "Santa Marina": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8897433,
+   "lon": -4.774271018897293,
+   "area_ha": 17.1,
+   "andar_tendillas_min": 13,
+   "andar_tendillas_km": 0.99,
+   "coche_ronda_min": 5.0
+  },
+  "Polígono Guadalquivir": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sur",
+   "lat": 37.8600744,
+   "lon": -4.780687084095412,
+   "area_ha": 86.5,
+   "andar_tendillas_min": 46,
+   "andar_tendillas_km": 3.45,
+   "coche_ronda_min": 2.1
+  },
+  "Santuario": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sureste",
+   "lat": 37.8826371,
+   "lon": -4.75699491749264,
+   "area_ha": 32.1,
+   "andar_tendillas_min": 30,
+   "andar_tendillas_km": 2.22,
+   "coche_ronda_min": 5.9
+  },
+  "Arruzafilla": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.89509685,
+   "lon": -4.798569667878397,
+   "area_ha": 67.2,
+   "andar_tendillas_min": 34,
+   "andar_tendillas_km": 2.55,
+   "coche_ronda_min": 1.6
+  },
+  "Parque Cruz Conde": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.8657855,
+   "lon": -4.792042172709753,
+   "area_ha": 206.2,
+   "andar_tendillas_min": 43,
+   "andar_tendillas_km": 3.2,
+   "coche_ronda_min": 2.1
+  },
+  "Fuensantilla-Edisol": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.89562335,
+   "lon": -4.765497065770985,
+   "area_ha": 20.6,
+   "andar_tendillas_min": 28,
+   "andar_tendillas_km": 2.1,
+   "coche_ronda_min": 5.2
+  },
+  "Molinos Altas": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8908621,
+   "lon": -4.7785965591528665,
+   "area_ha": 10.9,
+   "andar_tendillas_min": 11,
+   "andar_tendillas_km": 0.8,
+   "coche_ronda_min": 4.8
+  },
+  "Camino de Turruñuelos": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.89712875,
+   "lon": -4.817059540631774,
+   "area_ha": 56.4,
+   "andar_tendillas_min": 55,
+   "andar_tendillas_km": 4.13,
+   "coche_ronda_min": 2.1
+  },
+  "Camping": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.90046545,
+   "lon": -4.784372594963008,
+   "area_ha": 20.5,
+   "andar_tendillas_min": 30,
+   "andar_tendillas_km": 2.27,
+   "coche_ronda_min": 2.9
+  },
+  "Parque Fidiana": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sureste",
+   "lat": 37.8932255,
+   "lon": -4.7511221323028945,
+   "area_ha": 12.7,
+   "andar_tendillas_min": 41,
+   "andar_tendillas_km": 3.1,
+   "coche_ronda_min": 7.2
+  },
+  "Huerta del Rey de Vallellano": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.878883349999995,
+   "lon": -4.784641869301588,
+   "area_ha": 13.6,
+   "andar_tendillas_min": 13,
+   "andar_tendillas_km": 1.0,
+   "coche_ronda_min": 4.3
+  },
+  "Campo de la Verdad-Miraflores": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sur",
+   "lat": 37.87700975,
+   "lon": -4.77359134263582,
+   "area_ha": 21.9,
+   "andar_tendillas_min": 18,
+   "andar_tendillas_km": 1.34,
+   "coche_ronda_min": 3.6
+  },
+  "El Tablero": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.90265815,
+   "lon": -4.794138760944065,
+   "area_ha": 70.9,
+   "andar_tendillas_min": 45,
+   "andar_tendillas_km": 3.39,
+   "coche_ronda_min": 2.7
+  },
+  "Fray Albino": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sur",
+   "lat": 37.8684339,
+   "lon": -4.771834087102796,
+   "area_ha": 87.7,
+   "andar_tendillas_min": 31,
+   "andar_tendillas_km": 2.31,
+   "coche_ronda_min": 3.8
+  },
+  "El Patriarca": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.90430395,
+   "lon": -4.803902268168258,
+   "area_ha": 85.9,
+   "andar_tendillas_min": 54,
+   "andar_tendillas_km": 4.02,
+   "coche_ronda_min": 2.5
+  },
+  "Huerta de la Marquesa": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.88357815,
+   "lon": -4.796065656121078,
+   "area_ha": 11.2,
+   "andar_tendillas_min": 23,
+   "andar_tendillas_km": 1.71,
+   "coche_ronda_min": 2.5
+  },
+  "Santa Rosa": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.896340800000004,
+   "lon": -4.779035190667213,
+   "area_ha": 9.4,
+   "andar_tendillas_min": 22,
+   "andar_tendillas_km": 1.67,
+   "coche_ronda_min": 4.5
+  },
+  "Polígono Poniente": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.87661775,
+   "lon": -4.7990628335977625,
+   "area_ha": 87.2,
+   "andar_tendillas_min": 32,
+   "andar_tendillas_km": 2.42,
+   "coche_ronda_min": 1.5
+  },
+  "San Basilio": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8753014,
+   "lon": -4.783609136573169,
+   "area_ha": 15.5,
+   "andar_tendillas_min": 19,
+   "andar_tendillas_km": 1.4,
+   "coche_ronda_min": 3.8
+  },
+  "San Lorenzo": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.890209549999994,
+   "lon": -4.768789920355589,
+   "area_ha": 23.4,
+   "andar_tendillas_min": 19,
+   "andar_tendillas_km": 1.39,
+   "coche_ronda_min": 5.6
+  },
+  "Ciudad Jardín": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.880857,
+   "lon": -4.789592158893226,
+   "area_ha": 51.2,
+   "andar_tendillas_min": 17,
+   "andar_tendillas_km": 1.26,
+   "coche_ronda_min": 3.0
+  },
+  "San Andrés-San Pablo": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.886837799999995,
+   "lon": -4.772940656730004,
+   "area_ha": 20.2,
+   "andar_tendillas_min": 10,
+   "andar_tendillas_km": 0.73,
+   "coche_ronda_min": 5.6
+  },
+  "La Magdalena": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.885374350000006,
+   "lon": -4.769920598757648,
+   "area_ha": 7.6,
+   "andar_tendillas_min": 15,
+   "andar_tendillas_km": 1.12,
+   "coche_ronda_min": 6.3
+  },
+  "Moreras": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.894044449999996,
+   "lon": -4.791890781563771,
+   "area_ha": 17.9,
+   "andar_tendillas_min": 26,
+   "andar_tendillas_km": 1.96,
+   "coche_ronda_min": 2.1
+  },
+  "Parque Azahara": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.88015385,
+   "lon": -4.81691161889994,
+   "area_ha": 21.6,
+   "andar_tendillas_min": 52,
+   "andar_tendillas_km": 3.89,
+   "coche_ronda_min": 2.0
+  },
+  "Huerta de Santa Isabel Oeste": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.88916945,
+   "lon": -4.8127222878826075,
+   "area_ha": 42.5,
+   "andar_tendillas_min": 50,
+   "andar_tendillas_km": 3.76,
+   "coche_ronda_min": 2.4
+  },
+  "La Trinidad, San Juan y Todos los Santos": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.8824108,
+   "lon": -4.782755657131327,
+   "area_ha": 12.3,
+   "andar_tendillas_min": 7,
+   "andar_tendillas_km": 0.49,
+   "coche_ronda_min": 10.3
+  },
+  "El Naranjo": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.90829840000001,
+   "lon": -4.775803753370317,
+   "area_ha": 56.7,
+   "andar_tendillas_min": 42,
+   "andar_tendillas_km": 3.18,
+   "coche_ronda_min": 6.3
+  },
+  "Ollerías": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.892838350000005,
+   "lon": -4.771763003957942,
+   "area_ha": 12.9,
+   "andar_tendillas_min": 19,
+   "andar_tendillas_km": 1.41,
+   "coche_ronda_min": 4.2
+  },
+  "Fátima": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.89954585,
+   "lon": -4.758183266674687,
+   "area_ha": 86.0,
+   "andar_tendillas_min": 40,
+   "andar_tendillas_km": 3.02,
+   "coche_ronda_min": 5.8
+  },
+  "San Rafael de la Albaida": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.89699745,
+   "lon": -4.808303711679569,
+   "area_ha": 19.0,
+   "andar_tendillas_min": 47,
+   "andar_tendillas_km": 3.5,
+   "coche_ronda_min": 1.5
+  },
+  "Las Margaritas": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Centro",
+   "lat": 37.890771,
+   "lon": -4.791911024103771,
+   "area_ha": 40.6,
+   "andar_tendillas_min": 22,
+   "andar_tendillas_km": 1.69,
+   "coche_ronda_min": 2.4
+  },
+  "El Salvador y la Compañía": {
+   "tipo": "barrio",
+   "distrito": "Distrito Centro",
+   "lat": 37.88355555,
+   "lon": -4.777431209619345,
+   "area_ha": 7.4,
+   "andar_tendillas_min": 4,
+   "andar_tendillas_km": 0.26,
+   "coche_ronda_min": 5.3
+  },
+  "Levante": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.89380195,
+   "lon": -4.754201968092806,
+   "area_ha": 21.3,
+   "andar_tendillas_min": 36,
+   "andar_tendillas_km": 2.72,
+   "coche_ronda_min": 6.4
+  },
+  "Valdeolleros": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.897665,
+   "lon": -4.774602259643913,
+   "area_ha": 36.0,
+   "andar_tendillas_min": 27,
+   "andar_tendillas_km": 2.0,
+   "coche_ronda_min": 4.5
+  },
+  "Electromecánicas": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Norte",
+   "lat": 37.88255675,
+   "lon": -4.812738159278369,
+   "area_ha": 41.1,
+   "andar_tendillas_min": 50,
+   "andar_tendillas_km": 3.71,
+   "coche_ronda_min": 2.1
+  },
+  "Zumbacón-Gavilán": {
+   "tipo": "barrio",
+   "distrito": "Distrito Levante",
+   "lat": 37.8957043,
+   "lon": -4.769924600076084,
+   "area_ha": 15.4,
+   "andar_tendillas_min": 25,
+   "andar_tendillas_km": 1.87,
+   "coche_ronda_min": 4.5
+  },
+  "Olivos Borrachos": {
+   "tipo": "barrio",
+   "distrito": "Distrito Poniente Sur",
+   "lat": 37.8831943,
+   "lon": -4.799858795026499,
+   "area_ha": 13.1,
+   "andar_tendillas_min": 28,
+   "andar_tendillas_km": 2.13,
+   "coche_ronda_min": 2.1
+  },
+  "El Arenal": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8745999,
+   "lon": -4.7531902,
+   "area_ha": null,
+   "andar_tendillas_min": 39,
+   "andar_tendillas_km": 2.95,
+   "coche_ronda_min": 6.2
+  },
+  "Los Morales": {
+   "tipo": "barrio",
+   "distrito": "Distrito Norte Sierra",
+   "lat": 37.929665850000006,
+   "lon": -4.8071793589092735,
+   "area_ha": 43.5,
+   "andar_tendillas_min": 83,
+   "andar_tendillas_km": 6.2,
+   "coche_ronda_min": 8.0
+  },
+  "Polígono de la Fuensanta": {
+   "tipo": "barrio",
+   "distrito": "Distrito Sureste",
+   "lat": 37.88584605,
+   "lon": -4.760739672066666,
+   "area_ha": 52.0,
+   "andar_tendillas_min": 26,
+   "andar_tendillas_km": 1.96,
+   "coche_ronda_min": 5.8
+  },
+  "Prágdena": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8104389,
+   "lon": -4.4620088,
+   "area_ha": null,
+   "andar_tendillas_min": 494,
+   "andar_tendillas_km": 37.05,
+   "coche_ronda_min": 45.6
+  },
+  "El Negrete": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9285143,
+   "lon": -4.8314512,
+   "area_ha": null,
+   "andar_tendillas_min": 113,
+   "andar_tendillas_km": 8.44,
+   "coche_ronda_min": 15.9
+  },
+  "La Barquera": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8514176,
+   "lon": -4.8791177,
+   "area_ha": null,
+   "andar_tendillas_min": 151,
+   "andar_tendillas_km": 11.32,
+   "coche_ronda_min": 10.3
+  },
+  "Los Cansinos": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9094303,
+   "lon": -4.6210646,
+   "area_ha": null,
+   "andar_tendillas_min": 309,
+   "andar_tendillas_km": 23.19,
+   "coche_ronda_min": 20.0
+  },
+  "Cerro Muriano": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 38.0027632,
+   "lon": -4.7694687,
+   "area_ha": null,
+   "andar_tendillas_min": 213,
+   "andar_tendillas_km": 15.97,
+   "coche_ronda_min": 19.0
+  },
+  "Santa María de Trassierra": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9288388,
+   "lon": -4.9026371,
+   "area_ha": null,
+   "andar_tendillas_min": 184,
+   "andar_tendillas_km": 14.27,
+   "coche_ronda_min": 20.4
+  },
+  "Alcolea": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9324259,
+   "lon": -4.6699076,
+   "area_ha": null,
+   "andar_tendillas_min": 217,
+   "andar_tendillas_km": 16.27,
+   "coche_ronda_min": 14.9
+  },
+  "Barriada del Ángel": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.925328,
+   "lon": -4.6551911,
+   "area_ha": null,
+   "andar_tendillas_min": 284,
+   "andar_tendillas_km": 21.29,
+   "coche_ronda_min": 17.6
+  },
+  "Peñatejada": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9224939,
+   "lon": -4.7580664,
+   "area_ha": null,
+   "andar_tendillas_min": 77,
+   "andar_tendillas_km": 5.74,
+   "coche_ronda_min": 9.6
+  },
+  "Torreblanca": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9256303,
+   "lon": -4.7609473,
+   "area_ha": null,
+   "andar_tendillas_min": 82,
+   "andar_tendillas_km": 6.16,
+   "coche_ronda_min": 9.4
+  },
+  "Encinarejo de Córdoba": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8327349,
+   "lon": -4.9273173,
+   "area_ha": null,
+   "andar_tendillas_min": 225,
+   "andar_tendillas_km": 16.85,
+   "coche_ronda_min": 17.4
+  },
+  "Veredón de los Frailes": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8408025,
+   "lon": -4.9323212,
+   "area_ha": null,
+   "andar_tendillas_min": 219,
+   "andar_tendillas_km": 16.42,
+   "coche_ronda_min": 14.7
+  },
+  "Villarubia": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8474767,
+   "lon": -4.9142024,
+   "area_ha": null,
+   "andar_tendillas_min": 196,
+   "andar_tendillas_km": 14.72,
+   "coche_ronda_min": 14.0
+  },
+  "Vereda Real Soriana": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.856643,
+   "lon": -4.8982273,
+   "area_ha": null,
+   "andar_tendillas_min": 157,
+   "andar_tendillas_km": 11.74,
+   "coche_ronda_min": 10.7
+  },
+  "Majaneque": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8379544,
+   "lon": -4.8825919,
+   "area_ha": null,
+   "andar_tendillas_min": 171,
+   "andar_tendillas_km": 12.85,
+   "coche_ronda_min": 12.2
+  },
+  "La Golondrina": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.851199,
+   "lon": -4.8654117,
+   "area_ha": null,
+   "andar_tendillas_min": 142,
+   "andar_tendillas_km": 10.66,
+   "coche_ronda_min": 8.7
+  },
+  "Aguilarejo Alto y Bajo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8614294,
+   "lon": -4.8811421,
+   "area_ha": null,
+   "andar_tendillas_min": 139,
+   "andar_tendillas_km": 10.42,
+   "coche_ronda_min": 9.9
+  },
+  "La Gorgoja": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8692447,
+   "lon": -4.885105,
+   "area_ha": null,
+   "andar_tendillas_min": 147,
+   "andar_tendillas_km": 11.01,
+   "coche_ronda_min": 11.9
+  },
+  "Moroqui": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8766561,
+   "lon": -4.8873382,
+   "area_ha": null,
+   "andar_tendillas_min": 148,
+   "andar_tendillas_km": 11.13,
+   "coche_ronda_min": 15.3
+  },
+  "Fontanar de Quintos": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8420233,
+   "lon": -4.855742,
+   "area_ha": null,
+   "andar_tendillas_min": 147,
+   "andar_tendillas_km": 11.03,
+   "coche_ronda_min": 8.6
+  },
+  "Cañuelo Bajo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8454983,
+   "lon": -4.8284208,
+   "area_ha": null,
+   "andar_tendillas_min": 119,
+   "andar_tendillas_km": 8.91,
+   "coche_ronda_min": 7.4
+  },
+  "El Alcaide": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8594408,
+   "lon": -4.8198083,
+   "area_ha": null,
+   "andar_tendillas_min": 66,
+   "andar_tendillas_km": 4.99,
+   "coche_ronda_min": 3.3
+  },
+  "Santa Clara": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.851056,
+   "lon": -4.8358601,
+   "area_ha": null,
+   "andar_tendillas_min": 204,
+   "andar_tendillas_km": 15.32,
+   "coche_ronda_min": 4.4
+  },
+  "Llanos del Castillo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8563453,
+   "lon": -4.8457464,
+   "area_ha": null,
+   "andar_tendillas_min": 124,
+   "andar_tendillas_km": 9.3,
+   "coche_ronda_min": 5.5
+  },
+  "Terrenos del Castillo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8559092,
+   "lon": -4.8336688,
+   "area_ha": null,
+   "andar_tendillas_min": 146,
+   "andar_tendillas_km": 10.97,
+   "coche_ronda_min": 5.3
+  },
+  "El Higuerón": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.86998,
+   "lon": -4.8585526,
+   "area_ha": null,
+   "andar_tendillas_min": 111,
+   "andar_tendillas_km": 8.33,
+   "coche_ronda_min": 7.8
+  },
+  "Veredón de los Pinos": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8676655,
+   "lon": -4.8333177,
+   "area_ha": null,
+   "andar_tendillas_min": 84,
+   "andar_tendillas_km": 6.32,
+   "coche_ronda_min": 7.0
+  },
+  "Casilla del Aire": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9033808,
+   "lon": -4.8451891,
+   "area_ha": null,
+   "andar_tendillas_min": 93,
+   "andar_tendillas_km": 7.0,
+   "coche_ronda_min": 7.1
+  },
+  "La Gitana": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8989065,
+   "lon": -4.8525353,
+   "area_ha": null,
+   "andar_tendillas_min": 96,
+   "andar_tendillas_km": 7.68,
+   "coche_ronda_min": 9.4
+  },
+  "El Hornillo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8976141,
+   "lon": -4.8814699,
+   "area_ha": null,
+   "andar_tendillas_min": 140,
+   "andar_tendillas_km": 10.92,
+   "coche_ronda_min": 14.4
+  },
+  "Torrehoria": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9108378,
+   "lon": -4.8770946,
+   "area_ha": null,
+   "andar_tendillas_min": 150,
+   "andar_tendillas_km": 11.7,
+   "coche_ronda_min": 16.5
+  },
+  "El Jardinito": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9258236,
+   "lon": -4.8625223,
+   "area_ha": null,
+   "andar_tendillas_min": 155,
+   "andar_tendillas_km": 11.61,
+   "coche_ronda_min": 24.2
+  },
+  "Campo Alegre": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9255368,
+   "lon": -4.89175,
+   "area_ha": null,
+   "andar_tendillas_min": 171,
+   "andar_tendillas_km": 13.28,
+   "coche_ronda_min": 21.3
+  },
+  "La Caballera": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9375167,
+   "lon": -4.9038816,
+   "area_ha": null,
+   "andar_tendillas_min": 220,
+   "andar_tendillas_km": 16.5,
+   "coche_ronda_min": 27.0
+  },
+  "El Salado": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9180653,
+   "lon": -4.9006086,
+   "area_ha": null,
+   "andar_tendillas_min": 173,
+   "andar_tendillas_km": 13.42,
+   "coche_ronda_min": 20.1
+  },
+  "El Puerto": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9429649,
+   "lon": -4.9257726,
+   "area_ha": null,
+   "andar_tendillas_min": 225,
+   "andar_tendillas_km": 17.34,
+   "coche_ronda_min": 24.9
+  },
+  "Brimz": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 38.0082659,
+   "lon": -4.7927033,
+   "area_ha": null,
+   "andar_tendillas_min": 247,
+   "andar_tendillas_km": 18.51,
+   "coche_ronda_min": 19.3
+  },
+  "Urbanización Las Solanas del Pilar": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9703808,
+   "lon": -4.8766606,
+   "area_ha": null,
+   "andar_tendillas_min": 220,
+   "andar_tendillas_km": 16.51,
+   "coche_ronda_min": 31.1
+  },
+  "Las Jaras": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9694201,
+   "lon": -4.8426311,
+   "area_ha": null,
+   "andar_tendillas_min": 170,
+   "andar_tendillas_km": 12.75,
+   "coche_ronda_min": 22.2
+  },
+  "Guardentera": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9426995,
+   "lon": -4.8467265,
+   "area_ha": null,
+   "andar_tendillas_min": 138,
+   "andar_tendillas_km": 10.37,
+   "coche_ronda_min": 18.9
+  },
+  "El Melgarejo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9335493,
+   "lon": -4.8382464,
+   "area_ha": null,
+   "andar_tendillas_min": 126,
+   "andar_tendillas_km": 9.47,
+   "coche_ronda_min": 18.1
+  },
+  "Huerta de la Cruz": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9407622,
+   "lon": -4.8264988,
+   "area_ha": null,
+   "andar_tendillas_min": 112,
+   "andar_tendillas_km": 8.42,
+   "coche_ronda_min": 14.1
+  },
+  "La Matriz": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9535023,
+   "lon": -4.8241297,
+   "area_ha": null,
+   "andar_tendillas_min": 148,
+   "andar_tendillas_km": 11.13,
+   "coche_ronda_min": 16.2
+  },
+  "Santo Domingo": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.947786,
+   "lon": -4.8130177,
+   "area_ha": null,
+   "andar_tendillas_min": 110,
+   "andar_tendillas_km": 8.56,
+   "coche_ronda_min": 17.1
+  },
+  "Campiñuela Baja": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9069637,
+   "lon": -4.7412567,
+   "area_ha": null,
+   "andar_tendillas_min": 63,
+   "andar_tendillas_km": 4.73,
+   "coche_ronda_min": 8.7
+  },
+  "Universidad Laboral": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9123825,
+   "lon": -4.7235309,
+   "area_ha": null,
+   "andar_tendillas_min": 87,
+   "andar_tendillas_km": 6.53,
+   "coche_ronda_min": 11.3
+  },
+  "Las Corralijas": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9375022,
+   "lon": -4.7585433,
+   "area_ha": null,
+   "andar_tendillas_min": 107,
+   "andar_tendillas_km": 7.99,
+   "coche_ronda_min": 10.9
+  },
+  "Montón de Tierra": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.922243,
+   "lon": -4.7008983,
+   "area_ha": null,
+   "andar_tendillas_min": 165,
+   "andar_tendillas_km": 12.38,
+   "coche_ronda_min": 12.4
+  },
+  "Porrillas": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9353125,
+   "lon": -4.6840511,
+   "area_ha": null,
+   "andar_tendillas_min": 206,
+   "andar_tendillas_km": 15.41,
+   "coche_ronda_min": 14.8
+  },
+  "Hospital Psiquiátrico": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9399435,
+   "lon": -4.6845229,
+   "area_ha": null,
+   "andar_tendillas_min": 199,
+   "andar_tendillas_km": 14.89,
+   "coche_ronda_min": 15.7
+  },
+  "Urbanización Encinares de Alcolea": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9462387,
+   "lon": -4.6807132,
+   "area_ha": null,
+   "andar_tendillas_min": 216,
+   "andar_tendillas_km": 16.22,
+   "coche_ronda_min": 17.7
+  },
+  "Urbanización El Sol": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9435193,
+   "lon": -4.6736388,
+   "area_ha": null,
+   "andar_tendillas_min": 220,
+   "andar_tendillas_km": 16.52,
+   "coche_ronda_min": 17.4
+  },
+  "Las Quemadas": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8908563,
+   "lon": -4.7065458,
+   "area_ha": null,
+   "andar_tendillas_min": 103,
+   "andar_tendillas_km": 7.74,
+   "coche_ronda_min": 13.0
+  },
+  "Las Quemadillas": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9012889,
+   "lon": -4.7214417,
+   "area_ha": null,
+   "andar_tendillas_min": 83,
+   "andar_tendillas_km": 6.2,
+   "coche_ronda_min": 11.3
+  },
+  "Camino Lope García": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8828884,
+   "lon": -4.747792,
+   "area_ha": null,
+   "andar_tendillas_min": 42,
+   "andar_tendillas_km": 3.16,
+   "coche_ronda_min": 8.7
+  },
+  "Camino Carbonell": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8792556,
+   "lon": -4.7471426,
+   "area_ha": null,
+   "andar_tendillas_min": 45,
+   "andar_tendillas_km": 3.41,
+   "coche_ronda_min": 8.4
+  },
+  "San Cristóbal": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9420066,
+   "lon": -4.8198153,
+   "area_ha": null,
+   "andar_tendillas_min": 122,
+   "andar_tendillas_km": 9.13,
+   "coche_ronda_min": 15.6
+  },
+  "Las Pitas": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.9578618,
+   "lon": -4.7480039,
+   "area_ha": null,
+   "andar_tendillas_min": 146,
+   "andar_tendillas_km": 10.95,
+   "coche_ronda_min": 25.4
+  },
+  "Pedroches": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.915401,
+   "lon": -4.7686129,
+   "area_ha": null,
+   "andar_tendillas_min": 61,
+   "andar_tendillas_km": 4.4,
+   "coche_ronda_min": 13.2
+  },
+  "Atalayuela": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.7864666,
+   "lon": -4.7007716,
+   "area_ha": null,
+   "andar_tendillas_min": 326,
+   "andar_tendillas_km": 23.31,
+   "coche_ronda_min": 12.7
+  },
+  "Santa Cruz": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.7349085,
+   "lon": -4.6338745,
+   "area_ha": null,
+   "andar_tendillas_min": 362,
+   "andar_tendillas_km": 27.11,
+   "coche_ronda_min": 18.0
+  },
+  "Cortijo del Rubio": {
+   "tipo": "pedania/urbanizacion",
+   "distrito": "",
+   "lat": 37.8400098,
+   "lon": -4.6173915,
+   "area_ha": null,
+   "andar_tendillas_min": 268,
+   "andar_tendillas_km": 20.09,
+   "coche_ronda_min": 31.3
+  }
+ }
+}

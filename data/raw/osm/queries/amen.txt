@@ -1,0 +1,2 @@
+[out:json][timeout:240];rel["ine:municipio"="14021"];map_to_area->.c;
+(nwr(area.c)["shop"~"supermarket|convenience"];nwr(area.c)["amenity"~"pharmacy|clinic|doctors|hospital|veterinary|bar|pub|nightclub|school|marketplace"];nwr(area.c)["leisure"~"park|garden|playground"];nwr(area.c)["landuse"~"grass|recreation_ground"];);out tags center;

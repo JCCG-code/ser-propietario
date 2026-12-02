@@ -1,0 +1,20 @@
+# Claude Code
+.claude/progreso/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+*.log
+.env
+.env.*
+!.env.example

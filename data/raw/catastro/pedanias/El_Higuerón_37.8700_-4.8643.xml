@@ -1,0 +1,1478 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--Edificios de la D.G. del Catastro.-->
+<gml:FeatureCollection gml:id="ES.SDGC.BU"  xmlns:ad="urn:x-inspire:specification:gmlas:Addresses:3.0" xmlns:base="urn:x-inspire:specification:gmlas:BaseTypes:3.2" xmlns:bu-base="http://inspire.jrc.ec.europa.eu/schemas/bu-base/3.0" xmlns:bu-core2d="http://inspire.jrc.ec.europa.eu/schemas/bu-core2d/2.0" xmlns:bu-ext2d="http://inspire.jrc.ec.europa.eu/schemas/bu-ext2d/2.0" xmlns:cp="urn:x-inspire:specification:gmlas:CadastralParcels:3.0" xmlns:el-bas="http://inspire.jrc.ec.europa.eu/schemas/el-bas/2.0" xmlns:el-cov="http://inspire.jrc.ec.europa.eu/schemas/el-cov/2.0" xmlns:el-tin="http://inspire.jrc.ec.europa.eu/schemas/el-tin/2.0" xmlns:el-vec="http://inspire.jrc.ec.europa.eu/schemas/el-vec/2.0" xmlns:gco="http://www.isotc211.org/2005/gco" xmlns:gmd="http://www.isotc211.org/2005/gmd" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:gmlcov="http://www.opengis.net/gmlcov/1.0" xmlns:gn="urn:x-inspire:specification:gmlas:GeographicalNames:3.0" xmlns:gsr="http://www.isotc211.org/2005/gsr" xmlns:gss="http://www.isotc211.org/2005/gss" xmlns:gts="http://www.isotc211.org/2005/gts" xmlns:swe="http://www.opengis.net/swe/2.0" xmlns:xlink="http://www.w3.org/1999/xlink"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://inspire.jrc.ec.europa.eu/schemas/bu-ext2d/2.0 https://ovc.catastro.meh.es/OVCServWeb/Esquemas/GML/inspire.ec.europa.eu/draft-schemas/bu-ext2d/2.0/BuildingExtended2D.xsd">
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.14900A10100011">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.873214 -4.859502</gml:lowerCorner>
+         <gml:upperCorner>37.873607 -4.858454</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2019-10-10T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1996-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1996-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=14900A1&rc2=0100011]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>14900A10100011</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>14900A10100011</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=14900A10100011&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=14900A10100011&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.14900A10100011" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="9">37.873529 -4.858717 37.873444 -4.858677 37.873362 -4.858958 37.873314 -4.858939 37.873301 -4.858991 37.873347 -4.859009 37.873214 -4.859463 37.873299 -4.859502 37.873529 -4.858717</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.873558 -4.858579 37.873592 -4.858597 37.873607 -4.858551 37.873572 -4.858534 37.873558 -4.858579</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.873478 -4.858542 37.873543 -4.858572 37.873568 -4.858485 37.873503 -4.858454 37.873478 -4.858542</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>4_2_retail</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>0</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=14900A10100011</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">1071</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.14900A10100028">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.863517 -4.864246</gml:lowerCorner>
+         <gml:upperCorner>37.866164 -4.862748</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-09-07T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1975-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1975-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=14900A1&rc2=0100028]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>14900A10100028</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>14900A10100028</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=14900A10100028&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=14900A10100028&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.14900A10100028" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.86454 -4.864246 37.864539 -4.864199 37.864523 -4.8642 37.864523 -4.864245 37.86454 -4.864246</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.863517 -4.863826 37.86415 -4.864176 37.864167 -4.864137 37.863531 -4.863784 37.863517 -4.863826</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866164 -4.863862 37.866124 -4.863856 37.866114 -4.863968 37.866152 -4.863974 37.866164 -4.863862</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866081 -4.863901 37.866087 -4.863853 37.86606 -4.863847 37.866054 -4.863894 37.866081 -4.863901</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866124 -4.863813 37.866124 -4.863783 37.866099 -4.863782 37.866098 -4.863813 37.866124 -4.863813</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.864098 -4.863596 37.864264 -4.86368 37.864312 -4.863542 37.864146 -4.863454 37.864098 -4.863596</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.863794 -4.863441 37.863928 -4.863507 37.863977 -4.863368 37.863845 -4.863299 37.863794 -4.863441</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.865236 -4.86279 37.865239 -4.862758 37.865178 -4.862748 37.865175 -4.862779 37.865236 -4.86279</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>2_agriculture</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>1</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>0</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=14900A10100028</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">764</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6331301UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.863746 -4.863948</gml:lowerCorner>
+         <gml:upperCorner>37.871011 -4.860831</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2007-02-20T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>ruin</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1978-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1978-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6331301&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6331301UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6331301UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6331301UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6331301UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6331301UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.87015 -4.86394 37.870185 -4.863948 37.87019 -4.863912 37.870156 -4.863904 37.87015 -4.86394</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="7">37.87004 -4.86389 37.870081 -4.8639 37.870097 -4.863904 37.870106 -4.863845 37.870012 -4.863823 37.870004 -4.863881 37.87004 -4.86389</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870251 -4.863702 37.87038 -4.863403 37.870302 -4.863349 37.870172 -4.863648 37.870251 -4.863702</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="11">37.869082 -4.863458 37.869771 -4.863628 37.869807 -4.863395 37.869628 -4.863351 37.869585 -4.86334 37.869277 -4.863264 37.869005 -4.863197 37.868971 -4.863418 37.868969 -4.86343 37.868988 -4.863435 37.869082 -4.863458</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.869954 -4.863629 37.869972 -4.863511 37.869949 -4.863506 37.869932 -4.863628 37.869954 -4.863629</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="10">37.867698 -4.863339 37.867894 -4.863388 37.868314 -4.863492 37.868591 -4.86356 37.868593 -4.863547 37.868605 -4.863471 37.868327 -4.8634 37.867895 -4.86329 37.867713 -4.863244 37.867698 -4.863339</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="7">37.870109 -4.863573 37.870135 -4.863591 37.870506 -4.862732 37.870472 -4.86271 37.870467 -4.862706 37.870095 -4.863563 37.870109 -4.863573</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="29">37.868904 -4.86329 37.868924 -4.863295 37.868932 -4.863244 37.868959 -4.86307 37.868934 -4.863064 37.868937 -4.863045 37.868965 -4.862862 37.868983 -4.862867 37.869007 -4.862716 37.868994 -4.862713 37.869025 -4.86251 37.869025 -4.862509 37.869048 -4.862515 37.869055 -4.862472 37.869058 -4.862452 37.869065 -4.862405 37.86904 -4.862398 37.869067 -4.862224 37.86899 -4.862205 37.868965 -4.862199 37.868885 -4.862179 37.868712 -4.863297 37.868685 -4.863291 37.86866 -4.863466 37.868895 -4.863524 37.868914 -4.863403 37.868922 -4.86335 37.868895 -4.863344 37.868904 -4.86329</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="10">37.867897 -4.863166 37.868616 -4.863344 37.868629 -4.863259 37.868652 -4.863111 37.868473 -4.863067 37.867901 -4.862926 37.867852 -4.862914 37.867818 -4.863134 37.867816 -4.863147 37.867897 -4.863166</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="38">37.87053 -4.863286 37.870534 -4.863286 37.870538 -4.863285 37.870542 -4.863283 37.870545 -4.863281 37.870548 -4.863277 37.870551 -4.863274 37.870553 -4.863269 37.870554 -4.863264 37.870555 -4.863259 37.870555 -4.863254 37.870554 -4.863249 37.870553 -4.863244 37.870551 -4.86324 37.870548 -4.863236 37.870545 -4.863233 37.870542 -4.86323 37.870538 -4.863229 37.870534 -4.863228 37.87053 -4.863228 37.870526 -4.863228 37.870522 -4.86323 37.870519 -4.863232 37.870515 -4.863236 37.870513 -4.863239 37.870511 -4.863244 37.870509 -4.863248 37.870508 -4.863253 37.870508 -4.863258 37.870509 -4.863263 37.87051 -4.863268 37.870512 -4.863273 37.870514 -4.863277 37.870499 -4.863288 37.870499 -4.86331 37.870516 -4.863321 37.87053 -4.86331 37.87053 -4.863286</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="14">37.869059 -4.862858 37.869055 -4.862884 37.869026 -4.863067 37.869022 -4.863091 37.869294 -4.863159 37.869822 -4.86329 37.869859 -4.863056 37.869686 -4.863013 37.869636 -4.863001 37.869281 -4.862913 37.869236 -4.862902 37.86918 -4.862888 37.869124 -4.862874 37.869059 -4.862858</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870427 -4.863257 37.870438 -4.863231 37.870416 -4.863217 37.870405 -4.863243 37.870427 -4.863257</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.87064 -4.862801 37.870562 -4.862746 37.870431 -4.863046 37.87051 -4.863101 37.87064 -4.862801</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="18">37.867708 -4.862765 37.867744 -4.862535 37.86776 -4.862432 37.867785 -4.86227 37.86781 -4.86211 37.8675 -4.862033 37.867409 -4.86201 37.867062 -4.861924 37.867066 -4.861898 37.867016 -4.861886 37.867012 -4.861911 37.866987 -4.862068 37.866961 -4.862237 37.866945 -4.862338 37.86691 -4.862568 37.866874 -4.862796 37.867672 -4.862994 37.867708 -4.862765</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="16">37.868626 -4.862994 37.868667 -4.863004 37.86868 -4.862921 37.86869 -4.862853 37.868702 -4.862773 37.868691 -4.86277 37.868693 -4.862761 37.868659 -4.862753 37.868657 -4.862764 37.868578 -4.862742 37.868573 -4.86274 37.867906 -4.862575 37.867871 -4.862808 37.867903 -4.862816 37.868499 -4.862965 37.868626 -4.862994</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="10">37.869142 -4.86277 37.869876 -4.862953 37.869889 -4.862869 37.869912 -4.862719 37.869733 -4.862674 37.86969 -4.862664 37.869259 -4.862556 37.869113 -4.86252 37.869076 -4.862754 37.869142 -4.86277</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="51">37.863754 -4.86231 37.863746 -4.862341 37.865374 -4.862753 37.865652 -4.862823 37.865653 -4.862812 37.865416 -4.862748 37.865378 -4.862737 37.865128 -4.862666 37.865119 -4.862664 37.865108 -4.862661 37.864831 -4.862588 37.864821 -4.862585 37.864811 -4.862582 37.864515 -4.86251 37.864509 -4.862509 37.864497 -4.862505 37.864483 -4.862502 37.864205 -4.86243 37.864193 -4.862427 37.864182 -4.862425 37.864169 -4.862423 37.864101 -4.862408 37.864095 -4.862407 37.864083 -4.862404 37.864072 -4.862401 37.864062 -4.862397 37.864031 -4.862389 37.864025 -4.862388 37.864014 -4.862386 37.864004 -4.862383 37.863976 -4.862375 37.863969 -4.862373 37.863958 -4.86237 37.863948 -4.862367 37.863927 -4.862362 37.863915 -4.862359 37.863902 -4.862356 37.863882 -4.862351 37.863874 -4.862348 37.863864 -4.862345 37.863853 -4.862342 37.863828 -4.862335 37.863816 -4.862331 37.863808 -4.862328 37.863794 -4.862324 37.863789 -4.862322 37.86378 -4.86232 37.863773 -4.862317 37.863765 -4.862314 37.863759 -4.862312 37.863754 -4.86231</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866616 -4.862819 37.86662 -4.862794 37.866591 -4.862787 37.866588 -4.86281 37.866616 -4.862819</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.869059 -4.862858 37.86906 -4.862854 37.86906 -4.862854 37.869059 -4.862856 37.869059 -4.862857 37.869059 -4.862858</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="10">37.865791 -4.861182 37.865614 -4.861139 37.865434 -4.861095 37.865221 -4.862493 37.8654 -4.862537 37.865577 -4.86258 37.865804 -4.862634 37.866004 -4.861322 37.866017 -4.861236 37.865791 -4.861182</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="8">37.868589 -4.862634 37.868722 -4.862666 37.868732 -4.862595 37.868744 -4.862515 37.868757 -4.862435 37.867958 -4.862236 37.867922 -4.86247 37.868589 -4.862634</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="31">37.866187 -4.862518 37.866184 -4.862518 37.866181 -4.86252 37.866178 -4.862521 37.866176 -4.862524 37.866174 -4.862527 37.866173 -4.862531 37.866172 -4.862534 37.866172 -4.862538 37.866172 -4.862542 37.866174 -4.862546 37.866175 -4.862549 37.866178 -4.862551 37.86618 -4.862553 37.866183 -4.862555 37.866186 -4.862555 37.866189 -4.862555 37.866192 -4.862554 37.866195 -4.862552 37.866197 -4.862549 37.866199 -4.862546 37.8662 -4.862543 37.866201 -4.862539 37.866201 -4.862535 37.8662 -4.862531 37.866199 -4.862528 37.866198 -4.862525 37.866195 -4.862522 37.866193 -4.86252 37.86619 -4.862519 37.866187 -4.862518</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="8">37.869342 -4.862228 37.869164 -4.862184 37.869128 -4.862417 37.869927 -4.862614 37.869963 -4.862381 37.869742 -4.862327 37.869387 -4.862239 37.869342 -4.862228</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866665 -4.862506 37.866668 -4.862482 37.86664 -4.862474 37.866637 -4.862497 37.866665 -4.862506</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870517 -4.862485 37.870512 -4.862516 37.870591 -4.862537 37.870596 -4.862505 37.870517 -4.862485</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.871011 -4.862309 37.870944 -4.862293 37.870859 -4.862493 37.870923 -4.862513 37.870947 -4.862459 37.871011 -4.862309</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870591 -4.862489 37.870597 -4.862451 37.870466 -4.862418 37.87046 -4.862455 37.870591 -4.862489</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870637 -4.862452 37.870642 -4.862417 37.8705 -4.862384 37.870494 -4.862418 37.870637 -4.862452</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="9">37.867973 -4.862132 37.868773 -4.862329 37.868785 -4.862247 37.868796 -4.862176 37.868808 -4.862097 37.86863 -4.862053 37.868586 -4.862041 37.868009 -4.861897 37.867973 -4.862132</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="10">37.866701 -4.861735 37.866706 -4.861702 37.866651 -4.861689 37.866646 -4.861722 37.866626 -4.861855 37.866766 -4.861889 37.866723 -4.862176 37.866838 -4.862204 37.866902 -4.861783 37.866701 -4.861735</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="18">37.870013 -4.862075 37.870058 -4.861784 37.86899 -4.861522 37.868946 -4.861811 37.868845 -4.861786 37.868455 -4.861691 37.868055 -4.861592 37.868038 -4.861705 37.868437 -4.861803 37.868827 -4.861899 37.869075 -4.86196 37.869215 -4.861994 37.869242 -4.862001 37.869464 -4.862055 37.869569 -4.862081 37.869606 -4.86209 37.869996 -4.862186 37.870013 -4.862075</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="47">37.867794 -4.862008 37.867789 -4.862008 37.867784 -4.862009 37.867779 -4.862011 37.867775 -4.862014 37.867771 -4.862017 37.867767 -4.862021 37.867764 -4.862026 37.867761 -4.862031 37.867759 -4.862037 37.867758 -4.862043 37.867757 -4.862049 37.867757 -4.862055 37.867758 -4.862061 37.867759 -4.862067 37.867761 -4.862073 37.867763 -4.862078 37.867766 -4.862083 37.86777 -4.862088 37.867774 -4.862091 37.867778 -4.862094 37.867783 -4.862096 37.867787 -4.862098 37.867792 -4.862098 37.867797 -4.862098 37.867802 -4.862097 37.867807 -4.862095 37.867811 -4.862092 37.867815 -4.862089 37.867819 -4.862085 37.867822 -4.86208 37.867825 -4.862075 37.867827 -4.862069 37.867828 -4.862063 37.867829 -4.862057 37.867829 -4.862051 37.867828 -4.862045 37.867827 -4.862039 37.867825 -4.862033 37.867823 -4.862027 37.86782 -4.862023 37.867816 -4.862018 37.867812 -4.862015 37.867808 -4.862012 37.867803 -4.862009 37.867799 -4.862008 37.867794 -4.862008</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866724 -4.86206 37.866734 -4.861998 37.866709 -4.861993 37.866698 -4.862054 37.866724 -4.86206</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="45">37.867718 -4.861992 37.867713 -4.861992 37.867708 -4.861993 37.867703 -4.861995 37.867698 -4.861998 37.867694 -4.862002 37.867691 -4.862006 37.867688 -4.862011 37.867685 -4.862017 37.867683 -4.862023 37.867682 -4.862029 37.867682 -4.862035 37.867682 -4.862041 37.867683 -4.862048 37.867685 -4.862054 37.867687 -4.862059 37.86769 -4.862064 37.867693 -4.862069 37.867697 -4.862073 37.867702 -4.862076 37.867706 -4.862078 37.867711 -4.86208 37.867716 -4.86208 37.867721 -4.86208 37.867726 -4.862079 37.867731 -4.862077 37.867735 -4.862074 37.867739 -4.86207 37.867743 -4.862066 37.867746 -4.862061 37.867749 -4.862055 37.86775 -4.862049 37.867752 -4.862043 37.867752 -4.862037 37.867752 -4.862031 37.867751 -4.862024 37.867749 -4.862018 37.867747 -4.862013 37.867744 -4.862008 37.86774 -4.862003 37.867737 -4.861999 37.867732 -4.861996 37.867727 -4.861994 37.867723 -4.861992 37.867718 -4.861992</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867655 -4.861982 37.867652 -4.861982 37.867648 -4.861983 37.867644 -4.861985 37.867641 -4.861988 37.867638 -4.861991 37.867636 -4.861995 37.867634 -4.862 37.867633 -4.862005 37.867632 -4.862009 37.867633 -4.862014 37.867634 -4.862019 37.867635 -4.862024 37.867637 -4.862028 37.86764 -4.862031 37.867643 -4.862034 37.867647 -4.862037 37.867651 -4.862038 37.867655 -4.862039 37.867658 -4.862038 37.867662 -4.862037 37.867666 -4.862035 37.867669 -4.862032 37.867672 -4.862029 37.867674 -4.862025 37.867676 -4.86202 37.867677 -4.862016 37.867678 -4.862011 37.867677 -4.862006 37.867676 -4.862001 37.867675 -4.861996 37.867673 -4.861992 37.86767 -4.861989 37.867667 -4.861986 37.867663 -4.861984 37.867659 -4.861982 37.867655 -4.861982</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867603 -4.861969 37.867599 -4.861969 37.867595 -4.86197 37.867592 -4.861972 37.867588 -4.861975 37.867586 -4.861979 37.867583 -4.861982 37.867582 -4.861987 37.867581 -4.861992 37.86758 -4.861997 37.86758 -4.862002 37.867581 -4.862006 37.867583 -4.862011 37.867585 -4.862015 37.867588 -4.862019 37.867591 -4.862022 37.867594 -4.862024 37.867598 -4.862025 37.867602 -4.862026 37.867606 -4.862025 37.86761 -4.862024 37.867613 -4.862022 37.867617 -4.862019 37.86762 -4.862016 37.867622 -4.862012 37.867624 -4.862007 37.867625 -4.862003 37.867625 -4.861998 37.867625 -4.861993 37.867624 -4.861988 37.867622 -4.861983 37.86762 -4.861979 37.867617 -4.861976 37.867614 -4.861973 37.867611 -4.861971 37.867607 -4.861969 37.867603 -4.861969</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867549 -4.861955 37.867545 -4.861955 37.867541 -4.861956 37.867538 -4.861958 37.867534 -4.861961 37.867531 -4.861964 37.867529 -4.861968 37.867527 -4.861973 37.867526 -4.861978 37.867526 -4.861983 37.867526 -4.861988 37.867527 -4.861992 37.867529 -4.861997 37.867531 -4.862001 37.867534 -4.862005 37.867537 -4.862008 37.86754 -4.86201 37.867544 -4.862011 37.867548 -4.862012 37.867552 -4.862011 37.867556 -4.86201 37.867559 -4.862008 37.867563 -4.862005 37.867566 -4.862002 37.867568 -4.861998 37.86757 -4.861993 37.867571 -4.861989 37.867571 -4.861984 37.867571 -4.861979 37.86757 -4.861974 37.867568 -4.861969 37.867566 -4.861965 37.867563 -4.861962 37.86756 -4.861959 37.867557 -4.861957 37.867553 -4.861955 37.867549 -4.861955</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867495 -4.861941 37.867491 -4.861941 37.867488 -4.861942 37.867484 -4.861944 37.867481 -4.861947 37.867478 -4.86195 37.867476 -4.861954 37.867474 -4.861959 37.867473 -4.861964 37.867473 -4.861968 37.867473 -4.861973 37.867474 -4.861978 37.867475 -4.861982 37.867478 -4.861986 37.86748 -4.86199 37.867483 -4.861993 37.867487 -4.861995 37.867491 -4.861996 37.867494 -4.861997 37.867498 -4.861997 37.867502 -4.861995 37.867506 -4.861993 37.867509 -4.861991 37.867512 -4.861987 37.867514 -4.861983 37.867516 -4.861979 37.867517 -4.861974 37.867517 -4.86197 37.867517 -4.861965 37.867516 -4.86196 37.867514 -4.861955 37.867512 -4.861951 37.867509 -4.861948 37.867506 -4.861945 37.867503 -4.861943 37.867499 -4.861941 37.867495 -4.861941</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="47">37.86777 -4.861897 37.867765 -4.861898 37.86776 -4.861899 37.867755 -4.861901 37.867751 -4.861903 37.867747 -4.861907 37.867743 -4.861911 37.86774 -4.861916 37.867737 -4.861921 37.867735 -4.861927 37.867734 -4.861933 37.867733 -4.861939 37.867733 -4.861945 37.867733 -4.861951 37.867735 -4.861957 37.867737 -4.861963 37.867739 -4.861969 37.867742 -4.861973 37.867746 -4.861978 37.86775 -4.861982 37.867754 -4.861985 37.867759 -4.861987 37.867763 -4.861988 37.867768 -4.861989 37.867773 -4.861988 37.867778 -4.861987 37.867783 -4.861985 37.867787 -4.861982 37.867791 -4.861979 37.867795 -4.861975 37.867798 -4.86197 37.867801 -4.861965 37.867803 -4.861959 37.867804 -4.861953 37.867805 -4.861947 37.867805 -4.861941 37.867805 -4.861935 37.867804 -4.861929 37.867802 -4.861923 37.867799 -4.861917 37.867796 -4.861912 37.867793 -4.861908 37.867789 -4.861904 37.867784 -4.861901 37.86778 -4.861899 37.867775 -4.861898 37.86777 -4.861897</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.866696 -4.861961 37.866702 -4.861914 37.866702 -4.861914 37.866634 -4.861899 37.866627 -4.861945 37.866696 -4.861961</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="47">37.867686 -4.861875 37.867681 -4.861876 37.867676 -4.861877 37.867671 -4.861879 37.867667 -4.861882 37.867663 -4.861885 37.867659 -4.861889 37.867656 -4.861894 37.867653 -4.861899 37.867651 -4.861905 37.86765 -4.861911 37.867649 -4.861917 37.867649 -4.861923 37.867649 -4.86193 37.867651 -4.861936 37.867652 -4.861941 37.867655 -4.861947 37.867658 -4.861952 37.867662 -4.861956 37.867665 -4.86196 37.86767 -4.861963 37.867675 -4.861965 37.867679 -4.861966 37.867684 -4.861967 37.867689 -4.861967 37.867694 -4.861966 37.867699 -4.861964 37.867703 -4.861961 37.867707 -4.861957 37.867711 -4.861953 37.867714 -4.861948 37.867717 -4.861943 37.867719 -4.861937 37.86772 -4.861931 37.867721 -4.861925 37.867721 -4.861919 37.867721 -4.861913 37.867719 -4.861907 37.867718 -4.861901 37.867715 -4.861896 37.867712 -4.861891 37.867708 -4.861886 37.867704 -4.861883 37.8677 -4.86188 37.867696 -4.861877 37.867691 -4.861876 37.867686 -4.861875</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="11">37.867368 -4.861775 37.867376 -4.861727 37.86736 -4.861724 37.867311 -4.861707 37.867292 -4.861705 37.867287 -4.861755 37.867282 -4.861785 37.867262 -4.86178 37.867243 -4.861911 37.867343 -4.861936 37.867368 -4.861775</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.867183 -4.861893 37.86721 -4.861717 37.867047 -4.861677 37.86702 -4.861853 37.867183 -4.861893</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.867279 -4.861698 37.867244 -4.861689 37.867235 -4.861745 37.867269 -4.861756 37.867279 -4.861698</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="57">37.867922 -4.861601 37.867918 -4.861596 37.867913 -4.861591 37.867908 -4.861588 37.867903 -4.861585 37.867897 -4.861583 37.867891 -4.861582 37.867886 -4.861581 37.86788 -4.861582 37.867874 -4.861583 37.867868 -4.861585 37.867863 -4.861588 37.867858 -4.861592 37.867853 -4.861596 37.867849 -4.861601 37.867846 -4.861607 37.867842 -4.861613 37.86784 -4.86162 37.867838 -4.861627 37.867837 -4.861634 37.867836 -4.861641 37.867836 -4.861649 37.867837 -4.861656 37.867839 -4.861663 37.867841 -4.86167 37.867843 -4.861676 37.867847 -4.861682 37.86785 -4.861688 37.867855 -4.861693 37.86786 -4.861697 37.867865 -4.861701 37.86787 -4.861703 37.867876 -4.861705 37.867881 -4.861706 37.867887 -4.861706 37.867893 -4.861706 37.867899 -4.861704 37.867904 -4.861702 37.86791 -4.861699 37.867913 -4.861697 37.867915 -4.861694 37.867918 -4.861691 37.86792 -4.861688 37.867924 -4.861683 37.867928 -4.861678 37.86793 -4.861672 37.867933 -4.861665 37.867934 -4.861659 37.867935 -4.861652 37.867936 -4.861645 37.867935 -4.861638 37.867935 -4.861631 37.867933 -4.861624 37.867931 -4.861618 37.867929 -4.861612 37.867925 -4.861606 37.867922 -4.861601</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="53">37.867993 -4.861591 37.867988 -4.861591 37.867982 -4.861592 37.867977 -4.861594 37.867972 -4.861597 37.867967 -4.861601 37.867963 -4.861605 37.867959 -4.86161 37.867955 -4.861615 37.867952 -4.861621 37.86795 -4.861627 37.867948 -4.861634 37.867947 -4.861641 37.867946 -4.861648 37.867947 -4.861655 37.867947 -4.861662 37.867949 -4.861669 37.867951 -4.861675 37.867954 -4.861681 37.867957 -4.861687 37.867961 -4.861692 37.867966 -4.861696 37.86797 -4.8617 37.867975 -4.861703 37.867981 -4.861706 37.867986 -4.861707 37.867992 -4.861707 37.867997 -4.861707 37.868003 -4.861706 37.868008 -4.861704 37.868013 -4.861701 37.868018 -4.861698 37.868023 -4.861694 37.868026 -4.861689 37.86803 -4.861683 37.868033 -4.861677 37.868035 -4.861671 37.868037 -4.861664 37.868038 -4.861657 37.868039 -4.86165 37.868039 -4.861643 37.868038 -4.861636 37.868036 -4.86163 37.868034 -4.861623 37.868031 -4.861617 37.868028 -4.861611 37.868024 -4.861606 37.86802 -4.861602 37.868015 -4.861598 37.86801 -4.861595 37.868004 -4.861593 37.867999 -4.861591 37.867993 -4.861591</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="53">37.867782 -4.86156 37.867776 -4.86156 37.86777 -4.861562 37.867764 -4.861564 37.867759 -4.861567 37.867754 -4.86157 37.867749 -4.861575 37.867745 -4.86158 37.867741 -4.861586 37.867738 -4.861592 37.867735 -4.861599 37.867734 -4.861606 37.867732 -4.861613 37.867732 -4.861621 37.867732 -4.861628 37.867733 -4.861636 37.867735 -4.861643 37.867737 -4.861649 37.86774 -4.861656 37.867744 -4.861662 37.867748 -4.861667 37.867752 -4.861672 37.867757 -4.861676 37.867763 -4.861679 37.867768 -4.861682 37.867774 -4.861683 37.86778 -4.861684 37.867786 -4.861683 37.867792 -4.861682 37.867797 -4.86168 37.867803 -4.861677 37.867808 -4.861673 37.867813 -4.861669 37.867817 -4.861664 37.867821 -4.861658 37.867824 -4.861652 37.867826 -4.861645 37.867828 -4.861638 37.867829 -4.861631 37.86783 -4.861623 37.86783 -4.861616 37.867829 -4.861608 37.867827 -4.861601 37.867825 -4.861594 37.867822 -4.861588 37.867818 -4.861582 37.867814 -4.861576 37.86781 -4.861572 37.867805 -4.861568 37.867799 -4.861565 37.867794 -4.861562 37.867788 -4.861561 37.867782 -4.86156</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="33">37.867698 -4.861629 37.867694 -4.861629 37.867691 -4.86163 37.867688 -4.861632 37.867686 -4.861635 37.867684 -4.861638 37.867682 -4.861641 37.867681 -4.861645 37.867681 -4.861649 37.867681 -4.861654 37.867682 -4.861657 37.867683 -4.861661 37.867685 -4.861664 37.867688 -4.861667 37.867691 -4.861669 37.867694 -4.86167 37.867697 -4.861671 37.8677 -4.86167 37.867703 -4.861669 37.867706 -4.861667 37.867709 -4.861665 37.867711 -4.861662 37.867712 -4.861658 37.867713 -4.861654 37.867714 -4.86165 37.867713 -4.861646 37.867713 -4.861642 37.867711 -4.861639 37.867709 -4.861635 37.867707 -4.861633 37.867704 -4.861631 37.867701 -4.861629 37.867698 -4.861629</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="31">37.867704 -4.861586 37.867701 -4.861586 37.867698 -4.861587 37.867695 -4.861589 37.867693 -4.861592 37.867691 -4.861595 37.86769 -4.861599 37.867689 -4.861603 37.867689 -4.861607 37.867689 -4.861611 37.867691 -4.861614 37.867693 -4.861618 37.867695 -4.86162 37.867698 -4.861623 37.867701 -4.861624 37.867704 -4.861624 37.867707 -4.861624 37.86771 -4.861623 37.867713 -4.861621 37.867715 -4.861618 37.867717 -4.861615 37.867719 -4.861611 37.86772 -4.861607 37.86772 -4.861603 37.867719 -4.861599 37.867718 -4.861596 37.867716 -4.861592 37.867714 -4.861589 37.867711 -4.861587 37.867708 -4.861586 37.867704 -4.861586</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867601 -4.861521 37.867597 -4.861521 37.867593 -4.861523 37.86759 -4.861524 37.867586 -4.861527 37.867584 -4.861531 37.867581 -4.861535 37.867579 -4.861539 37.867578 -4.861544 37.867578 -4.861549 37.867578 -4.861554 37.867579 -4.861559 37.867581 -4.861563 37.867583 -4.861567 37.867586 -4.861571 37.867589 -4.861574 37.867592 -4.861576 37.867596 -4.861577 37.8676 -4.861578 37.867604 -4.861577 37.867608 -4.861576 37.867611 -4.861574 37.867614 -4.861571 37.867617 -4.861568 37.86762 -4.861564 37.867621 -4.86156 37.867623 -4.861555 37.867623 -4.86155 37.867623 -4.861545 37.867622 -4.86154 37.86762 -4.861536 37.867618 -4.861532 37.867615 -4.861528 37.867612 -4.861525 37.867608 -4.861523 37.867605 -4.861521 37.867601 -4.861521</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="31">37.867711 -4.861539 37.867708 -4.861539 37.867705 -4.86154 37.867702 -4.861542 37.8677 -4.861545 37.867698 -4.861548 37.867696 -4.861552 37.867696 -4.861556 37.867696 -4.86156 37.867696 -4.861564 37.867697 -4.861567 37.867699 -4.861571 37.867702 -4.861574 37.867704 -4.861576 37.867707 -4.861577 37.867711 -4.861578 37.867714 -4.861577 37.867717 -4.861576 37.86772 -4.861574 37.867722 -4.861571 37.867724 -4.861568 37.867726 -4.861564 37.867726 -4.86156 37.867726 -4.861556 37.867726 -4.861552 37.867725 -4.861549 37.867723 -4.861545 37.86772 -4.861543 37.867718 -4.86154 37.867715 -4.861539 37.867711 -4.861539</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="37">37.867552 -4.861519 37.867548 -4.861519 37.867544 -4.86152 37.867541 -4.861522 37.867538 -4.861525 37.867535 -4.861528 37.867533 -4.861532 37.867531 -4.861536 37.86753 -4.86154 37.86753 -4.861545 37.86753 -4.86155 37.867531 -4.861554 37.867533 -4.861559 37.867535 -4.861563 37.867537 -4.861566 37.86754 -4.861569 37.867544 -4.861571 37.867547 -4.861572 37.867551 -4.861573 37.867555 -4.861572 37.867558 -4.861571 37.867562 -4.861569 37.867565 -4.861567 37.867568 -4.861563 37.86757 -4.86156 37.867571 -4.861556 37.867573 -4.861551 37.867573 -4.861546 37.867573 -4.861541 37.867572 -4.861537 37.86757 -4.861533 37.867568 -4.861529 37.867566 -4.861525 37.867563 -4.861522 37.867559 -4.86152 37.867556 -4.861519 37.867552 -4.861519</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.866985 -4.861346 37.86697 -4.861446 37.867433 -4.861555 37.867448 -4.861455 37.866985 -4.861346</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="8">37.868898 -4.861146 37.868977 -4.861419 37.869595 -4.861135 37.870631 -4.861392 37.870635 -4.861393 37.870683 -4.861106 37.869583 -4.860831 37.868898 -4.861146</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="4">37.866757 -4.861288 37.866714 -4.861277 37.866714 -4.861278 37.866757 -4.861288</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>3_industrial</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>1</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>0</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6331301UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">16298</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6331302UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871145 -4.861645</gml:lowerCorner>
+         <gml:upperCorner>37.871391 -4.861429</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-09-07T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1979-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1979-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6331302&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6331302UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6331302UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6331302UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6331302UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6331302UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="25">37.871341 -4.861578 37.871348 -4.861561 37.871357 -4.861565 37.871369 -4.86154 37.871361 -4.861534 37.871391 -4.86147 37.871354 -4.861444 37.871348 -4.861456 37.871319 -4.861429 37.871317 -4.861434 37.871316 -4.861437 37.871264 -4.861429 37.871236 -4.8615 37.871247 -4.861508 37.871232 -4.861546 37.871255 -4.861561 37.871271 -4.861571 37.87126 -4.861595 37.871279 -4.861605 37.871274 -4.861616 37.871306 -4.861623 37.871319 -4.861625 37.87135 -4.861645 37.871371 -4.8616 37.871341 -4.861578</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="7">37.87118 -4.861509 37.871165 -4.861542 37.871145 -4.861584 37.871176 -4.861591 37.871191 -4.861557 37.871204 -4.861523 37.87118 -4.861509</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>1</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6331302UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">210</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6331303UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871225 -4.86147</gml:lowerCorner>
+         <gml:upperCorner>37.871467 -4.861255</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2018-11-21T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1972-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1972-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6331303&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6331303UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6331303UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6331303UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6331303UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6331303UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="14">37.871319 -4.861429 37.871348 -4.861456 37.871354 -4.861444 37.871391 -4.86147 37.871467 -4.861304 37.871425 -4.86129 37.871393 -4.861279 37.8713 -4.861255 37.871257 -4.861345 37.871225 -4.861415 37.871264 -4.861429 37.871316 -4.861437 37.871317 -4.861434 37.871319 -4.861429</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                <gml:interior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="8">37.871361 -4.861335 37.871354 -4.86135 37.871325 -4.861417 37.871282 -4.861401 37.871301 -4.861334 37.871326 -4.86134 37.871331 -4.861327 37.871361 -4.861335</gml:posList>
+                    </gml:LinearRing>
+                </gml:interior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>1</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6331303UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">259</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6331304UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871051 -4.861584</gml:lowerCorner>
+         <gml:upperCorner>37.871272 -4.861244</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2007-02-21T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1972-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1972-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6331304&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6331304UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6331304UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6331304UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6331304UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6331304UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="25">37.871189 -4.86135 37.871232 -4.861376 37.871272 -4.86129 37.871196 -4.861244 37.871163 -4.861329 37.871158 -4.861327 37.871148 -4.861349 37.871135 -4.861377 37.871122 -4.861405 37.871069 -4.861519 37.871051 -4.861557 37.871118 -4.861576 37.871145 -4.861584 37.871165 -4.861542 37.87118 -4.861509 37.871192 -4.861484 37.871193 -4.861482 37.871164 -4.861461 37.871124 -4.861547 37.871096 -4.861531 37.871145 -4.861424 37.871153 -4.861429 37.871167 -4.861398 37.871178 -4.861372 37.871189 -4.86135</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.871201 -4.861445 37.871212 -4.861422 37.871189 -4.861405 37.871178 -4.861428 37.871201 -4.861445</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>1</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6331304UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">191</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6433901UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871732 -4.860004</gml:lowerCorner>
+         <gml:upperCorner>37.872084 -4.859746</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2012-09-14T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1970-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1970-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6433901&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6433901UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6433901UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6433901UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6433901UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6433901UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="24">37.87179 -4.859814 37.871733 -4.85984 37.871732 -4.859844 37.871756 -4.85986 37.871777 -4.859874 37.871801 -4.85989 37.871814 -4.859898 37.871857 -4.859927 37.871942 -4.859984 37.871982 -4.860004 37.872001 -4.859958 37.871961 -4.859933 37.871962 -4.859931 37.872006 -4.859819 37.87202 -4.859784 37.871961 -4.859746 37.871947 -4.85978 37.871903 -4.859887 37.871876 -4.859871 37.871832 -4.859847 37.871803 -4.859833 37.871795 -4.859829 37.871799 -4.859818 37.87179 -4.859814</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="7">37.872084 -4.859819 37.872062 -4.859809 37.872043 -4.859802 37.87202 -4.859855 37.872065 -4.859873 37.872084 -4.859821 37.872084 -4.859819</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>4</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>2</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6433901UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">304</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6433902UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871677 -4.860218</gml:lowerCorner>
+         <gml:upperCorner>37.871951 -4.859854</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-09-21T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1985-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1985-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6433902&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6433902UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6433902UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6433902UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6433902UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6433902UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="13">37.871818 -4.860112 37.871701 -4.860084 37.871687 -4.860176 37.871713 -4.860182 37.871732 -4.860186 37.871737 -4.860145 37.871784 -4.860155 37.871779 -4.860197 37.87182 -4.860206 37.871858 -4.860215 37.871871 -4.860218 37.871884 -4.860127 37.871818 -4.860112</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="22">37.871805 -4.859918 37.871756 -4.859894 37.871765 -4.859866 37.871756 -4.85986 37.871746 -4.859854 37.871739 -4.859878 37.871714 -4.859868 37.871698 -4.859929 37.871677 -4.860007 37.871707 -4.86002 37.871729 -4.859943 37.871758 -4.859956 37.87178 -4.859966 37.871771 -4.859989 37.871828 -4.860025 37.871838 -4.859999 37.871926 -4.860055 37.871951 -4.859988 37.871942 -4.859984 37.871857 -4.859927 37.871814 -4.859898 37.871805 -4.859918</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6433902UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">455</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6433903UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.871302 -4.860375</gml:lowerCorner>
+         <gml:upperCorner>37.87182 -4.860089</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-09-21T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1987-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1989-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6433903&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6433903UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6433903UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6433903UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6433903UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6433903UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="18">37.871808 -4.860282 37.87182 -4.860206 37.871769 -4.860194 37.871748 -4.860189 37.871713 -4.860182 37.871678 -4.860173 37.871513 -4.860136 37.871409 -4.860112 37.87136 -4.8601 37.871309 -4.860089 37.871302 -4.860148 37.871352 -4.860158 37.871337 -4.860266 37.871488 -4.8603 37.871651 -4.86034 37.871762 -4.860367 37.871794 -4.860375 37.871808 -4.860282</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6433903UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">1027</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6433904UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.870846 -4.860681</gml:lowerCorner>
+         <gml:upperCorner>37.871774 -4.860309</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-09-18T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1985-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1997-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6433904&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6433904UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6433904UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6433904UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6433904UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6433904UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="19">37.871691 -4.860471 37.871642 -4.860438 37.871647 -4.860426 37.87162 -4.860409 37.871614 -4.860423 37.871593 -4.860407 37.871559 -4.860481 37.871544 -4.860513 37.871594 -4.860546 37.87161 -4.860557 37.871578 -4.860641 37.871619 -4.860652 37.871693 -4.86067 37.871698 -4.860671 37.871741 -4.860681 37.871749 -4.860664 37.871724 -4.860647 37.871774 -4.860525 37.871691 -4.860471</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.871451 -4.860609 37.871499 -4.860622 37.871501 -4.860622 37.871505 -4.860604 37.871454 -4.860591 37.871451 -4.860609</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.87133 -4.860573 37.871389 -4.860586 37.871427 -4.860524 37.87134 -4.860503 37.87133 -4.860573</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.871309 -4.860544 37.871319 -4.860547 37.871326 -4.860506 37.871315 -4.860504 37.871309 -4.860544</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.871527 -4.86054 37.87154 -4.860485 37.871498 -4.860465 37.871481 -4.860517 37.871527 -4.86054</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="11">37.871128 -4.860502 37.871182 -4.860516 37.871201 -4.860397 37.871206 -4.860362 37.871154 -4.86035 37.871114 -4.86034 37.871096 -4.860352 37.871075 -4.860489 37.871072 -4.860511 37.871124 -4.860525 37.871128 -4.860502</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.870846 -4.860435 37.870946 -4.860459 37.870966 -4.860334 37.870865 -4.860309 37.870846 -4.860435</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6433904UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">891</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6433905UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.87048 -4.861211</gml:lowerCorner>
+         <gml:upperCorner>37.871404 -4.86043</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2015-04-24T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1956-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1956-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6433905&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6433905UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6433905UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6433905UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6433905UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6433905UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.871245 -4.861176 37.871389 -4.861211 37.871404 -4.861111 37.871306 -4.861088 37.87126 -4.861076 37.871245 -4.861176</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="21">37.87048 -4.860986 37.87069 -4.861039 37.870994 -4.861115 37.871119 -4.861146 37.87117 -4.861158 37.871188 -4.861044 37.8712 -4.860961 37.871225 -4.860967 37.871236 -4.860904 37.871211 -4.860897 37.871162 -4.860888 37.871163 -4.86088 37.871142 -4.860875 37.871125 -4.860871 37.871115 -4.86094 37.871149 -4.86095 37.87114 -4.861002 37.870709 -4.860899 37.870698 -4.86098 37.870481 -4.860921 37.87048 -4.860986</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="18">37.870498 -4.860539 37.870497 -4.860588 37.870749 -4.860635 37.871098 -4.860718 37.871106 -4.860668 37.871159 -4.860681 37.871137 -4.86083 37.871168 -4.860837 37.871218 -4.860847 37.871234 -4.86074 37.871284 -4.860758 37.8713 -4.860641 37.871252 -4.860623 37.871257 -4.860596 37.871113 -4.860556 37.870774 -4.860476 37.870505 -4.86043 37.870498 -4.860539</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6433905UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">2310</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6732001UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.869596 -4.860754</gml:lowerCorner>
+         <gml:upperCorner>37.869804 -4.860408</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2007-02-21T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1970-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1970-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6732001&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6732001UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6732001UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6732001UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6732001UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6732001UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="9">37.869694 -4.860664 37.869694 -4.86065 37.869688 -4.86065 37.869596 -4.860656 37.8696 -4.860754 37.869684 -4.860748 37.869697 -4.860747 37.869697 -4.860742 37.869694 -4.860664</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="23">37.86974 -4.860688 37.869738 -4.860688 37.869736 -4.860689 37.869734 -4.860691 37.869733 -4.860694 37.869732 -4.860696 37.869732 -4.860699 37.869733 -4.860702 37.869734 -4.860704 37.869736 -4.860706 37.869738 -4.860707 37.86974 -4.860708 37.869742 -4.860707 37.869744 -4.860706 37.869746 -4.860704 37.869747 -4.860702 37.869748 -4.8607 37.869748 -4.860697 37.869747 -4.860694 37.869746 -4.860692 37.869744 -4.86069 37.869742 -4.860688 37.86974 -4.860688</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="6">37.869756 -4.860501 37.86979 -4.860511 37.869804 -4.860425 37.869739 -4.860408 37.869724 -4.860493 37.869756 -4.860501</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>1_residential</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>1</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6732001UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">153</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+  <gml:featureMember>
+    <bu-ext2d:Building gml:id="ES.SDGC.BU.6732035UG3963S">
+    <gml:boundedBy>
+      <gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+         <gml:lowerCorner>37.869923 -4.859081</gml:lowerCorner>
+         <gml:upperCorner>37.871592 -4.857514</gml:upperCorner>
+      </gml:Envelope>
+    </gml:boundedBy>
+      <bu-core2d:beginLifespanVersion>2018-09-20T00:00:00</bu-core2d:beginLifespanVersion>
+      <bu-core2d:conditionOfConstruction>functional</bu-core2d:conditionOfConstruction>
+      <bu-core2d:dateOfConstruction>
+        <bu-core2d:DateOfEvent>
+          <bu-core2d:beginning>1978-01-01T00:00:00</bu-core2d:beginning>
+          <bu-core2d:end>1978-01-01T00:00:00</bu-core2d:end>
+        </bu-core2d:DateOfEvent>
+      </bu-core2d:dateOfConstruction>
+      <bu-core2d:endLifespanVersion xsi:nil="true" nilReason="other:unpopulated"></bu-core2d:endLifespanVersion>
+      <bu-core2d:externalReference>
+        <bu-core2d:ExternalReference>
+          <bu-core2d:informationSystem><![CDATA[https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1=6732035&rc2=UG3963S]]></bu-core2d:informationSystem>
+          <bu-core2d:informationSystemName></bu-core2d:informationSystemName>
+          <bu-core2d:reference>6732035UG3963S</bu-core2d:reference>
+        </bu-core2d:ExternalReference>
+      </bu-core2d:externalReference>
+      <bu-core2d:inspireId>
+        <base:Identifier>
+          <base:localId>6732035UG3963S</base:localId>
+          <base:namespace>ES.SDGC.BU</base:namespace>
+        </base:Identifier>
+      </bu-core2d:inspireId>
+      <bu-core2d:addresses xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsAD.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetadByRefcat&amp;refcat=6732035UG3963S&amp;srsname=EPSG::4326"></bu-core2d:addresses>
+      <bu-core2d:cadastralParcels xlink:href="http://ovc.catastro.meh.es/INSPIRE/wfsCP.aspx?service=wfs&amp;version=2&amp;request=GetFeature&amp;STOREDQUERIE_ID=GetParcel&amp;refcat=6732035UG3963S&amp;srsname=EPSG::4326"></bu-core2d:cadastralParcels>
+      <bu-ext2d:geometry>
+       <bu-core2d:BuildingGeometry>
+        <bu-core2d:geometry>
+         <gml:Surface gml:id="Surface_ES.SDGC.BU.6732035UG3963S" srsName="urn:ogc:def:crs:EPSG::4326">
+           <gml:patches>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="27">37.87115 -4.858747 37.871246 -4.858409 37.871276 -4.858419 37.871289 -4.858367 37.871259 -4.858354 37.871297 -4.8582 37.871261 -4.858185 37.870825 -4.858001 37.870583 -4.857897 37.870537 -4.858072 37.870194 -4.857925 37.87029 -4.857587 37.870117 -4.857514 37.870094 -4.857627 37.870084 -4.857675 37.87 -4.858079 37.869962 -4.858242 37.869958 -4.858254 37.869923 -4.858451 37.869923 -4.858452 37.870029 -4.858505 37.870028 -4.858511 37.870623 -4.858765 37.870627 -4.858753 37.871396 -4.859081 37.871451 -4.858875 37.87115 -4.858747</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+                <gml:PolygonPatch>
+                <gml:exterior>
+                    <gml:LinearRing>
+                      <gml:posList srsDimension="2" count="5">37.871592 -4.858289 37.871561 -4.858275 37.871552 -4.858305 37.871583 -4.85832 37.871592 -4.858289</gml:posList>
+                    </gml:LinearRing>
+                </gml:exterior>
+                </gml:PolygonPatch>
+              </gml:patches>
+            </gml:Surface>
+        </bu-core2d:geometry>
+ 	      <bu-core2d:horizontalGeometryEstimatedAccuracy uom="m">0.1</bu-core2d:horizontalGeometryEstimatedAccuracy>
+ 	      <bu-core2d:horizontalGeometryReference>footPrint</bu-core2d:horizontalGeometryReference>
+ 	      <bu-core2d:referenceGeometry>true</bu-core2d:referenceGeometry>
+       </bu-core2d:BuildingGeometry>
+      </bu-ext2d:geometry>
+        <bu-ext2d:currentUse>3_industrial</bu-ext2d:currentUse>
+      <bu-ext2d:numberOfBuildingUnits>2</bu-ext2d:numberOfBuildingUnits>
+      <bu-ext2d:numberOfDwellings>0</bu-ext2d:numberOfDwellings>
+      <bu-ext2d:numberOfFloorsAboveGround xsi:nil="true" nilReason="other:unpopulated"></bu-ext2d:numberOfFloorsAboveGround>
+      <bu-ext2d:document>
+         <bu-ext2d:Document>
+          <bu-ext2d:documentLink>http://ovc.catastro.meh.es/OVCServWeb/OVCWcfLibres/OVCFotoFachada.svc/RecuperarFotoFachadaGet?ReferenciaCatastral=6732035UG3963S</bu-ext2d:documentLink>
+          <bu-ext2d:format>jpeg</bu-ext2d:format>
+          <bu-ext2d:sourceStatus>NotOfficial</bu-ext2d:sourceStatus>
+         </bu-ext2d:Document>
+      </bu-ext2d:document>
+      <bu-ext2d:officialArea>
+         <bu-ext2d:OfficialArea>
+          <bu-ext2d:officialAreaReference>grossFloorArea</bu-ext2d:officialAreaReference>
+          <bu-ext2d:value uom="m2">10625</bu-ext2d:value>
+         </bu-ext2d:OfficialArea>
+      </bu-ext2d:officialArea>
+    </bu-ext2d:Building>
+  </gml:featureMember>
+</gml:FeatureCollection>

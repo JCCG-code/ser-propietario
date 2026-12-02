@@ -1,0 +1,419 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T12:26:27Z",
+    "timestamp_areas_base": "2026-12-02T09:15:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 29976315,
+  "center": {
+    "lat": 37.8852453,
+    "lon": -4.7911951
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Calle de Los Omeyas",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 39373132,
+  "center": {
+    "lat": 37.8817034,
+    "lon": -4.8059432
+  },
+  "tags": {
+    "highway": "trunk",
+    "lane_markings": "yes",
+    "layer": "-1",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "source": "PNOA",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel de los Omeyas"
+  }
+},
+{
+  "type": "way",
+  "id": 96442922,
+  "center": {
+    "lat": 37.8433596,
+    "lon": -4.7916355
+  },
+  "tags": {
+    "destination:backward": "Madrid;Badajoz;Granada",
+    "destination:forward": "Polígono Industrial Amargacena",
+    "destination:ref:backward": "E-5;A-4;N-432",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "-1",
+    "oneway": "no",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96841163,
+  "center": {
+    "lat": 37.8976080,
+    "lon": -4.7663922
+  },
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "maxheight": "4.5",
+    "name": "Avenida de Carlos III",
+    "name:etymology:wikidata": "Q36234",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 96841180,
+  "center": {
+    "lat": 37.8975395,
+    "lon": -4.7664064
+  },
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:lane": "advisory",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "maxheight": "4.5",
+    "name": "Avenida de Carlos III",
+    "name:etymology:wikidata": "Q36234",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 98579948,
+  "center": {
+    "lat": 37.8816474,
+    "lon": -4.8060822
+  },
+  "tags": {
+    "highway": "trunk",
+    "layer": "-1",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "source": "PNOA",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel de los Omeyas"
+  }
+},
+{
+  "type": "way",
+  "id": 98699191,
+  "center": {
+    "lat": 37.8819611,
+    "lon": -4.8064779
+  },
+  "tags": {
+    "highway": "trunk_link",
+    "lanes": "1",
+    "layer": "-1",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118499,
+  "center": {
+    "lat": 37.8793003,
+    "lon": -4.8045614
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118500,
+  "center": {
+    "lat": 37.8792290,
+    "lon": -4.8047088
+  },
+  "tags": {
+    "highway": "trunk_link",
+    "lanes": "1",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118502,
+  "center": {
+    "lat": 37.8793110,
+    "lon": -4.8045330
+  },
+  "tags": {
+    "highway": "trunk_link",
+    "lanes": "1",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "source": "PNOA",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118503,
+  "center": {
+    "lat": 37.8795837,
+    "lon": -4.8047201
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118510,
+  "center": {
+    "lat": 37.8795157,
+    "lon": -4.8048597
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 100118513,
+  "center": {
+    "lat": 37.8792380,
+    "lon": -4.8046838
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "maxheight": "5.1",
+    "oneway": "yes",
+    "ref": "A-3050",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 135696471,
+  "center": {
+    "lat": 37.8258270,
+    "lon": -4.7928138
+  },
+  "tags": {
+    "destination": "Córdoba (oeste);aeropuerto",
+    "destination:ref": "CO-32",
+    "destination:symbol": "airport",
+    "highway": "motorway_link",
+    "layer": "-1",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 135696638,
+  "center": {
+    "lat": 37.8433608,
+    "lon": -4.8021436
+  },
+  "tags": {
+    "highway": "secondary",
+    "layer": "-1",
+    "maxheight": "default",
+    "noname": "yes",
+    "noref": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 383278066,
+  "center": {
+    "lat": 37.9192436,
+    "lon": -4.7618167
+  },
+  "tags": {
+    "highway": "secondary",
+    "layer": "-1",
+    "maxheight:signed": "no",
+    "noname": "yes",
+    "ref": "N-432A",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436998430,
+  "center": {
+    "lat": 37.8853725,
+    "lon": -4.7950777
+  },
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "layer": "-1",
+    "maxheight": "default",
+    "name": "Avenida Escriba Lubna",
+    "name:etymology:wikidata": "Q3264654",
+    "old_name": "Periodista Quesada Chacón",
+    "oneway": "yes",
+    "ref": "A-431",
+    "shoulder": "both",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 436998433,
+  "center": {
+    "lat": 37.8850114,
+    "lon": -4.7955976
+  },
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "layer": "-1",
+    "maxheight": "default",
+    "name": "Avenida Escriba Lubna",
+    "name:etymology:wikidata": "Q3264654",
+    "old_name": "Periodista Quesada Chacón",
+    "oneway": "yes",
+    "ref": "A-431",
+    "shoulder": "both",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 589674858,
+  "center": {
+    "lat": 37.8948357,
+    "lon": -4.7487876
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "maxheight": "default",
+    "noname": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1220061242,
+  "center": {
+    "lat": 37.8850575,
+    "lon": -4.7956210
+  },
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "layer": "-1",
+    "maxheight": "default",
+    "name": "Avenida Escriba Lubna",
+    "name:etymology:wikidata": "Q3264654",
+    "old_name": "Periodista Quesada Chacón",
+    "oneway": "yes",
+    "ref": "A-431",
+    "shoulder": "both",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1220061244,
+  "center": {
+    "lat": 37.8853521,
+    "lon": -4.7950090
+  },
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "layer": "-1",
+    "maxheight": "default",
+    "name": "Avenida Escriba Lubna",
+    "name:etymology:wikidata": "Q3264654",
+    "old_name": "Periodista Quesada Chacón",
+    "oneway": "yes",
+    "ref": "A-431",
+    "shoulder": "both",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1301281107,
+  "center": {
+    "lat": 37.8861115,
+    "lon": -4.7913094
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Calle de Los Omeyas",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

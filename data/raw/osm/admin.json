@@ -1,0 +1,2957 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T12:25:24Z",
+    "timestamp_areas_base": "2026-12-02T10:02:34Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1154216333,
+  "lat": 37.9126533,
+  "lon": -4.7953815,
+  "tags": {
+    "name": "El Brillante",
+    "place": "neighbourhood",
+    "wikidata": "Q5821058",
+    "wikimedia_commons": "Category:El Brillante, Córdoba, Spain",
+    "wikipedia": "es:El Brillante (Córdoba)"
+  }
+},
+{
+  "type": "node",
+  "id": 1154216334,
+  "lat": 37.9094079,
+  "lon": -4.7797775,
+  "tags": {
+    "name": "El Naranjo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154216335,
+  "lat": 37.9056986,
+  "lon": -4.8021750,
+  "tags": {
+    "name": "El Patriarca",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154216336,
+  "lat": 37.9033214,
+  "lon": -4.7922015,
+  "tags": {
+    "name": "El Tablero",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154216338,
+  "lat": 37.8983569,
+  "lon": -4.7760779,
+  "tags": {
+    "name": "Valdeolleros",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154216339,
+  "lat": 37.9027642,
+  "lon": -4.7787365,
+  "tags": {
+    "name": "Asomadilla",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154254201,
+  "lat": 37.8969015,
+  "lon": -4.7823763,
+  "tags": {
+    "name": "Huerta de San Rafael",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1154254202,
+  "lat": 37.8990244,
+  "lon": -4.7848985,
+  "tags": {
+    "name": "Camping",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1155112834,
+  "lat": 37.8789776,
+  "lon": -4.7972428,
+  "tags": {
+    "name": "Polígono Poniente",
+    "place": "neighbourhood",
+    "short_name": "Poniente"
+  }
+},
+{
+  "type": "node",
+  "id": 1155146701,
+  "lat": 37.8829162,
+  "lon": -4.7961497,
+  "tags": {
+    "name": "Huerta de la Marquesa",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1158822525,
+  "lat": 37.8831846,
+  "lon": -4.7992049,
+  "tags": {
+    "name": "Olivos Borrachos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1158822601,
+  "lat": 37.8818364,
+  "lon": -4.7896271,
+  "tags": {
+    "name": "Ciudad Jardín",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482648,
+  "lat": 37.8941608,
+  "lon": -4.7725707,
+  "tags": {
+    "alt_name": "El Carmen",
+    "name": "San Cayetano",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482651,
+  "lat": 37.8923395,
+  "lon": -4.7737567,
+  "tags": {
+    "name": "Ollerías",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482666,
+  "lat": 37.8912392,
+  "lon": -4.7790245,
+  "tags": {
+    "alt_name": "Campo de la Merced",
+    "name": "Molinos Alta",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482669,
+  "lat": 37.8781905,
+  "lon": -4.7846561,
+  "tags": {
+    "name": "Huerta del Rey de Vallellano",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482680,
+  "lat": 37.8826363,
+  "lon": -4.7781019,
+  "tags": {
+    "name": "El Salvador y La Compañía",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482694,
+  "lat": 37.8755652,
+  "lon": -4.7845273,
+  "tags": {
+    "name": "San Basilio",
+    "place": "neighbourhood",
+    "wikidata": "Q5721035",
+    "wikimedia_commons": "Category:San Basilio, Córdoba",
+    "wikipedia": "es:Barrio de San Basilio"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482697,
+  "lat": 37.8851517,
+  "lon": -4.7828858,
+  "tags": {
+    "name": "Centro Comercial",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482703,
+  "lat": 37.8859097,
+  "lon": -4.7792139,
+  "tags": {
+    "name": "San Miguel-Capuchinos",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482705,
+  "lat": 37.8818460,
+  "lon": -4.7829910,
+  "tags": {
+    "name": "La Trinidad, San Juan y Todos los Santos",
+    "place": "neighbourhood",
+    "short_name": "La Trinidad"
+  }
+},
+{
+  "type": "node",
+  "id": 1164482717,
+  "lat": 37.8911246,
+  "lon": -4.7743689,
+  "tags": {
+    "name": "Santa Marina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164497960,
+  "lat": 37.8955969,
+  "lon": -4.7697922,
+  "tags": {
+    "name": "Zumbacón-Gavilán",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164497963,
+  "lat": 37.8910530,
+  "lon": -4.7611799,
+  "tags": {
+    "name": "Viñuela-Rescatado",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164497982,
+  "lat": 37.8945955,
+  "lon": -4.7613140,
+  "tags": {
+    "name": "Sagunto",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164497986,
+  "lat": 37.8954041,
+  "lon": -4.7657503,
+  "tags": {
+    "name": "Fuensantilla-Edisol",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499345,
+  "lat": 37.8910340,
+  "lon": -4.7993326,
+  "tags": {
+    "name": "Arroyo del Moro",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499346,
+  "lat": 37.8928950,
+  "lon": -4.7901916,
+  "tags": {
+    "name": "Moreras",
+    "place": "neighbourhood",
+    "wikidata": "Q6024134",
+    "wikimedia_commons": "Category:Las Moreras, Córdoba",
+    "wikipedia": "es:Moreras"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499347,
+  "lat": 37.8952673,
+  "lon": -4.7952986,
+  "tags": {
+    "name": "Arruzafilla",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499348,
+  "lat": 37.8909182,
+  "lon": -4.8047119,
+  "tags": {
+    "name": "Parque Figueroa",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499349,
+  "lat": 37.8893405,
+  "lon": -4.7942257,
+  "tags": {
+    "name": "Las Margaritas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164499350,
+  "lat": 37.8934030,
+  "lon": -4.7855997,
+  "tags": {
+    "name": "Huerta de la Reina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164502542,
+  "lat": 37.8781265,
+  "lon": -4.7728021,
+  "tags": {
+    "name": "Campo de la Verdad-Miraflores",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164502545,
+  "lat": 37.8605421,
+  "lon": -4.7807189,
+  "tags": {
+    "name": "Polígono Guadalquivir",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164502547,
+  "lat": 37.8664204,
+  "lon": -4.7780581,
+  "tags": {
+    "name": "Sector Sur",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164502548,
+  "lat": 37.8725693,
+  "lon": -4.7726937,
+  "tags": {
+    "name": "Fray Albino",
+    "place": "neighbourhood",
+    "wikidata": "Q5868834",
+    "wikimedia_commons": "Category:Fray Albino",
+    "wikipedia": "es:Fray Albino"
+  }
+},
+{
+  "type": "node",
+  "id": 1164505702,
+  "lat": 37.8971142,
+  "lon": -4.8090948,
+  "tags": {
+    "name": "San Rafael de la Albaida",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164505710,
+  "lat": 37.8830927,
+  "lon": -4.8124422,
+  "tags": {
+    "name": "Electromecánicas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164505712,
+  "lat": 37.8856314,
+  "lon": -4.8130431,
+  "tags": {
+    "name": "Miralbaida",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164511577,
+  "lat": 37.8713097,
+  "lon": -4.7926143,
+  "tags": {
+    "name": "Parque Cruz Conde",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164511580,
+  "lat": 37.8770524,
+  "lon": -4.7902775,
+  "tags": {
+    "name": "Vista Alegre",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164515361,
+  "lat": 37.8897319,
+  "lon": -4.8129561,
+  "tags": {
+    "name": "Huerta de Santa Isabel Oeste",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1164516716,
+  "lat": 37.8946001,
+  "lon": -4.7533250,
+  "tags": {
+    "name": "Levante",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1241915926,
+  "lat": 37.9015338,
+  "lon": -4.8015303,
+  "tags": {
+    "name": "La Arruzafa",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1241934790,
+  "lat": 37.8104389,
+  "lon": -4.4620088,
+  "tags": {
+    "name": "Prágdena",
+    "place": "hamlet",
+    "population": "6",
+    "population:date": "2025",
+    "ref:ine": "14021002099"
+  }
+},
+{
+  "type": "node",
+  "id": 1241936612,
+  "lat": 37.9285143,
+  "lon": -4.8314512,
+  "tags": {
+    "name": "El Negrete",
+    "place": "hamlet",
+    "population": "224",
+    "population:date": "2025",
+    "ref:ine": "14021001104"
+  }
+},
+{
+  "type": "node",
+  "id": 1241942789,
+  "lat": 37.8827054,
+  "lon": -4.8208162,
+  "tags": {
+    "name": "Palmeras",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1241947487,
+  "lat": 37.8514176,
+  "lon": -4.8791177,
+  "tags": {
+    "name": "La Barquera",
+    "place": "hamlet",
+    "population": "83",
+    "population:date": "2025",
+    "ref:ine": "14021001501"
+  }
+},
+{
+  "type": "node",
+  "id": 1242004287,
+  "lat": 37.9094303,
+  "lon": -4.6210646,
+  "tags": {
+    "name": "Los Cansinos",
+    "place": "hamlet",
+    "population": "27",
+    "population:date": "2025",
+    "ref:ine": "14021000699"
+  }
+},
+{
+  "type": "node",
+  "id": 1664505065,
+  "lat": 38.0027632,
+  "lon": -4.7694687,
+  "tags": {
+    "name": "Cerro Muriano",
+    "place": "hamlet",
+    "population": "768",
+    "population:date": "2025",
+    "ref:ine": "14021000802"
+  }
+},
+{
+  "type": "node",
+  "id": 2076441093,
+  "lat": 37.8946343,
+  "lon": -4.8118077,
+  "tags": {
+    "name": "Camino de Turruñuelos",
+    "place": "neighbourhood",
+    "short_name": "Turruñuelos"
+  }
+},
+{
+  "type": "node",
+  "id": 2195548417,
+  "lat": 37.9288388,
+  "lon": -4.9026371,
+  "tags": {
+    "name": "Santa María de Trassierra",
+    "place": "hamlet",
+    "population": "404",
+    "population:date": "2025",
+    "ref:ine": "14021002305"
+  }
+},
+{
+  "type": "node",
+  "id": 2537174217,
+  "lat": 37.9324259,
+  "lon": -4.6699076,
+  "tags": {
+    "alt_name": "Alcolea de Córdoba",
+    "name": "Alcolea",
+    "place": "village",
+    "population": "2588",
+    "population:date": "2025",
+    "ref:ine": "14021000305",
+    "source": "Instituto Nacional de Estadística",
+    "wikidata": "Q5664192",
+    "wikipedia": "es:Alcolea (Córdoba)"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751375,
+  "lat": 37.8875156,
+  "lon": -4.7668701,
+  "tags": {
+    "alt_name": "Salesianos",
+    "name": "Cerro de la Golondrina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751384,
+  "lat": 37.8849510,
+  "lon": -4.7696480,
+  "tags": {
+    "name": "La Magdalena",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751388,
+  "lat": 37.8867323,
+  "lon": -4.7734700,
+  "tags": {
+    "name": "San Andrés-San Pablo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751396,
+  "lat": 37.8902015,
+  "lon": -4.7687050,
+  "tags": {
+    "name": "San Lorenzo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751400,
+  "lat": 37.8835973,
+  "lon": -4.7742094,
+  "tags": {
+    "name": "San Pedro",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2587751403,
+  "lat": 37.8822163,
+  "lon": -4.7694738,
+  "tags": {
+    "name": "Ribera",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5438278330,
+  "lat": 37.9253280,
+  "lon": -4.6551911,
+  "tags": {
+    "name": "Barriada del Ángel",
+    "place": "village",
+    "population": "1031",
+    "population:date": "2025",
+    "ref:ine": "14021000301"
+  }
+},
+{
+  "type": "node",
+  "id": 5664289061,
+  "lat": 37.9313321,
+  "lon": -4.6680792,
+  "tags": {
+    "name": "Ribera Baja",
+    "place": "neighbourhood",
+    "population": "626",
+    "population:date": "2025",
+    "ref:ine": "14021000307"
+  }
+},
+{
+  "type": "node",
+  "id": 10223921518,
+  "lat": 37.8844140,
+  "lon": -4.7644953,
+  "tags": {
+    "alt_name": "Barrio Fuensanta",
+    "name": "Polígono de la Fuensanta",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11194710117,
+  "lat": 37.9224939,
+  "lon": -4.7580664,
+  "tags": {
+    "name": "Peñatejada",
+    "place": "hamlet",
+    "population": "220",
+    "population:date": "2025",
+    "ref:ine": "14021001803"
+  }
+},
+{
+  "type": "node",
+  "id": 11194710141,
+  "lat": 37.9297110,
+  "lon": -4.7564765,
+  "tags": {
+    "name": "Urbanización Paraiso Arenal",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11194710142,
+  "lat": 37.9332794,
+  "lon": -4.7492691,
+  "tags": {
+    "name": "Urbanización Chabolo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11194710143,
+  "lat": 37.9256303,
+  "lon": -4.7609473,
+  "tags": {
+    "name": "Torreblanca",
+    "place": "hamlet",
+    "population": "424",
+    "population:date": "2025",
+    "ref:ine": "14021001804"
+  }
+},
+{
+  "type": "node",
+  "id": 11306563681,
+  "lat": 37.8327349,
+  "lon": -4.9273173,
+  "tags": {
+    "name": "Encinarejo de Córdoba",
+    "place": "village",
+    "population": "1402",
+    "population:date": "2025",
+    "ref:ine": "14021001001"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697481,
+  "lat": 37.8408025,
+  "lon": -4.9323212,
+  "tags": {
+    "name": "Veredón de los Frailes",
+    "place": "hamlet",
+    "population": "880",
+    "population:date": "2025",
+    "ref:ine": "14021002802"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697482,
+  "lat": 37.8474767,
+  "lon": -4.9142024,
+  "tags": {
+    "name": "Villarubia",
+    "place": "village",
+    "population": "1963",
+    "population:date": "2025",
+    "ref:ine": "14021002803"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697483,
+  "lat": 37.8566430,
+  "lon": -4.8982273,
+  "tags": {
+    "name": "Vereda Real Soriana",
+    "place": "hamlet",
+    "population": "778",
+    "population:date": "2025",
+    "ref:ine": "14021002801"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697484,
+  "lat": 37.8379544,
+  "lon": -4.8825919,
+  "tags": {
+    "name": "Majaneque",
+    "place": "hamlet",
+    "population": "369",
+    "population:date": "2025",
+    "ref:ine": "14021001505"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697485,
+  "lat": 37.8511990,
+  "lon": -4.8654117,
+  "tags": {
+    "name": "La Golondrina",
+    "place": "village",
+    "population": "1037",
+    "population:date": "2025",
+    "ref:ine": "14021001504"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697486,
+  "lat": 37.8614294,
+  "lon": -4.8811421,
+  "tags": {
+    "name": "Aguilarejo Alto y Bajo",
+    "place": "hamlet",
+    "population": "277",
+    "population:date": "2025",
+    "ref:ine": "14021001301"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697487,
+  "lat": 37.8692447,
+  "lon": -4.8851050,
+  "tags": {
+    "name": "La Gorgoja",
+    "place": "hamlet",
+    "population": "366",
+    "population:date": "2025",
+    "ref:ine": "14021001601"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697488,
+  "lat": 37.8766561,
+  "lon": -4.8873382,
+  "tags": {
+    "name": "Moroqui",
+    "place": "hamlet",
+    "population": "15",
+    "population:date": "2025",
+    "ref:ine": "14021001602"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697489,
+  "lat": 37.8420233,
+  "lon": -4.8557420,
+  "tags": {
+    "name": "Fontanar de Quintos",
+    "place": "hamlet",
+    "population": "563",
+    "population:date": "2025",
+    "ref:ine": "14021001503"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697490,
+  "lat": 37.8454983,
+  "lon": -4.8284208,
+  "tags": {
+    "name": "Cañuelo Bajo",
+    "place": "hamlet",
+    "population": "11",
+    "population:date": "2025",
+    "ref:ine": "14021002702"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697491,
+  "lat": 37.8594408,
+  "lon": -4.8198083,
+  "tags": {
+    "name": "El Alcaide",
+    "place": "village",
+    "population": "1426",
+    "population:date": "2025",
+    "ref:ine": "14021000201"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697492,
+  "lat": 37.8510560,
+  "lon": -4.8358601,
+  "tags": {
+    "name": "Santa Clara",
+    "place": "hamlet",
+    "population": "96",
+    "population:date": "2025",
+    "ref:ine": "14021000204"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697493,
+  "lat": 37.8563453,
+  "lon": -4.8457464,
+  "tags": {
+    "name": "Llanos del Castillo",
+    "place": "hamlet",
+    "population": "150",
+    "population:date": "2025",
+    "ref:ine": "14021001302"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697494,
+  "lat": 37.8559092,
+  "lon": -4.8336688,
+  "tags": {
+    "name": "Terrenos del Castillo",
+    "place": "hamlet",
+    "population": "185",
+    "population:date": "2025",
+    "ref:ine": "14021001303"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697495,
+  "lat": 37.8699800,
+  "lon": -4.8585526,
+  "tags": {
+    "name": "El Higuerón",
+    "place": "village",
+    "population": "2202",
+    "population:date": "2025",
+    "ref:ine": "14021001305"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697496,
+  "lat": 37.8676655,
+  "lon": -4.8333177,
+  "tags": {
+    "name": "Veredón de los Pinos",
+    "place": "hamlet",
+    "population": "15",
+    "population:date": "2025",
+    "ref:ine": "14021001304"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697497,
+  "lat": 37.9033808,
+  "lon": -4.8451891,
+  "tags": {
+    "name": "Casilla del Aire",
+    "place": "hamlet",
+    "population": "67",
+    "population:date": "2025",
+    "ref:ine": "14021000701"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697498,
+  "lat": 37.8989065,
+  "lon": -4.8525353,
+  "tags": {
+    "name": "La Gitana",
+    "place": "hamlet",
+    "population": "4",
+    "population:date": "2025",
+    "ref:ine": "14021000702"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697499,
+  "lat": 37.8976141,
+  "lon": -4.8814699,
+  "tags": {
+    "name": "El Hornillo",
+    "place": "hamlet",
+    "population": "52",
+    "population:date": "2025",
+    "ref:ine": "14021001101"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697500,
+  "lat": 37.9008792,
+  "lon": -4.8761972,
+  "tags": {
+    "name": "El Cruce",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697501,
+  "lat": 37.9108378,
+  "lon": -4.8770946,
+  "tags": {
+    "name": "Torrehoria",
+    "place": "hamlet",
+    "population": "58",
+    "population:date": "2025",
+    "ref:ine": "14021001106"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697502,
+  "lat": 37.9258236,
+  "lon": -4.8625223,
+  "tags": {
+    "name": "El Jardinito",
+    "place": "hamlet",
+    "population": "22",
+    "population:date": "2025",
+    "ref:ine": "14021001102"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697503,
+  "lat": 37.9255368,
+  "lon": -4.8917500,
+  "tags": {
+    "name": "Campo Alegre",
+    "place": "hamlet",
+    "population": "191",
+    "population:date": "2025",
+    "ref:ine": "14021002302"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697504,
+  "lat": 37.9375167,
+  "lon": -4.9038816,
+  "tags": {
+    "name": "La Caballera",
+    "place": "hamlet",
+    "population": "190",
+    "population:date": "2025",
+    "ref:ine": "14021002301"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697505,
+  "lat": 37.9180653,
+  "lon": -4.9006086,
+  "tags": {
+    "name": "El Salado",
+    "place": "hamlet",
+    "population": "163",
+    "population:date": "2025",
+    "ref:ine": "14021002304"
+  }
+},
+{
+  "type": "node",
+  "id": 11306697506,
+  "lat": 37.9429649,
+  "lon": -4.9257726,
+  "tags": {
+    "name": "El Puerto",
+    "place": "hamlet",
+    "population": "12",
+    "population:date": "2025",
+    "ref:ine": "14021002303"
+  }
+},
+{
+  "type": "node",
+  "id": 11618479842,
+  "lat": 37.8923473,
+  "lon": -4.7519982,
+  "tags": {
+    "name": "Fidiana",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280904,
+  "lat": 38.0082659,
+  "lon": -4.7927033,
+  "tags": {
+    "name": "Brimz",
+    "place": "hamlet",
+    "population": "42",
+    "population:date": "2025",
+    "ref:ine": "14021000801",
+    "wikidata": "Q22662098",
+    "wikipedia": "es:Brigada «Guzmán el Bueno» X"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280905,
+  "lat": 37.9703808,
+  "lon": -4.8766606,
+  "tags": {
+    "name": "Urbanización Las Solanas del Pilar",
+    "place": "hamlet",
+    "population": "32",
+    "population:date": "2025",
+    "ref:ine": "14021000402"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280906,
+  "lat": 37.9694201,
+  "lon": -4.8426311,
+  "tags": {
+    "alt_name": "Urbanización de las Jaras",
+    "name": "Las Jaras",
+    "place": "hamlet",
+    "population": "511",
+    "population:date": "2025",
+    "ref:ine": "14021000401"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280907,
+  "lat": 37.9426995,
+  "lon": -4.8467265,
+  "tags": {
+    "name": "Guardentera",
+    "place": "hamlet",
+    "population": "15",
+    "population:date": "2025",
+    "ref:ine": "14021001107"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280908,
+  "lat": 37.9335493,
+  "lon": -4.8382464,
+  "tags": {
+    "name": "El Melgarejo",
+    "place": "hamlet",
+    "population": "72",
+    "population:date": "2025",
+    "ref:ine": "14021001103"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280909,
+  "lat": 37.9407622,
+  "lon": -4.8264988,
+  "tags": {
+    "name": "Huerta de la Cruz",
+    "place": "hamlet",
+    "population": "7",
+    "population:date": "2025",
+    "ref:ine": "14021002206"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280910,
+  "lat": 37.9535023,
+  "lon": -4.8241297,
+  "tags": {
+    "name": "La Matriz",
+    "place": "hamlet",
+    "population": "10",
+    "population:date": "2025",
+    "ref:ine": "14021001702"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280911,
+  "lat": 37.9477860,
+  "lon": -4.8130177,
+  "tags": {
+    "name": "Santo Domingo",
+    "place": "hamlet",
+    "population": "56",
+    "population:date": "2025",
+    "ref:ine": "14021002501"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280912,
+  "lat": 37.9287399,
+  "lon": -4.8087669,
+  "tags": {
+    "name": "Los Morales",
+    "place": "neighbourhood",
+    "population": "71",
+    "population:date": "2025",
+    "ref:ine": "14021001701"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280913,
+  "lat": 37.9069637,
+  "lon": -4.7412567,
+  "tags": {
+    "name": "Campiñuela Baja",
+    "place": "hamlet",
+    "population": "438",
+    "population:date": "2025",
+    "ref:ine": "14021002202"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280914,
+  "lat": 37.9123825,
+  "lon": -4.7235309,
+  "tags": {
+    "name": "Universidad Laboral",
+    "place": "hamlet",
+    "population": "13",
+    "population:date": "2025",
+    "ref:ine": "14021002204"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280916,
+  "lat": 37.9375022,
+  "lon": -4.7585433,
+  "tags": {
+    "name": "Las Corralijas",
+    "place": "hamlet",
+    "population": "15",
+    "population:date": "2025",
+    "ref:ine": "14021001805"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280917,
+  "lat": 37.9307997,
+  "lon": -4.7542835,
+  "tags": {
+    "name": "Doña Manuela",
+    "place": "neighbourhood",
+    "population": "2366",
+    "population:date": "2025",
+    "ref:ine": "14021001801"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280918,
+  "lat": 37.9222430,
+  "lon": -4.7008983,
+  "tags": {
+    "name": "Montón de Tierra",
+    "place": "hamlet",
+    "population": "531",
+    "population:date": "2025",
+    "ref:ine": "14021002207"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280919,
+  "lat": 37.9353125,
+  "lon": -4.6840511,
+  "tags": {
+    "name": "Porrillas",
+    "place": "hamlet",
+    "population": "308",
+    "population:date": "2025",
+    "ref:ine": "14021000306"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280920,
+  "lat": 37.9399435,
+  "lon": -4.6845229,
+  "tags": {
+    "name": "Hospital Psiquiátrico",
+    "place": "hamlet",
+    "population": "25",
+    "population:date": "2025",
+    "ref:ine": "14021001802"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280921,
+  "lat": 37.9462387,
+  "lon": -4.6807132,
+  "tags": {
+    "name": "Urbanización Encinares de Alcolea",
+    "place": "hamlet",
+    "population": "865",
+    "population:date": "2025",
+    "ref:ine": "14021000302"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280922,
+  "lat": 37.9435193,
+  "lon": -4.6736388,
+  "tags": {
+    "name": "Urbanización El Sol",
+    "place": "hamlet",
+    "population": "481",
+    "population:date": "2025",
+    "ref:ine": "14021000304"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280923,
+  "lat": 37.8908563,
+  "lon": -4.7065458,
+  "tags": {
+    "name": "Las Quemadas",
+    "place": "hamlet",
+    "population": "446",
+    "population:date": "2025",
+    "ref:ine": "14021002208"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280924,
+  "lat": 37.9012889,
+  "lon": -4.7214417,
+  "tags": {
+    "name": "Las Quemadillas",
+    "place": "hamlet",
+    "population": "887",
+    "population:date": "2025",
+    "ref:ine": "14021002210"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280925,
+  "lat": 37.8828884,
+  "lon": -4.7477920,
+  "tags": {
+    "name": "Camino Lope García",
+    "place": "hamlet",
+    "population": "4",
+    "population:date": "2025",
+    "ref:ine": "14021002209"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280926,
+  "lat": 37.8792556,
+  "lon": -4.7471426,
+  "tags": {
+    "name": "Camino Carbonell",
+    "place": "hamlet",
+    "population": "48",
+    "population:date": "2025",
+    "ref:ine": "14021002203"
+  }
+},
+{
+  "type": "node",
+  "id": 11939280927,
+  "lat": 37.8745999,
+  "lon": -4.7531902,
+  "tags": {
+    "name": "El Arenal",
+    "place": "hamlet",
+    "population": "6",
+    "population:date": "2025",
+    "ref:ine": "14021002201"
+  }
+},
+{
+  "type": "node",
+  "id": 11942889878,
+  "lat": 37.9420066,
+  "lon": -4.8198153,
+  "tags": {
+    "name": "San Cristóbal",
+    "place": "hamlet",
+    "population": "9",
+    "population:date": "2025",
+    "ref:ine": "14021001703"
+  }
+},
+{
+  "type": "node",
+  "id": 11942889879,
+  "lat": 37.9578618,
+  "lon": -4.7480039,
+  "tags": {
+    "name": "Las Pitas",
+    "place": "hamlet",
+    "population": "194",
+    "population:date": "2025",
+    "ref:ine": "14021001603"
+  }
+},
+{
+  "type": "node",
+  "id": 11942889880,
+  "lat": 37.9154010,
+  "lon": -4.7686129,
+  "tags": {
+    "name": "Pedroches",
+    "place": "hamlet",
+    "population": "249",
+    "population:date": "2025",
+    "ref:ine": "14021001999"
+  }
+},
+{
+  "type": "node",
+  "id": 11944415992,
+  "lat": 37.7864666,
+  "lon": -4.7007716,
+  "tags": {
+    "name": "Atalayuela",
+    "place": "hamlet",
+    "population": "51",
+    "population:date": "2025",
+    "ref:ine": "14021002602"
+  }
+},
+{
+  "type": "node",
+  "id": 11944415993,
+  "lat": 37.7349085,
+  "lon": -4.6338745,
+  "tags": {
+    "name": "Santa Cruz",
+    "place": "hamlet",
+    "population": "584",
+    "population:date": "2025",
+    "ref:ine": "14021002901"
+  }
+},
+{
+  "type": "node",
+  "id": 12635649920,
+  "lat": 37.8400098,
+  "lon": -4.6173915,
+  "tags": {
+    "name": "Cortijo del Rubio",
+    "place": "hamlet",
+    "population": "11",
+    "population:date": "2025",
+    "ref:ine": "14021001502"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138743,
+  "lat": 37.8813656,
+  "lon": -4.7743937,
+  "tags": {
+    "name": "San Francisco-Ribera",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138744,
+  "lat": 37.8973432,
+  "lon": -4.7792566,
+  "tags": {
+    "name": "Santa Rosa",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138745,
+  "lat": 37.8459690,
+  "lon": -4.7977209,
+  "tags": {
+    "name": "Polígono Industrial Amargacena",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138746,
+  "lat": 37.8905530,
+  "lon": -4.7480464,
+  "tags": {
+    "name": "Polígono Industrial El Granadal",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138747,
+  "lat": 37.8861119,
+  "lon": -4.7892183,
+  "tags": {
+    "name": "Cercadilla-Medina Azahara",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138748,
+  "lat": 37.8797038,
+  "lon": -4.7790501,
+  "tags": {
+    "name": "Catedral",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138749,
+  "lat": 37.8799430,
+  "lon": -4.8166466,
+  "tags": {
+    "name": "Parque Azahara",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138750,
+  "lat": 37.8798414,
+  "lon": -4.7645688,
+  "tags": {
+    "name": "Arcángel",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138751,
+  "lat": 37.8990280,
+  "lon": -4.7569192,
+  "tags": {
+    "name": "Fátima",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138752,
+  "lat": 37.8824496,
+  "lon": -4.7570640,
+  "tags": {
+    "name": "Santuario",
+    "place": "neighbourhood",
+    "short_name": "Fidiana"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138753,
+  "lat": 37.9016778,
+  "lon": -4.7689891,
+  "tags": {
+    "name": "Polígono Industrial Chinales",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138754,
+  "lat": 37.8845919,
+  "lon": -4.8032785,
+  "tags": {
+    "name": "Huerta de Santa Isabel",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138755,
+  "lat": 37.8732189,
+  "lon": -4.7660387,
+  "tags": {
+    "name": "El Arenal",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138756,
+  "lat": 37.8893337,
+  "lon": -4.7552133,
+  "tags": {
+    "name": "Cañero",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138757,
+  "lat": 37.9047255,
+  "lon": -4.7581530,
+  "tags": {
+    "name": "Polígono Industrial Pedroches",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14106138758,
+  "lat": 37.8531700,
+  "lon": -4.7945667,
+  "tags": {
+    "name": "Polígono Industrial Torrecillas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "relation",
+  "id": 343207,
+  "center": {
+    "lat": 37.8486700,
+    "lon": -4.6750139
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name:br": "Kordoba;Kordova",
+    "alt_name:en": "Cordova",
+    "boundary": "administrative",
+    "idee:name": "Córdoba",
+    "ine:municipio": "14021",
+    "name": "Córdoba",
+    "name:ar": "قرطبة",
+    "name:be": "Кордава",
+    "name:bg": "Кордоба",
+    "name:br": "Kordou",
+    "name:ca": "Còrdova",
+    "name:el": "Κόρδοβα",
+    "name:en": "Córdoba",
+    "name:es": "Córdoba",
+    "name:eu": "Kordoba",
+    "name:ext": "Córduba",
+    "name:fr": "Cordoue",
+    "name:he": "קורדובה",
+    "name:id": "Kordoba",
+    "name:it": "Cordova",
+    "name:ja": "コルドバ",
+    "name:ko": "코르도바",
+    "name:la": "Corduba",
+    "name:pt": "Córdova",
+    "name:ru": "Кордова",
+    "name:sr": "Кордоба",
+    "name:ur": "قرطبہ",
+    "name:zh": "科尔多瓦",
+    "name:zh-Hans": "科尔多瓦",
+    "name:zh-Hant": "哥多華",
+    "population": "324159",
+    "population:date": "2025",
+    "ref:ine": "14021000000",
+    "source": "BDLL25, EGRN, Instituto Geográfico Nacional",
+    "type": "boundary",
+    "wikidata": "Q5818",
+    "wikipedia": "es:Córdoba (España)"
+  }
+},
+{
+  "type": "relation",
+  "id": 349016,
+  "center": {
+    "lat": 37.9567093,
+    "lon": -4.7933727
+  },
+  "tags": {
+    "ISO3166-2": "ES-CO",
+    "admin_level": "6",
+    "alt_name:br": "Kordoba;Kordova",
+    "alt_name:en": "Cordova",
+    "boundary": "administrative",
+    "ine:provincia": "14",
+    "name": "Córdoba",
+    "name:ar": "قرطبة",
+    "name:be": "Кордава",
+    "name:bg": "Кордоба",
+    "name:br": "Kordou",
+    "name:ca": "Província de Còrdova",
+    "name:el": "Κόρδοβα",
+    "name:en": "Córdoba",
+    "name:es": "Córdoba",
+    "name:eu": "Kordoba",
+    "name:ext": "Córduba",
+    "name:fr": "Cordoue",
+    "name:he": "קורדובה",
+    "name:id": "Kordoba",
+    "name:it": "Cordova",
+    "name:ja": "コルドバ",
+    "name:ko": "코르도바",
+    "name:pt": "Córdova",
+    "name:ru": "Кордова",
+    "name:sr": "Кордоба",
+    "name:uk": "Кордова",
+    "name:zh": "科尔多瓦",
+    "official_name": "Provincia de Córdoba",
+    "official_name:be": "Правінцыя Кордава",
+    "official_name:es": "Provincia de Córdoba",
+    "place": "province",
+    "ref:nuts": "ES613",
+    "ref:nuts:3": "ES613",
+    "type": "boundary",
+    "wikidata": "Q81972",
+    "wikipedia": "es:Provincia de Córdoba (España)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253534,
+  "center": {
+    "lat": 37.8616981,
+    "lon": -4.7840379
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Sur",
+    "type": "boundary",
+    "wikidata": "Q5808891",
+    "wikipedia": "es:Distrito Sur (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253535,
+  "center": {
+    "lat": 37.8813760,
+    "lon": -4.7583025
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Sureste",
+    "type": "boundary",
+    "wikidata": "Q5808899",
+    "wikipedia": "es:Distrito Sureste"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253536,
+  "center": {
+    "lat": 37.8842875,
+    "lon": -4.7758511
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Centro",
+    "type": "boundary",
+    "wikidata": "Q5808731",
+    "wikipedia": "es:Distrito Centro (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253537,
+  "center": {
+    "lat": 37.8724919,
+    "lon": -4.7948147
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Poniente Sur",
+    "type": "boundary",
+    "wikidata": "Q6082456",
+    "wikipedia": "es:Poniente Sur"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253538,
+  "center": {
+    "lat": 37.8950577,
+    "lon": -4.7602708
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Levante",
+    "type": "boundary",
+    "wikidata": "Q5808849",
+    "wikipedia": "es:Distrito Levante"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253539,
+  "center": {
+    "lat": 37.8898152,
+    "lon": -4.8162809
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Poniente Norte",
+    "type": "boundary",
+    "wikidata": "Q6082453",
+    "wikipedia": "es:Poniente Norte"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253540,
+  "center": {
+    "lat": 37.8900598,
+    "lon": -4.7973330
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name": "Distrito Noroeste",
+    "boundary": "administrative",
+    "name": "Distrito Norte Centro",
+    "type": "boundary",
+    "wikidata": "Q5808866",
+    "wikipedia": "es:Distrito Noroeste (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253541,
+  "center": {
+    "lat": 37.9133906,
+    "lon": -4.7852020
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Distrito Norte Sierra",
+    "type": "boundary",
+    "wikidata": "Q6045100",
+    "wikipedia": "es:Norte-Sierra"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253542,
+  "center": {
+    "lat": 37.8872416,
+    "lon": -4.7781502
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Miguel-Capuchinos",
+    "type": "boundary",
+    "wikidata": "Q6119400",
+    "wikipedia": "es:San Miguel-Capuchinos"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253543,
+  "center": {
+    "lat": 37.8850737,
+    "lon": -4.8040060
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta de Santa Isabel",
+    "type": "boundary",
+    "wikidata": "Q5904207",
+    "wikipedia": "es:Huerta de Santa Isabel"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253544,
+  "center": {
+    "lat": 37.9152045,
+    "lon": -4.7975252
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Brillante",
+    "type": "boundary",
+    "wikidata": "Q5821058",
+    "wikipedia": "es:El Brillante (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253545,
+  "center": {
+    "lat": 37.8892051,
+    "lon": -4.7546805
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Cañero",
+    "type": "boundary",
+    "wikidata": "Q5759591",
+    "wikipedia": "es:Cañero"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253546,
+  "center": {
+    "lat": 37.8662372,
+    "lon": -4.7800436
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Sector Sur",
+    "type": "boundary",
+    "wikidata": "Q9075437",
+    "wikipedia": "es:Sector Sur"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253547,
+  "center": {
+    "lat": 37.9047551,
+    "lon": -4.7586134
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Industrial Pedroches",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253548,
+  "center": {
+    "lat": 37.8900516,
+    "lon": -4.7603669
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Viñuela-Rescatado",
+    "type": "boundary",
+    "wikidata": "Q6164463",
+    "wikipedia": "es:Viñuela-Rescatado"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253549,
+  "center": {
+    "lat": 37.8941598,
+    "lon": -4.7753528
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Cayetano",
+    "type": "boundary",
+    "wikidata": "Q5821231",
+    "wikipedia": "es:El Carmen (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253550,
+  "center": {
+    "lat": 37.8939941,
+    "lon": -4.7616587
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Sagunto",
+    "type": "boundary",
+    "wikidata": "Q5478834",
+    "wikipedia": "es:Sagunto (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253551,
+  "center": {
+    "lat": 37.8524637,
+    "lon": -4.7913608
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Industrial Torrecillas",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253552,
+  "center": {
+    "lat": 37.8812888,
+    "lon": -4.7737928
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Francisco-Ribera",
+    "type": "boundary",
+    "wikidata": "Q6118732",
+    "wikipedia": "es:San Francisco-Ribera"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253553,
+  "center": {
+    "lat": 37.8889083,
+    "lon": -4.7984108
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Arroyo del Moro",
+    "type": "boundary",
+    "wikidata": "Q5706229",
+    "wikipedia": "es:Arroyo del Moro"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253554,
+  "center": {
+    "lat": 37.9054295,
+    "lon": -4.7817055
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Asomadilla",
+    "type": "boundary",
+    "wikidata": "Q5709403",
+    "wikipedia": "es:Asomadilla"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253555,
+  "center": {
+    "lat": 37.8828633,
+    "lon": -4.8208334
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Palmeras",
+    "type": "boundary",
+    "wikidata": "Q2888303",
+    "wikipedia": "es:Palmeras (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253556,
+  "center": {
+    "lat": 37.8827206,
+    "lon": -4.7691074
+  },
+  "tags": {
+    "admin_level": "10",
+    "alt_name": "Santiago",
+    "boundary": "administrative",
+    "name": "Ribera",
+    "type": "boundary",
+    "wikidata": "Q6120789",
+    "wikipedia": "es:Santiago (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253557,
+  "center": {
+    "lat": 37.8873465,
+    "lon": -4.7905140
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Cercadilla-Medina Azahara",
+    "type": "boundary",
+    "wikidata": "Q5762486",
+    "wikipedia": "es:Cercadilla-Medina Azahara"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253558,
+  "center": {
+    "lat": 37.8898126,
+    "lon": -4.8055805
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Parque Figueroa",
+    "type": "boundary",
+    "wikidata": "Q6062192",
+    "wikipedia": "es:Parque Figueroa"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253559,
+  "center": {
+    "lat": 37.8959816,
+    "lon": -4.7831135
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta de San Rafael",
+    "type": "boundary",
+    "wikidata": "Q5904200",
+    "wikipedia": "es:Huerta de San Rafael"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253560,
+  "center": {
+    "lat": 37.8874034,
+    "lon": -4.7663015
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Cerro de la Golondrina",
+    "type": "boundary",
+    "wikidata": "Q5763384",
+    "wikipedia": "es:Cerro de la Golondrina-Salesianos"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253561,
+  "center": {
+    "lat": 37.8791263,
+    "lon": -4.7796998
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Catedral",
+    "type": "boundary",
+    "wikidata": "Q5721073",
+    "wikipedia": "es:Barrio de la Catedral (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253562,
+  "center": {
+    "lat": 37.8937154,
+    "lon": -4.7857278
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta de la Reina",
+    "type": "boundary",
+    "wikidata": "Q5904215",
+    "wikipedia": "es:Huerta de la Reina"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253563,
+  "center": {
+    "lat": 37.8874424,
+    "lon": -4.7827972
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Centro Comercial",
+    "type": "boundary",
+    "wikidata": "Q6408561",
+    "wikipedia": "es:Centro Comercial (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253564,
+  "center": {
+    "lat": 37.8791552,
+    "lon": -4.7649499
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Arcángel",
+    "type": "boundary",
+    "wikidata": "Q5703282",
+    "wikipedia": "es:El Arcángel (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253565,
+  "center": {
+    "lat": 37.8829955,
+    "lon": -4.7731054
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Pedro",
+    "type": "boundary",
+    "wikidata": "Q5721045",
+    "wikipedia": "es:Barrio de San Pedro (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253566,
+  "center": {
+    "lat": 37.8766737,
+    "lon": -4.7905106
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Vista Alegre",
+    "type": "boundary",
+    "wikidata": "Q6163968",
+    "wikipedia": "es:Vista Alegre (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253567,
+  "center": {
+    "lat": 37.8853503,
+    "lon": -4.8140251
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Miralbaida",
+    "type": "boundary",
+    "wikidata": "Q6018053",
+    "wikipedia": "es:Miralbaida"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253568,
+  "center": {
+    "lat": 37.8897341,
+    "lon": -4.7743703
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Santa Marina",
+    "type": "boundary",
+    "wikidata": "Q6120502",
+    "wikipedia": "es:Santa Marina (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253569,
+  "center": {
+    "lat": 37.8601208,
+    "lon": -4.7811144
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Guadalquivir",
+    "type": "boundary",
+    "wikidata": "Q5490319",
+    "wikipedia": "es:Guadalquivir (barrio)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253570,
+  "center": {
+    "lat": 37.8828675,
+    "lon": -4.7570203
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Santuario",
+    "type": "boundary",
+    "wikidata": "Q5655761",
+    "wikipedia": "es:Santuario (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253571,
+  "center": {
+    "lat": 37.8950008,
+    "lon": -4.7974545
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Arruzafilla",
+    "type": "boundary",
+    "wikidata": "Q5706370",
+    "wikipedia": "es:Arruzafilla"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253572,
+  "center": {
+    "lat": 37.9025329,
+    "lon": -4.7678865
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Industrial Chinales",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253573,
+  "center": {
+    "lat": 37.8657915,
+    "lon": -4.7947990
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Parque Cruz Conde",
+    "type": "boundary",
+    "wikidata": "Q6062108",
+    "wikipedia": "es:Parque Cruz Conde"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253574,
+  "center": {
+    "lat": 37.8947120,
+    "lon": -4.7664332
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Fuensantilla-Edisol",
+    "type": "boundary",
+    "wikidata": "Q5870100",
+    "wikipedia": "es:Fuensantilla-Edisol"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253575,
+  "center": {
+    "lat": 37.8910613,
+    "lon": -4.7785837
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Molinos Altas",
+    "type": "boundary",
+    "wikidata": "Q5745848",
+    "wikipedia": "es:Campo de la Merced-Molinos Alta"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253576,
+  "center": {
+    "lat": 37.8970939,
+    "lon": -4.8163317
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Camino de Turruñuelos",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253577,
+  "center": {
+    "lat": 37.9000433,
+    "lon": -4.7856408
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Camping",
+    "type": "boundary",
+    "wikidata": "Q5795822",
+    "wikipedia": "es:Cámping (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253578,
+  "center": {
+    "lat": 37.8926597,
+    "lon": -4.7530139
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Parque Fidiana",
+    "type": "boundary",
+    "wikidata": "Q2889504",
+    "wikipedia": "es:Fidiana"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253579,
+  "center": {
+    "lat": 37.8789243,
+    "lon": -4.7845383
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta del Rey de Vallellano",
+    "type": "boundary",
+    "wikidata": "Q2918951",
+    "wikipedia": "es:Huerta del Rey-Vallellano"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253580,
+  "center": {
+    "lat": 37.8771340,
+    "lon": -4.7737098
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Campo de la Verdad-Miraflores",
+    "type": "boundary",
+    "wikidata": "Q5745853",
+    "wikipedia": "es:Campo de la Verdad-Miraflores"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253581,
+  "center": {
+    "lat": 37.9023714,
+    "lon": -4.7936295
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Tablero",
+    "type": "boundary",
+    "wikidata": "Q5823462",
+    "wikipedia": "es:El Tablero (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253582,
+  "center": {
+    "lat": 37.8679642,
+    "lon": -4.7729481
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Fray Albino",
+    "type": "boundary",
+    "wikidata": "Q5868834",
+    "wikipedia": "es:Fray Albino"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253583,
+  "center": {
+    "lat": 37.9045496,
+    "lon": -4.8038804
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Patriarca",
+    "type": "boundary",
+    "wikidata": "Q2842934",
+    "wikipedia": "es:El Patriarca"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253584,
+  "center": {
+    "lat": 37.8834627,
+    "lon": -4.7968427
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta de la Marquesa",
+    "type": "boundary",
+    "wikidata": "Q5904210",
+    "wikipedia": "es:Huerta de la Marquesa"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253585,
+  "center": {
+    "lat": 37.8962926,
+    "lon": -4.7788889
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Santa Rosa",
+    "type": "boundary",
+    "wikidata": "Q6120670",
+    "wikipedia": "es:Santa Rosa (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253586,
+  "center": {
+    "lat": 37.8764258,
+    "lon": -4.7989320
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Poniente",
+    "type": "boundary",
+    "wikidata": "Q6082200",
+    "wikipedia": "es:Polígono de Poniente"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253587,
+  "center": {
+    "lat": 37.8752709,
+    "lon": -4.7833768
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Basilio",
+    "type": "boundary",
+    "wikidata": "Q5721035",
+    "wikipedia": "es:Barrio de San Basilio"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253588,
+  "center": {
+    "lat": 37.8459847,
+    "lon": -4.7969272
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Industrial Amargacena",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253589,
+  "center": {
+    "lat": 37.8906697,
+    "lon": -4.7488326
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono Industrial El Granadal",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253590,
+  "center": {
+    "lat": 37.8898219,
+    "lon": -4.7684819
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Lorenzo",
+    "type": "boundary",
+    "wikidata": "Q6119203",
+    "wikipedia": "es:San Lorenzo (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253591,
+  "center": {
+    "lat": 37.8814496,
+    "lon": -4.7903784
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Ciudad Jardín",
+    "type": "boundary",
+    "wikidata": "Q5770650",
+    "wikipedia": "es:Ciudad Jardín (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253592,
+  "center": {
+    "lat": 37.8867629,
+    "lon": -4.7729248
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Andrés-San Pablo",
+    "type": "boundary",
+    "wikidata": "Q6118264",
+    "wikipedia": "es:San Andrés-San Pablo"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253593,
+  "center": {
+    "lat": 37.8852988,
+    "lon": -4.7696346
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "La Magdalena",
+    "type": "boundary",
+    "wikidata": "Q5964162",
+    "wikipedia": "es:La Magdalena (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253594,
+  "center": {
+    "lat": 37.8940608,
+    "lon": -4.7914319
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Moreras",
+    "type": "boundary",
+    "wikidata": "Q6024134",
+    "wikipedia": "es:Moreras"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253595,
+  "center": {
+    "lat": 37.8799452,
+    "lon": -4.8169462
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Parque Azahara",
+    "type": "boundary",
+    "wikidata": "Q6062017",
+    "wikipedia": "es:Parque Azahara"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253596,
+  "center": {
+    "lat": 37.8892024,
+    "lon": -4.8127679
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Huerta de Santa Isabel Oeste",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253597,
+  "center": {
+    "lat": 37.8826716,
+    "lon": -4.7828579
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "La Trinidad, San Juan y Todos los Santos",
+    "type": "boundary",
+    "wikidata": "Q5965385",
+    "wikipedia": "es:La Trinidad (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253598,
+  "center": {
+    "lat": 37.9082491,
+    "lon": -4.7769768
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Naranjo",
+    "type": "boundary",
+    "wikidata": "Q5822600",
+    "wikipedia": "es:El Naranjo (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253599,
+  "center": {
+    "lat": 37.8928157,
+    "lon": -4.7737156
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Ollerías",
+    "type": "boundary",
+    "wikidata": "Q6050151",
+    "wikipedia": "es:Ollerías (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253600,
+  "center": {
+    "lat": 37.8994674,
+    "lon": -4.7582551
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Fátima",
+    "type": "boundary",
+    "wikidata": "Q5473992",
+    "wikipedia": "es:Fátima (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253601,
+  "center": {
+    "lat": 37.8965065,
+    "lon": -4.8079123
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "San Rafael de la Albaida",
+    "type": "boundary",
+    "wikidata": "Q6119660",
+    "wikipedia": "es:San Rafael de la Albaida"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253602,
+  "center": {
+    "lat": 37.8905657,
+    "lon": -4.7935273
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Las Margaritas",
+    "type": "boundary",
+    "wikidata": "Q5970550",
+    "wikipedia": "es:Las Margaritas (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253603,
+  "center": {
+    "lat": 37.8834673,
+    "lon": -4.7779831
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Salvador y la Compañía",
+    "type": "boundary",
+    "wikidata": "Q5823268",
+    "wikipedia": "es:El Salvador y la Compañía"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253604,
+  "center": {
+    "lat": 37.8942020,
+    "lon": -4.7531209
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Levante",
+    "type": "boundary",
+    "wikidata": "Q5974103",
+    "wikipedia": "es:Levante (barrio)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253605,
+  "center": {
+    "lat": 37.8979300,
+    "lon": -4.7756937
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Valdeolleros",
+    "type": "boundary",
+    "wikidata": "Q6158741",
+    "wikipedia": "es:Valdeolleros"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253606,
+  "center": {
+    "lat": 37.8823631,
+    "lon": -4.8125159
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Electromecánicas",
+    "type": "boundary",
+    "wikidata": "Q5829070",
+    "wikipedia": "es:Electromecánicas"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253607,
+  "center": {
+    "lat": 37.8955086,
+    "lon": -4.7696862
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Zumbacón-Gavilán",
+    "type": "boundary",
+    "wikidata": "Q9097937",
+    "wikipedia": "es:Zumbacón-Gavilán"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253608,
+  "center": {
+    "lat": 37.8836277,
+    "lon": -4.7997160
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Olivos Borrachos",
+    "type": "boundary",
+    "wikidata": "Q6050106",
+    "wikipedia": "es:Olivos Borrachos"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253609,
+  "center": {
+    "lat": 37.8736973,
+    "lon": -4.7638592
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "El Arenal",
+    "type": "boundary",
+    "wikidata": "Q5820870",
+    "wikipedia": "es:El Arenal (Córdoba)"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253610,
+  "center": {
+    "lat": 37.9296626,
+    "lon": -4.8088118
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Los Morales",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21253611,
+  "center": {
+    "lat": 37.8857235,
+    "lon": -4.7616974
+  },
+  "tags": {
+    "admin_level": "10",
+    "boundary": "administrative",
+    "name": "Polígono de la Fuensanta",
+    "type": "boundary",
+    "wikidata": "Q5870093",
+    "wikipedia": "es:Fuensanta (Córdoba)"
+  }
+}
+
+  ]
+}

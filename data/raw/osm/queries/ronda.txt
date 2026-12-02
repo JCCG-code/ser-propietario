@@ -1,0 +1,1 @@
+[out:json][timeout:120];rel["ine:municipio"="14021"];map_to_area->.c;(way(area.c)["highway"]["name"~"Ronda Oeste|Omeyas|Ronda de Poniente|Variante Oeste",i];way(area.c)["highway"]["tunnel"="yes"]["highway"~"trunk|primary|motorway|secondary"];);out tags center;

@@ -1,0 +1,1 @@
+[out:json][timeout:240];rel["ine:municipio"="14021"];map_to_area->.c;(node(area.c)["natural"="tree"];way(area.c)["natural"="tree_row"];);out skel center;

@@ -1,0 +1,538 @@
+{
+ "Campo de la Verdad-Miraflores": {
+  "viviendas_muestra": 337,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 100.0,
+  "suelo_rustico": 0.0
+ },
+ "Camino de Turruñuelos": {
+  "viviendas_muestra": 466,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.2
+ },
+ "El Higuerón": {
+  "viviendas_muestra": 1519,
+  "muestra": "radio ~1,5 km",
+  "inund_q10": 2.1,
+  "inund_q100": 7.1,
+  "inund_q500": 7.6,
+  "suelo_rustico": 22.1
+ },
+ "El Patriarca": {
+  "viviendas_muestra": 1513,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Parque Azahara": {
+  "viviendas_muestra": 1406,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Miralbaida": {
+  "viviendas_muestra": 1655,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Rafael de la Albaida": {
+  "viviendas_muestra": 488,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Villarubia": {
+  "viviendas_muestra": 1894,
+  "muestra": "radio ~1,5 km",
+  "inund_q10": 3.4,
+  "inund_q100": 5.0,
+  "inund_q500": 5.4,
+  "suelo_rustico": 5.4
+ },
+ "Las Margaritas": {
+  "viviendas_muestra": 3259,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Parque Fidiana": {
+  "viviendas_muestra": 844,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Los Morales": {
+  "viviendas_muestra": 42,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Asomadilla": {
+  "viviendas_muestra": 444,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Electromecánicas": {
+  "viviendas_muestra": 551,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Arroyo del Moro": {
+  "viviendas_muestra": 1862,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "La Magdalena": {
+  "viviendas_muestra": 658,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "El Naranjo": {
+  "viviendas_muestra": 2244,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Cañero": {
+  "viviendas_muestra": 2284,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta de la Reina": {
+  "viviendas_muestra": 2841,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Arcángel": {
+  "viviendas_muestra": 2295,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 35.4,
+  "inund_q500": 47.3,
+  "suelo_rustico": 0.0
+ },
+ "Olivos Borrachos": {
+  "viviendas_muestra": 617,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Vista Alegre": {
+  "viviendas_muestra": 1819,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta de Santa Isabel Oeste": {
+  "viviendas_muestra": 2148,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Moreras": {
+  "viviendas_muestra": 1706,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Arruzafilla": {
+  "viviendas_muestra": 3053,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Ribera": {
+  "viviendas_muestra": 1044,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.1,
+  "suelo_rustico": 0.0
+ },
+ "San Andrés-San Pablo": {
+  "viviendas_muestra": 1701,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Zumbacón-Gavilán": {
+  "viviendas_muestra": 687,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta de Santa Isabel": {
+  "viviendas_muestra": 2135,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Cayetano": {
+  "viviendas_muestra": 912,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Alcolea": {
+  "viviendas_muestra": 2273,
+  "muestra": "radio ~1,5 km",
+  "inund_q10": 0.1,
+  "inund_q100": 9.5,
+  "inund_q500": 15.2,
+  "suelo_rustico": 6.6
+ },
+ "San Pedro": {
+  "viviendas_muestra": 1163,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Fuensantilla-Edisol": {
+  "viviendas_muestra": 3027,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Polígono Guadalquivir": {
+  "viviendas_muestra": 3527,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Polígono Poniente": {
+  "viviendas_muestra": 4806,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Camping": {
+  "viviendas_muestra": 961,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Santa Rosa": {
+  "viviendas_muestra": 1666,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Francisco-Ribera": {
+  "viviendas_muestra": 585,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.5,
+  "suelo_rustico": 0.0
+ },
+ "Santa Marina": {
+  "viviendas_muestra": 1568,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "El Brillante": {
+  "viviendas_muestra": 434,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.7
+ },
+ "Polígono de la Fuensanta": {
+  "viviendas_muestra": 3364,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 6.7,
+  "suelo_rustico": 0.0
+ },
+ "Valdeolleros": {
+  "viviendas_muestra": 4902,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Ollerías": {
+  "viviendas_muestra": 1572,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Sagunto": {
+  "viviendas_muestra": 2439,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Lorenzo": {
+  "viviendas_muestra": 2102,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Fátima": {
+  "viviendas_muestra": 5986,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Fray Albino": {
+  "viviendas_muestra": 2810,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 20.0,
+  "inund_q500": 53.4,
+  "suelo_rustico": 0.0
+ },
+ "Ciudad Jardín": {
+  "viviendas_muestra": 10073,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Cercadilla-Medina Azahara": {
+  "viviendas_muestra": 2415,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Viñuela-Rescatado": {
+  "viviendas_muestra": 5191,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "El Tablero": {
+  "viviendas_muestra": 268,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Palmeras": {
+  "viviendas_muestra": 719,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta de San Rafael": {
+  "viviendas_muestra": 2260,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Santuario": {
+  "viviendas_muestra": 1794,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 8.7,
+  "inund_q500": 35.5,
+  "suelo_rustico": 0.0
+ },
+ "Cerro de la Golondrina": {
+  "viviendas_muestra": 2345,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Molinos Altas": {
+  "viviendas_muestra": 789,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Catedral": {
+  "viviendas_muestra": 1065,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Basilio": {
+  "viviendas_muestra": 473,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Levante": {
+  "viviendas_muestra": 2730,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta del Rey de Vallellano": {
+  "viviendas_muestra": 1175,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "El Salvador y la Compañía": {
+  "viviendas_muestra": 385,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "San Miguel-Capuchinos": {
+  "viviendas_muestra": 924,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Huerta de la Marquesa": {
+  "viviendas_muestra": 923,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Centro Comercial": {
+  "viviendas_muestra": 5148,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Parque Cruz Conde": {
+  "viviendas_muestra": 246,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 2.4
+ },
+ "La Trinidad, San Juan y Todos los Santos": {
+  "viviendas_muestra": 893,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ },
+ "Sector Sur": {
+  "viviendas_muestra": 6253,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 41.5,
+  "suelo_rustico": 0.0
+ },
+ "Parque Figueroa": {
+  "viviendas_muestra": 2136,
+  "muestra": "barrio",
+  "inund_q10": 0.0,
+  "inund_q100": 0.0,
+  "inund_q500": 0.0,
+  "suelo_rustico": 0.0
+ }
+}

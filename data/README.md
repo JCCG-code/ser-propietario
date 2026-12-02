@@ -1,0 +1,18 @@
+# data/ — base de conocimiento del proyecto
+
+> ⚠️ **Solo con consentimiento del usuario.** No modificar, sobrescribir, borrar ni regenerar nada aquí sin un "sí" explícito (ver `CLAUDE.md`). Leer es libre.
+
+| Carpeta | Contenido | Origen | Fecha de descarga |
+|---|---|---|---|
+| `raw/osm/` | Límites de barrios/distritos, lugares, Ronda Oeste, servicios, árboles, vías principales (JSON de Overpass) | OpenStreetMap (ODbL) | 2026-12-02 |
+| `raw/osm/queries/` | Consultas Overpass exactas que generaron cada JSON | — | 2026-12-02 |
+| `raw/catastro/edificios/` | Edificios del Catastro (GML INSPIRE) por barrio; `_tN` = trozos de una misma zona | Catastro, WFS INSPIRE BU | 2026-12-02 |
+| `raw/idealista/` | Precios de venta €/m² por distrito y subzona, noviembre 2026 (copiados del navegador, con URL por fila) | idealista | 2026-12-02 |
+| `processed/barrios/` | `access.json` (tiempos andando/coche), `amen_stats.json` (servicios, verde, ruido proxy), `catastro_stats.json` (épocas y tipología), `ranking.json`/`ranking.csv` (67 zonas, con subíndices 0–100), `pesos.json` (pesos v3 + penalizaciones, editables por la app), `riesgo_stats.json` (inundable y suelo rústico) | Scripts de `tools/barrios/` | 2026-12-02 |
+
+Cómo se generan: `tools/barrios/README.md`. Cómo se interpretan: `brain/barrios/criterio-ranking.md`.
+
+| Carpeta (añadido 2026-12-02) | Contenido | Origen |
+|---|---|---|
+| `raw/inundabilidad/` | `Zi_laminas_q10/q100/q500.json` — láminas de inundación del SNCZI, entorno de Córdoba | WFS MITECO |
+| `raw/catastro/pedanias/` | 108 teselas de edificios del Catastro en un radio de ~1,5 km de El Higuerón, Villarrubia y Alcolea | `tools/barrios/pedanias_dl.py` |

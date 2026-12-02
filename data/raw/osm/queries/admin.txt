@@ -1,0 +1,1 @@
+[out:json][timeout:120];rel["ine:municipio"="14021"];map_to_area->.c;(rel(area.c)["boundary"="administrative"];node(area.c)["place"~"neighbourhood|suburb|quarter|village|hamlet"];way(area.c)["place"~"neighbourhood|suburb|quarter"];rel(area.c)["place"~"neighbourhood|suburb|quarter"];);out tags center;
