@@ -53,7 +53,7 @@ Proyecto: C:/Users/jccua/Documents/claude-workspace/ser-propietario (usa rutas r
 5. Cada ~20 s (computer → wait 10, dos veces), consulta __estado(). Actualiza .claude/progreso/scan-<fuente>.json con
    {"label": "Scan <fuente>", "done": paginas, "total": ceil(total / <por_pagina>)}. Sigue hasta que fin sea true.
    Si "errores" menciona captcha o bloqueo: NO reintentes. Borra el progreso, cierra la pestaña e informa.
-6. javascript_tool → __selecciona('<fuente>', <max_por_escaneo>). Apunta lo que devuelve.
+6. javascript_tool → <seleccion> (tal cual sale de prepara.py: lleva el máximo y los filtros del usuario). Apunta lo que devuelve.
 7. javascript_tool → __trozo(0, 100). Guárdalo TAL CUAL con Write en .cache/scan/<fuente>-1-0.json. No lo resumas ni lo modifiques.
 8. Ejecuta: python tools/viviendas/junta_lote.py <fuente> 1 <paginas> <total> <paginas> [errores…]
 9. Solo si el paso 8 ha ido bien: javascript_tool → __confirma()
