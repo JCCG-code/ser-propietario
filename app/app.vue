@@ -7,14 +7,13 @@ useHead({
 
 useSeoMeta({
   titleTemplate: t => (t ? `${t} · Ser propietario` : 'Ser propietario'),
-  description: 'Búsqueda de vivienda en Córdoba: barrios, calidad de construcción y viviendas analizadas.'
+  description: 'Búsqueda de vivienda en Córdoba: viviendas analizadas con su veredicto.'
 })
 
 const route = useRoute()
 const enlaces = computed(() => [
-  { label: 'Barrios', to: '/barrios', icon: 'i-lucide-map', active: route.path.startsWith('/barrios') },
-  { label: 'Guía de calidad', to: '/calidad', icon: 'i-lucide-hammer' },
-  { label: 'Mis viviendas', to: '/viviendas', icon: 'i-lucide-house' }
+  { label: 'Viviendas', to: '/', icon: 'i-lucide-house', active: route.path === '/' || route.path.startsWith('/viviendas') },
+  { label: 'Guía de calidad', to: '/calidad', icon: 'i-lucide-hammer' }
 ])
 </script>
 
@@ -28,12 +27,22 @@ const enlaces = computed(() => [
       <UNavigationMenu :items="enlaces" />
 
       <template #right>
+        <UTooltip text="Motor: cómo se puntúan los barrios">
+          <UButton
+            to="/motor"
+            icon="i-lucide-settings-2"
+            label="Motor"
+            color="neutral"
+            :variant="route.path.startsWith('/motor') ? 'soft' : 'ghost'"
+            class="hidden sm:inline-flex"
+          />
+        </UTooltip>
         <UColorModeButton />
       </template>
 
       <template #body>
         <UNavigationMenu
-          :items="enlaces"
+          :items="[...enlaces, { label: 'Motor (barrios)', to: '/motor', icon: 'i-lucide-settings-2' }]"
           orientation="vertical"
           class="-mx-2.5"
         />

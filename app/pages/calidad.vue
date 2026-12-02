@@ -8,7 +8,7 @@ useSeoMeta({ title: 'Guía de calidad' })
       icon="i-lucide-construction"
       title="Guía de calidad"
       description="Esta sección está en preparación."
-      :actions="[{ label: 'Ir a barrios', to: '/barrios', icon: 'i-lucide-map' }]"
+      :actions="[{ label: 'Ir a viviendas', to: '/', icon: 'i-lucide-house' }]"
     />
   </UContainer>
 </template>

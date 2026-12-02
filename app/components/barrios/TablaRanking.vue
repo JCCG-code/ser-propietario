@@ -49,7 +49,7 @@ const columns: TableColumn<Fila>[] = [
     accessorKey: 'nombre',
     header: cabecera('Zona'),
     cell: ({ row }) => h('div', {}, [
-      h(NuxtLink, { to: `/barrios/${row.original.slug}`, class: 'font-medium text-highlighted hover:text-primary' }, () => row.original.nombre),
+      h(NuxtLink, { to: `/motor/${row.original.slug}`, class: 'font-medium text-highlighted hover:text-primary' }, () => row.original.nombre),
       h('p', { class: 'text-xs text-muted' }, row.original.tipo === 'barrio' ? row.original.distrito : 'Pedanía')
     ])
   },

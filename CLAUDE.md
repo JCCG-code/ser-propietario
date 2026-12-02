@@ -38,13 +38,14 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 
 ## App (Nuxt 4 + Nuxt UI 4)
 
+- **Lo principal son las opciones de vivienda** (anuncios que el usuario considera): cada una con su veredicto. El ranking de barrios es el **motor** que alimenta ese veredicto; va en una pestaña secundaria («Motor») para ajustarlo, no es protagonista. Sin mapa.
 - La raíz del proyecto es la app Nuxt: código en `app/` (estructura de Nuxt 4), dependencias con **pnpm**.
 - Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Comprobar: `pnpm lint` y `pnpm typecheck`.
 - La app lee directamente `data/processed/barrios/ranking.json` y `pesos.json`. Recalcula el ranking en el navegador (`app/utils/ranking.ts`) con la misma fórmula que `tools/barrios/score.py`. **Si cambia la fórmula en uno, cambiarla en el otro.**
-- Secciones: Barrios (hecha), Guía de calidad y Mis viviendas (pendientes). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
+- Secciones: Viviendas (principal, en `/`, pendiente), Motor = ranking de barrios (hecho, en `/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
 - Los pesos que el usuario cambie en la app se guardan en `localStorage` del navegador, no en `pesos.json`.
 
 ## Trabajo futuro (fuera de alcance por ahora)
 
 - ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- App: Guía de calidad en lenguaje llano (`content/`), Mis viviendas (análisis de `pruebas/`), mapa de barrios, publicar en internet sin ficheros `privado: true`.
+- App: Guía de calidad en lenguaje llano (`content/`), Mis viviendas (análisis de `pruebas/`), publicar en internet sin ficheros `privado: true`.
