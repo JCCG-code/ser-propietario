@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Viviendas' })
 
-const { viviendas, resumen, status, mias, marcar } = useViviendas()
+const { viviendas, resumen, status, refresh, mias, marcar } = useViviendas()
 
 type Vista = 'candidatas' | 'favoritas' | 'todas' | 'descartadas'
 const vista = useState<Vista>('viv-vista', () => 'candidatas')
@@ -11,8 +11,6 @@ const orden = useState<'nota' | 'coste' | 'nuevas' | 'm2'>('viv-orden', () => 'n
 const soloExterior = useState('viv-ext', () => false)
 const soloGaraje = useState('viv-gar', () => false)
 const busca = useState('viv-busca', () => '')
-const pagina = useState('viv-pag', () => 1)
-const POR_PAGINA = 24
 
 const vistas = computed(() => [
   { label: 'Candidatas', value: 'candidatas', icon: 'i-lucide-sparkles' },
@@ -49,9 +47,25 @@ const filtradas = computed(() => {
 })
 
 watch([vista, tipo, presupuesto, orden, soloExterior, soloGaraje, busca], () => {
-  pagina.value = 1
+  cuantas.value = BLOQUE
 })
-const visibles = computed(() => filtradas.value.slice((pagina.value - 1) * POR_PAGINA, pagina.value * POR_PAGINA))
+const visibles = computed(() => filtradas.value.slice(0, cuantas.value))
+
+// Scroll infinito: se muestran BLOQUE más cada vez que el final de la lista se acerca a la pantalla.
+const BLOQUE = 24
+const cuantas = ref(BLOQUE)
+const fin = useTemplateRef<HTMLElement>('fin')
+let observador: IntersectionObserver | undefined
+onMounted(() => {
+  observador = new IntersectionObserver((e) => {
+    if (e[0]?.isIntersecting && cuantas.value < filtradas.value.length) cuantas.value += BLOQUE
+  }, { rootMargin: '600px' })
+  watch(fin, (el, antes) => {
+    if (antes) observador?.unobserve(antes)
+    if (el) observador?.observe(el)
+  }, { immediate: true })
+})
+onBeforeUnmount(() => observador?.disconnect())
 
 const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
   .map(([f, d]) => `${FUENTES[f] ?? f}: ${num(d.leidos)}${d.total_portal ? ` de ${num(d.total_portal)}` : ''}`).join(' · '))
@@ -62,14 +76,18 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
     <UPageHeader
       title="Viviendas"
       description="Cada opción con su nota: zona (motor de barrios), dinero (coste con impuestos y reforma frente a 220.000 €) y extras (cochera, exterior). Las mejores se analizan a fondo con la guía de calidad."
-    />
+    >
+      <template #links>
+        <ViviendasModalScan @terminado="refresh()" />
+      </template>
+    </UPageHeader>
 
     <UEmpty
       v-if="status !== 'pending' && !viviendas.length"
       class="py-16"
       icon="i-lucide-house-plus"
       title="Aún no hay viviendas"
-      description="Ejecuta /scan-living en Claude Code para rastrear idealista, fotocasa y obra nueva."
+      description="Pulsa «Escanear» (con /scan-living escucha activo en Claude Code) para rastrear idealista, fotocasa y obra nueva."
       :actions="[{ label: 'Ver el motor', to: '/motor', icon: 'i-lucide-settings-2', color: 'neutral', variant: 'subtle' }]"
     />
 
@@ -143,15 +161,15 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
       />
 
       <div
-        v-if="filtradas.length > POR_PAGINA"
-        class="mt-8 flex justify-center"
+        ref="fin"
+        class="h-px"
+      />
+      <p
+        v-if="filtradas.length > BLOQUE && visibles.length >= filtradas.length"
+        class="mt-6 text-center text-sm text-muted"
       >
-        <UPagination
-          v-model:page="pagina"
-          :total="filtradas.length"
-          :items-per-page="POR_PAGINA"
-        />
-      </div>
+        Fin de la lista
+      </p>
     </template>
   </UContainer>
 </template>

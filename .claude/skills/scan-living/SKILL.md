@@ -15,12 +15,13 @@ Pipeline: **extraer** (por fuente, en lotes) → **unir** (`tools/viviendas/norm
 | `/scan-living` | Escaneo completo de todas las fuentes activas |
 | `/scan-living <fuente>` | Solo esa fuente (p. ej. `/scan-living fotocasa`) |
 | `/scan-living … max N` | Cambia el máximo de nuevas por web en este escaneo (10 por defecto) |
+| `/scan-living escucha` | Conecta esta sesión con la app: el botón «Escanear» de la web lanza el escaneo (§4) |
 | `/scan-living analiza <clave>` | Análisis a fondo de una vivienda (`fuente:id`) con el brain |
 | `/scan-living añade <url>` | Añadir una web nueva como fuente |
 
 ## 1. Escaneo
 
-1. Leer `data/viviendas/fuentes.json`. Ignorar las fuentes con `"activa": false`.
+1. `python tools/viviendas/prepara.py [fuente…]`: devuelve los filtros y las fuentes activas con las URLs ya resueltas (las plantillas `{precio}`, `{hab}` y `{dorms_idealista}` de `fuentes.json`). Usar `abrir`, `llamada` y `comando` de su salida. Los filtros se editan desde la app o a mano en `data/viviendas/fuentes.json`.
 2. **Fuentes `modo: "script"`**: ejecutar su `comando` directamente con Bash, sin subagente.
 3. **Fuentes `modo: "navegador"`**: idealista y fotocasa bloquean el acceso automatizado desde la terminal. Se leen desde el Chrome del usuario, como un usuario normal: **nunca** con curl, falsificando el User-Agent ni saltando captchas.
    - **Un subagente por fuente** (`Agent`, `subagent_type: general-purpose`), con el prompt de §1.1. Fuentes distintas en paralelo.
@@ -38,7 +39,7 @@ Pipeline: **extraer** (por fuente, en lotes) → **unir** (`tools/viviendas/norm
 
 ### 1.1 Prompt del subagente de una fuente
 
-Sustituir `<…>` con los valores de `fuentes.json`.
+Sustituir `<…>` con los valores de la salida de `prepara.py`.
 
 ```
 Escanea <nombre> desde el Chrome del usuario y quédate solo con las <max_por_escaneo> mejores nuevas.
@@ -93,6 +94,22 @@ Para una vivienda concreta (la elige el usuario, o una candidata destacada).
 2. Campos mínimos por anuncio: `id`, `precio`, `m2`, `hab`, `tipo`, `zona` o `lat`/`lon`, `img`, `url` (si no se deduce del id) y `marcas` (usar `__marcas(texto)`).
 3. Si la URL de una vivienda no sale del id, ajustar `url_abs` / `img_abs` en `normaliza.py`.
 4. Probar con 1–2 páginas, añadir la fuente a `fuentes.json` y confirmar al usuario.
+
+## 4. Puente con la app — `/scan-living escucha`
+
+La app (`/`, botón «Escanear») no puede hablar directamente con Claude Code: se comunican por ficheros en `.claude/puente/` (gitignored).
+
+1. Lanzar con Bash, **en segundo plano** (`run_in_background: true`): `bash tools/viviendas/escucha.sh`
+   - Mientras espera no gasta tokens. Escribe un latido en `.claude/puente/escucha.json` cada 5 s; la app lo ve y muestra «Claude conectado».
+   - Decir al usuario en una línea que la sesión queda escuchando y que deje Claude Code y Chrome abiertos.
+2. Cuando la web pide un escaneo, escribe `.claude/puente/peticion.json` (`{"estado": "pendiente", "pedido": …, "fuentes": null | [ids]}`). El script termina y su salida despierta a esta sesión.
+3. Al despertar:
+   - Poner `"estado": "en_curso"` en `peticion.json`.
+   - Hacer el escaneo de §1 con las fuentes pedidas (todas las activas si `fuentes` es null). Los filtros ya están guardados en `fuentes.json`. La app enseña el progreso leyendo `.claude/progreso/scan-*.json`.
+   - Al acabar, escribir `.claude/puente/resultado.json` (`{"fecha": "AAAA-MM-DD HH:MM", "resumen": "una línea: N nuevas, M bajadas, errores"}`) y **borrar** `peticion.json`. La app detecta que ha terminado y recarga las viviendas.
+   - Si falla: borrar `peticion.json` igualmente y poner el error en `resultado.json`.
+   - **Volver a lanzar `escucha.sh` en segundo plano**, para seguir conectado.
+4. Para dejar de escuchar: parar la tarea de fondo (TaskStop). El latido se borra solo.
 
 ## Reglas
 

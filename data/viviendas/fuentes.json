@@ -1,10 +1,10 @@
 {
-  "descripcion": "Webs que rastrea /scan-living. Para añadir una, el usuario da la URL y Claude escribe su extractor (ver .claude/skills/scan-living/SKILL.md, «Añadir una fuente»).",
+  "descripcion": "Webs que rastrea /scan-living y filtros del escaneo. Los filtros se editan desde la app (botón «Escanear») o a mano. Las URLs llevan plantillas {precio}, {hab} y {dorms_idealista}; tools/viviendas/prepara.py las resuelve.",
   "filtros": {
     "precio_max_portal": 225000,
     "hab_min": 2,
     "max_por_escaneo": 10,
-    "nota": "Los filtros del portal (precio y dormitorios) van en la URL. Después, en el navegador, __selecciona() descarta y puntúa con el motor y solo pasan las max_por_escaneo mejores NUEVAS de cada web (más las que bajen de precio). Lo ya enviado se recuerda en el localStorage del portal."
+    "nota": "Filtros del portal (precio, dormitorios) en la URL. Después, en el navegador, __selecciona() descarta y puntúa con el motor y solo pasan las max_por_escaneo mejores NUEVAS de cada web (más las que bajen de precio)."
   },
   "fuentes": [
     {
@@ -12,9 +12,9 @@
       "nombre": "idealista",
       "activa": true,
       "modo": "navegador",
-      "abrir": "https://www.idealista.com/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/",
+      "abrir": "https://www.idealista.com/venta-viviendas/cordoba-cordoba/con-precio-hasta_{precio},{dorms_idealista}/",
       "extractor": "tools/viviendas/extractores/idealista.js",
-      "llamada": "__idealista('/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/')",
+      "llamada": "__idealista('/venta-viviendas/cordoba-cordoba/con-precio-hasta_{precio},{dorms_idealista}/')",
       "por_pagina": 30
     },
     {
@@ -22,9 +22,9 @@
       "nombre": "fotocasa",
       "activa": true,
       "modo": "navegador",
-      "abrir": "https://www.fotocasa.es/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l?maxPrice=225000&minRooms=2",
+      "abrir": "https://www.fotocasa.es/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l?maxPrice={precio}&minRooms={hab}",
       "extractor": "tools/viviendas/extractores/fotocasa.js",
-      "llamada": "__fotocasa('/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l', 'maxPrice=225000&minRooms=2')",
+      "llamada": "__fotocasa('/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l', 'maxPrice={precio}&minRooms={hab}')",
       "por_pagina": 31
     },
     {
