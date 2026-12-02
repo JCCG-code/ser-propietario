@@ -45,6 +45,15 @@ export interface Pesos {
   vida_resto: Record<SubVida, number>
   bonus_casa_max: number
   penalizaciones: { inundable_max: number, suelo_rustico_max: number }
+  vivienda: PesosVivienda
+}
+
+export interface PesosVivienda {
+  zona: number
+  dinero: number
+  extras: number
+  extras_detalle: { garaje: number, exterior: number, casa: number, accesible: number }
+  dinero_tramos: { ideal: number, objetivo: number, maximo: number }
 }
 
 export interface Fila extends Barrio {

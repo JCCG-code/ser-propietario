@@ -42,10 +42,11 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 - La raíz del proyecto es la app Nuxt: código en `app/` (estructura de Nuxt 4), dependencias con **pnpm**.
 - Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Comprobar: `pnpm lint` y `pnpm typecheck`.
 - La app lee directamente `data/processed/barrios/ranking.json` y `pesos.json`. Recalcula el ranking en el navegador (`app/utils/ranking.ts`) con la misma fórmula que `tools/barrios/score.py`. **Si cambia la fórmula en uno, cambiarla en el otro.**
-- Secciones: Viviendas (principal, en `/`, pendiente), Motor = ranking de barrios (hecho, en `/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
+- Secciones: Viviendas (principal, en `/`; detalle en `/viviendas/<fuente>/<id>`; lee `data/viviendas/anuncios.json` vía `server/api/viviendas.get.ts`; nota = zona·dinero·extras con pesos `vivienda` de `pesos.json`, en `app/utils/viviendas.ts`), Motor = ranking de barrios (hecho, en `/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
 - Los pesos que el usuario cambie en la app se guardan en `localStorage` del navegador, no en `pesos.json`.
 
 ## Trabajo futuro (fuera de alcance por ahora)
 
 - ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- App: Guía de calidad en lenguaje llano (`content/`), Viviendas (opciones reales rastreadas en idealista, fotocasa, obranuevacordoba y similares), publicar en internet sin ficheros `privado: true`.
+- Rastreo de viviendas: skill `/scan-living` (`.claude/skills/scan-living/SKILL.md`), fuentes en `data/viviendas/fuentes.json`, scripts en `tools/viviendas/`. idealista y fotocasa solo desde Chrome (nunca curl).
+- App: Guía de calidad en lenguaje llano (`content/`), publicar en internet sin ficheros `privado: true`.

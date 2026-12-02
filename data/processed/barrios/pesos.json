@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "fecha": "2026-12-02",
   "descripcion": "Pesos del ranking de barrios. Editables desde la app; los subíndices (0-100) están en ranking.json.",
   "principal": {
@@ -26,5 +26,22 @@
     "suelo_rustico_max": 20,
     "inundable_formula": "riesgo = 2*%T10 + 1*%(T100-T10) + 0.5*%(T500-T100)",
     "suelo_rustico_formula": "riesgo = 3*%viviendas en suelo rustico"
+  },
+  "vivienda": {
+    "descripcion": "Cómo se valora cada vivienda (0-100). zona = nota del barrio en el motor; dinero = coste total frente al presupuesto; extras = cochera, exterior, casa, accesibilidad.",
+    "zona": 0.45,
+    "dinero": 0.35,
+    "extras": 0.2,
+    "extras_detalle": {
+      "garaje": 40,
+      "exterior": 30,
+      "casa": 20,
+      "accesible": 10
+    },
+    "dinero_tramos": {
+      "ideal": 200000,
+      "objetivo": 220000,
+      "maximo": 240000
+    }
   }
 }

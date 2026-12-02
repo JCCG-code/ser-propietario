@@ -1,0 +1,39 @@
+{
+  "descripcion": "Webs que rastrea /scan-living. Para añadir una, el usuario da la URL y Claude escribe su extractor (ver .claude/skills/scan-living/SKILL.md, «Añadir una fuente»).",
+  "filtros": {
+    "precio_max_portal": 225000,
+    "hab_min": 2,
+    "nota": "precio_max_portal deja margen: con ITP 7 % + gastos, 225.000 € ≈ 243.000 € de compra; el triaje descarta lo que pase de 240.000 €."
+  },
+  "fuentes": [
+    {
+      "id": "idealista",
+      "nombre": "idealista",
+      "activa": true,
+      "modo": "navegador",
+      "abrir": "https://www.idealista.com/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/",
+      "extractor": "tools/viviendas/extractores/idealista.js",
+      "llamada": "__idealista('/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/', DESDE, HASTA)",
+      "por_pagina": 30,
+      "lote_paginas": 10
+    },
+    {
+      "id": "fotocasa",
+      "nombre": "fotocasa",
+      "activa": true,
+      "modo": "navegador",
+      "abrir": "https://www.fotocasa.es/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l?maxPrice=225000&minRooms=2",
+      "extractor": "tools/viviendas/extractores/fotocasa.js",
+      "llamada": "__fotocasa('/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l', 'maxPrice=225000&minRooms=2', DESDE, HASTA)",
+      "por_pagina": 31,
+      "lote_paginas": 10
+    },
+    {
+      "id": "obranuevaencordoba",
+      "nombre": "Obra nueva en Córdoba",
+      "activa": true,
+      "modo": "script",
+      "comando": "python tools/viviendas/obranueva.py data/viviendas/raw"
+    }
+  ]
+}

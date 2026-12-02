@@ -1,19 +1,157 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Viviendas' })
+
+const { viviendas, resumen, status, mias, marcar } = useViviendas()
+
+type Vista = 'candidatas' | 'favoritas' | 'todas' | 'descartadas'
+const vista = useState<Vista>('viv-vista', () => 'candidatas')
+const tipo = useState<'todas' | 'piso' | 'casa'>('viv-tipo', () => 'todas')
+const presupuesto = useState<'todo' | 'ok' | 'justo'>('viv-presu', () => 'todo')
+const orden = useState<'nota' | 'coste' | 'nuevas' | 'm2'>('viv-orden', () => 'nota')
+const soloExterior = useState('viv-ext', () => false)
+const soloGaraje = useState('viv-gar', () => false)
+const busca = useState('viv-busca', () => '')
+const pagina = useState('viv-pag', () => 1)
+const POR_PAGINA = 24
+
+const vistas = computed(() => [
+  { label: 'Candidatas', value: 'candidatas', icon: 'i-lucide-sparkles' },
+  { label: 'Me interesan', value: 'favoritas', icon: 'i-lucide-heart' },
+  { label: 'Todas', value: 'todas', icon: 'i-lucide-list' },
+  { label: 'Descartadas', value: 'descartadas', icon: 'i-lucide-circle-x' }
+])
+
+const normal = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+const filtradas = computed(() => {
+  const q = normal(busca.value.trim())
+  const lista = viviendas.value.filter((v) => {
+    const mia = mias.value[v.clave]?.estado
+    const fuera = v.triaje === 'descartada' || v.estado_anuncio === 'retirado' || mia === 'descartada'
+    if (vista.value === 'candidatas' && fuera) return false
+    if (vista.value === 'favoritas' && mia !== 'favorita' && mia !== 'visitada') return false
+    if (vista.value === 'descartadas' && !fuera) return false
+    if (tipo.value !== 'todas' && v.categoria !== tipo.value) return false
+    if (presupuesto.value === 'ok' && v.coste.nivel !== 'ok') return false
+    if (presupuesto.value === 'justo' && v.coste.nivel === 'fuera') return false
+    if (soloExterior.value && !v.tieneExterior) return false
+    if (soloGaraje.value && !v.tieneGaraje) return false
+    if (q && !normal([v.titulo, v.barrio, v.zona_portal, v.calle, ...v.barrios_posibles].filter(Boolean).join(' ')).includes(q)) return false
+    return true
+  })
+  const cmp: Record<typeof orden.value, (a: Valorada, b: Valorada) => number> = {
+    nota: (a, b) => b.nota - a.nota,
+    coste: (a, b) => (a.coste.total ?? Infinity) - (b.coste.total ?? Infinity),
+    nuevas: (a, b) => b.primera_vez.localeCompare(a.primera_vez) || b.nota - a.nota,
+    m2: (a, b) => (b.m2 ?? 0) - (a.m2 ?? 0)
+  }
+  return lista.sort(cmp[orden.value])
+})
+
+watch([vista, tipo, presupuesto, orden, soloExterior, soloGaraje, busca], () => {
+  pagina.value = 1
+})
+const visibles = computed(() => filtradas.value.slice((pagina.value - 1) * POR_PAGINA, pagina.value * POR_PAGINA))
+
+const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
+  .map(([f, d]) => `${FUENTES[f] ?? f}: ${num(d.leidos)}${d.total_portal ? ` de ${num(d.total_portal)}` : ''}`).join(' · '))
 </script>
 
 <template>
   <UContainer class="py-8">
     <UPageHeader
       title="Viviendas"
-      description="Las opciones que estoy mirando, cada una con su veredicto: si está bien construida, si la zona merece la pena y si entra en el presupuesto (220.000 € con todo; hasta 240.000 € solo si lo merece)."
+      description="Cada opción con su nota: zona (motor de barrios), dinero (coste con impuestos y reforma frente a 220.000 €) y extras (cochera, exterior). Las mejores se analizan a fondo con la guía de calidad."
     />
+
     <UEmpty
+      v-if="status !== 'pending' && !viviendas.length"
       class="py-16"
       icon="i-lucide-house-plus"
       title="Aún no hay viviendas"
-      description="En preparación: aquí aparecerán los anuncios analizados."
+      description="Ejecuta /scan-living en Claude Code para rastrear idealista, fotocasa y obra nueva."
       :actions="[{ label: 'Ver el motor', to: '/motor', icon: 'i-lucide-settings-2', color: 'neutral', variant: 'subtle' }]"
     />
+
+    <template v-else>
+      <p
+        v-if="resumen"
+        class="mt-4 text-xs text-muted"
+      >
+        Último rastreo: {{ new Date(resumen.actualizado).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) }} · {{ fuentesTexto }}
+      </p>
+
+      <div class="mt-4 flex flex-col gap-3">
+        <UTabs
+          v-model="vista"
+          :items="vistas"
+          :content="false"
+          variant="link"
+        />
+        <div class="flex flex-wrap items-center gap-2">
+          <UInput
+            v-model="busca"
+            icon="i-lucide-search"
+            placeholder="Barrio o calle…"
+            class="w-52"
+          />
+          <USelect
+            v-model="tipo"
+            :items="[{ label: 'Pisos y casas', value: 'todas' }, { label: 'Solo pisos', value: 'piso' }, { label: 'Solo casas', value: 'casa' }]"
+            class="w-36"
+          />
+          <USelect
+            v-model="presupuesto"
+            :items="[{ label: 'Cualquier coste', value: 'todo' }, { label: 'Hasta 220.000 €', value: 'ok' }, { label: 'Hasta 240.000 €', value: 'justo' }]"
+            class="w-40"
+          />
+          <USelect
+            v-model="orden"
+            :items="[{ label: 'Mejor nota', value: 'nota' }, { label: 'Más barata (con todo)', value: 'coste' }, { label: 'Más recientes', value: 'nuevas' }, { label: 'Más grande', value: 'm2' }]"
+            icon="i-lucide-arrow-down-wide-narrow"
+            class="w-48"
+          />
+          <USwitch
+            v-model="soloExterior"
+            label="Con exterior"
+          />
+          <USwitch
+            v-model="soloGaraje"
+            label="Con cochera"
+          />
+          <span class="ml-auto text-sm text-muted">{{ num(filtradas.length) }} viviendas</span>
+        </div>
+      </div>
+
+      <div
+        v-if="visibles.length"
+        class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        <ViviendasTarjeta
+          v-for="v in visibles"
+          :key="v.clave"
+          :v="v"
+          :mia="mias[v.clave]"
+          @marcar="c => marcar(v.clave, c)"
+        />
+      </div>
+      <UEmpty
+        v-else
+        class="py-12"
+        icon="i-lucide-filter-x"
+        title="Nada con estos filtros"
+      />
+
+      <div
+        v-if="filtradas.length > POR_PAGINA"
+        class="mt-8 flex justify-center"
+      >
+        <UPagination
+          v-model:page="pagina"
+          :total="filtradas.length"
+          :items-per-page="POR_PAGINA"
+        />
+      </div>
+    </template>
   </UContainer>
 </template>

@@ -1,0 +1,468 @@
+{
+ "resumen": {
+  "actualizado": "2026-12-02T19:38:15",
+  "fuentes": {
+   "obranuevaencordoba": {
+    "fichero": "obranuevaencordoba-2026-12-02.json",
+    "fecha": "2026-12-02T19:38:14",
+    "total_portal": 7,
+    "leidos": 7,
+    "paginas": "1",
+    "errores": [],
+    "completo": true
+   }
+  },
+  "total": 7,
+  "activos": 7,
+  "candidatas": 3,
+  "sin_barrio": 1
+ },
+ "anuncios": [
+  {
+   "clave": "obranuevaencordoba:central-lofts-apartments",
+   "fuente": "obranuevaencordoba",
+   "id": "central-lofts-apartments",
+   "url": "https://obranuevaencordoba.es/promocion/central-lofts-apartments/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2024/10/Central-Lofts-Apartments-01.jpg",
+   "titulo": "Central Lofts & Apartments",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.890823889690765,
+   "lon": -4.789098978818565,
+   "barrio": "Las Margaritas",
+   "barrios_posibles": [
+    "Las Margaritas"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": null,
+   "m2": null,
+   "hab": null,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": null,
+    "impuestos": null,
+    "reforma_estimada": null,
+    "total": null,
+    "nivel": null
+   },
+   "triaje": "descartada",
+   "motivos": [
+    "Sin precio"
+   ],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [],
+   "analisis": null,
+   "resumen": "Descripción Central Loft & Apartments es una promoción de obra nueva ubicada en uno de los enclaves estratégicos de Córdoba, en la confluencia de la renovada Avenida de Trassierra con la amplia y reformada calle Vicente de los Ríos. 100% VENDIDO Última Plaza de garaje disponible Disponible última plaza garaje, situada en planta baja. Muy cómoda, hazte ahora con una plaza de aparcamiento a 2 minutos de la estación de tren y muy cerca del centro. Además, un barrio con escasez de garajes y zonas de aparcamiento. Precio 30.000 euros + 21% IVA Ubicación Central Lofts & Apartments ﻿ Información legal y económica La información contenida en este anuncio tiene carácter meramente informativo y no con",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:cruz-conde-living",
+   "fuente": "obranuevaencordoba",
+   "id": "cruz-conde-living",
+   "url": "https://obranuevaencordoba.es/promocion/cruz-conde-living/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2025/11/Cruz-Conde-Living-04.jpg",
+   "titulo": "Cruz Conde Living",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.86872972839498,
+   "lon": -4.794414975745505,
+   "barrio": "Parque Cruz Conde",
+   "barrios_posibles": [
+    "Parque Cruz Conde"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 241138,
+   "m2": null,
+   "hab": null,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 270145,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": null,
+    "total": 270145,
+    "nivel": "fuera"
+   },
+   "triaje": "descartada",
+   "motivos": [
+    "Solo la compra ya supera 240.000 €"
+   ],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 241138
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción Abierta la comercialización de la Fase 2 del conjunto residencial Cruz Conde Living . Cruz Conde Living, residencial exclusivo en Córdoba capital, junto al Parque Cruz Conde, en la Avenida Menéndez Pidal, 2. Una localización estratégica por su conectividad, servicios esenciales y entorno urbano consolidado. Disfruta de un entorno verde y perfectamente comunicado con el centro. Naturaleza, ciudad y confort. La Fase 2 se compone de 26 viviendas de 2, 3 y 4 dormitorios, distribuidas en apartamentos, pisos y áticos con terrazas, con plaza de garaje y trastero incluidos en el precio de venta. Precio desde 241.138 € + IVA . (Plaza de garaje y trastero incluidos en precio) Dispone de am",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:edificio-conecta",
+   "fuente": "obranuevaencordoba",
+   "id": "edificio-conecta",
+   "url": "https://obranuevaencordoba.es/promocion/edificio-conecta/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2026/09/Edificio-Conecta-01.jpg",
+   "titulo": "Edificio Conecta",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.87914088381128,
+   "lon": -4.819447661428849,
+   "barrio": "Parque Azahara",
+   "barrios_posibles": [
+    "Parque Azahara"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 171000,
+   "m2": 79.23,
+   "hab": 2,
+   "hab_opciones": [
+    2,
+    3
+   ],
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "vpo",
+    "cooperativa",
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [
+    "vpo",
+    "cooperativa"
+   ],
+   "coste": {
+    "compra": 192152,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": 0,
+    "total": 192152,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 171000
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción Edificio Conecta es una promoción, de 41 Viviendas con garaje y trastero, de Protección Oficial en régimen de cooperativa, que combina diseño contemporáneo, funcionalidad y eficiencia. Una oportunidad para acceder a un hogar moderno en una zona en expansión, bien conectada y con alto potencial en Córdoba. Esta ubicación permite disfrutar de algo cada vez más difícil en la ciudad: espacio, tranquilidad y la cercanía de zonas verdes donde desconectar, sin dejar de tener todo lo que necesitas a pocos minutos de casa. Viviendas protegidas en régimen de vivienda de precio limitado, optimizadas para tu primera residencia. Diseño urbano pensado para tu comodidad. Construcción eficiente,",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:insur-avora",
+   "fuente": "obranuevaencordoba",
+   "id": "insur-avora",
+   "url": "https://obranuevaencordoba.es/promocion/insur-avora/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2026/10/261123-Insur-Avora-destacada.jpg",
+   "titulo": "Insur Avora",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.879390044125095,
+   "lon": -4.820562457669757,
+   "barrio": "Parque Azahara",
+   "barrios_posibles": [
+    "Parque Azahara"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 197000,
+   "m2": 89.62,
+   "hab": 2,
+   "hab_opciones": [
+    2,
+    3
+   ],
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 221064,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": 0,
+    "total": 221064,
+    "nivel": "justo"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 197000
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción Insur Avora es un residencial de 156 viviendas de 1, 2 y 3 dormitorios diseñado para quienes buscan confort, eficiencia y calidad de vida a un paso del centro de Córdoba. Las viviendas cuentan con cocinas amuebladas independientes del salón y han sido diseñadas para ofrecer espacios luminosos, donde cada detalle está pensado para mejorar el día a día. Los interiores cuentan con un diseño muy funcional creando de esta manera espacios amplios y muy versátiles. Además, las viviendas cuentan con acceso a la terraza desde el salón y la cocina, creando un espacio ideal para disfrutar del exterior y aportar mayor amplitud a la vivienda. El proyecto contempla la posibilidad de personaliz",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:residencial-alameda-de-azahara",
+   "fuente": "obranuevaencordoba",
+   "id": "residencial-alameda-de-azahara",
+   "url": "https://obranuevaencordoba.es/promocion/residencial-alameda-de-azahara/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2026/08/Alameda-de-Azahara-01.jpg",
+   "titulo": "Residencial Alameda de Azahara",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.88070520050766,
+   "lon": -4.819720746905743,
+   "barrio": "Parque Azahara",
+   "barrios_posibles": [
+    "Parque Azahara"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 186000,
+   "m2": 82.87,
+   "hab": 2,
+   "hab_opciones": [
+    2,
+    3,
+    4
+   ],
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 208832,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": 0,
+    "total": 208832,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 186000
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción Residencial Alameda de Azahara, bienestar diseñado para ti Residencial Alameda de Azahara, una nueva promoción de 102 viviendas con garajes y trasteros, ubicada en una zona residencial consolidada como es el barrio de Parque Azahara, excelentemente conectada gracias a su proximidad a la Ronda de Poniente y muy próxima al Centro Comercial Los Patios de Azahara. Se trata de una exclusiva promoción de baja altura, compuesta por dos plantas más ático, con viviendas de 2, 3 y 4 dormitorios. La urbanización cuenta con jardines y piscina, y destaca por sus excelentes calidades, pensadas para garantizar el confort y el bienestar de toda la familia. El proyecto, diseñado por Castelló Arqu",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:residencial-alminara",
+   "fuente": "obranuevaencordoba",
+   "id": "residencial-alminara",
+   "url": "https://obranuevaencordoba.es/promocion/residencial-alminara/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2025/01/Alminara-destacada.jpg",
+   "titulo": "Residencial Alminara",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 37.89110796845128,
+   "lon": -4.812260336342741,
+   "barrio": "Huerta de Santa Isabel Oeste",
+   "barrios_posibles": [
+    "Huerta de Santa Isabel Oeste"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 247750,
+   "m2": 68.88,
+   "hab": 2,
+   "hab_opciones": [
+    2,
+    4
+   ],
+   "banos": 1,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 277498,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": 0,
+    "total": 277498,
+    "nivel": "fuera"
+   },
+   "triaje": "descartada",
+   "motivos": [
+    "Solo la compra ya supera 240.000 €"
+   ],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 247750
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción Residencial Alminara – La vivienda que siempre has soñado en Córdoba Si estás buscando un hogar moderno, eficiente y en una de las mejores zonas en expansión de Córdoba, Residencial Alminara es la opción perfecta para ti. Este exclusivo complejo residencial está diseñado para ofrecer el máximo confort y calidad de vida, con espacios amplios, luminosos y pensados para el bienestar de toda la familia. Un diseño pensado para tu comodidad. — OBRAS EN CURSO — ÚLTIMAS VIVIENDAS A LA VENTA — En Residencial Alminara encontrarás viviendas de 2, 3 (100% vendidas) y 4 dormitorios, todas ellas con excelentes distribuciones que maximizan la funcionalidad y el aprovechamiento del espacio. Cada",
+   "duplicados": []
+  },
+  {
+   "clave": "obranuevaencordoba:riviera-hill",
+   "fuente": "obranuevaencordoba",
+   "id": "riviera-hill",
+   "url": "https://obranuevaencordoba.es/promocion/riviera-hill/",
+   "img": "https://obranuevaencordoba.es/wp-content/uploads/2025/09/Riviera-Hill-04.jpg",
+   "titulo": "Riviera Hill",
+   "tipo": "Obra nueva",
+   "categoria": "piso",
+   "obra_nueva": true,
+   "regimen": null,
+   "zona_portal": null,
+   "calle": null,
+   "lat": 36.50412806027195,
+   "lon": -4.7124265353502865,
+   "barrio": null,
+   "barrios_posibles": [],
+   "barrio_metodo": "coordenadas fuera de barrio",
+   "en_ranking": false,
+   "precio": 325000,
+   "m2": 105.39,
+   "hab": 2,
+   "hab_opciones": [
+    2,
+    3
+   ],
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "nueva",
+   "marcas": [
+    "+terraza",
+    "+garaje",
+    "+piscina",
+    "+trastero",
+    "fuera_de_cordoba"
+   ],
+   "alarmas": [
+    "fuera_de_cordoba"
+   ],
+   "coste": {
+    "compra": 363400,
+    "impuestos": "IVA 10 % + AJD",
+    "reforma_estimada": 0,
+    "total": 363400,
+    "nivel": "fuera"
+   },
+   "triaje": "descartada",
+   "motivos": [
+    "Fuera de Córdoba capital",
+    "Solo la compra ya supera 240.000 €"
+   ],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 325000
+    }
+   ],
+   "analisis": null,
+   "resumen": "Descripción ¡LICENCIA DE OBRAS CONCEDIDA! Riviera Hill , exclusiva promoción de viviendas ubicada en una de las zonas más deseadas de la Costa del Sol: Mijas Costa . Un entorno privilegiado que combina tranquilidad, servicios y excelentes conexiones, a solo 5 minutos de la playa y a 30 del Aeropuerto de Málaga. Viviendas de 1, 2 y 3 dormitorios Riviera Hill ofrece apartamentos y áticos de 1, 2 y 3 dormitorios, todos ellos con amplias terrazas, muchas de ellas con vistas al mar, y una cuidada distribución pensada para disfrutar del estilo de vida mediterráneo con el máximo confort. Las viviendas se entregan con cocinas amuebladas y equipadas con electrodomésticos, sistema de aerotermia para c",
+   "duplicados": []
+  }
+ ]
+}

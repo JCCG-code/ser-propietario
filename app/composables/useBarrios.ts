@@ -11,6 +11,13 @@ function pesosPorDefecto(): Pesos {
     penalizaciones: {
       inundable_max: pesosJson.penalizaciones.inundable_max,
       suelo_rustico_max: pesosJson.penalizaciones.suelo_rustico_max
+    },
+    vivienda: {
+      zona: pesosJson.vivienda.zona,
+      dinero: pesosJson.vivienda.dinero,
+      extras: pesosJson.vivienda.extras,
+      extras_detalle: { ...pesosJson.vivienda.extras_detalle },
+      dinero_tramos: { ...pesosJson.vivienda.dinero_tramos }
     }
   }
 }
@@ -33,11 +40,13 @@ export function useBarrios() {
   }
 
   const filas = computed(() => calcula(barrios, pesos.value, modo.value, pesosPorDefecto()))
+  const filasPiso = computed(() => calcula(barrios, pesos.value, 'piso'))
+  const filasCasa = computed(() => calcula(barrios, pesos.value, 'casa'))
   const personalizado = computed(() => JSON.stringify(pesos.value) !== JSON.stringify(pesosPorDefecto()))
 
   function restablecer() {
     pesos.value = pesosPorDefecto()
   }
 
-  return { barrios, pesos, modo, filas, personalizado, restablecer, version: pesosJson.version, fecha: pesosJson.fecha }
+  return { barrios, pesos, modo, filas, filasPiso, filasCasa, personalizado, restablecer, version: pesosJson.version, fecha: pesosJson.fecha }
 }

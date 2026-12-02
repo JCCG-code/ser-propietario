@@ -4,3 +4,6 @@ export const num = (n: number, d = 0) => new Intl.NumberFormat('es-ES', { maximu
 export function colorNota(v: number): 'success' | 'warning' | 'error' {
   return v >= 70 ? 'success' : v >= 40 ? 'warning' : 'error'
 }
+
+// Clases literales para que Tailwind las genere (no vale `text-${color}`).
+export const TEXTO_COLOR = { success: 'text-success', warning: 'text-warning', error: 'text-error', info: 'text-info', neutral: 'text-muted' } as const
