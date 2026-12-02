@@ -14,7 +14,17 @@ const abierto = ref(false)
 const { data: conf, refresh: recargaConf } = await useFetch('/api/scan/filtros', { key: 'scan-filtros' })
 const { data: estado, refresh: recargaEstado } = await useFetch<Estado>('/api/scan/estado', { key: 'scan-estado', server: false })
 
-const filtros = reactive({ precio_max_portal: 225000, hab_min: 2, max_por_escaneo: 10 })
+const filtros = reactive({
+  precio_max_portal: 225000, hab_min: 2, max_por_escaneo: 10, tipo: 'ambos' as 'ambos' | 'piso' | 'casa', m2_min: 0, banos_min: 1,
+  coste_max_total: 240000, exterior: false, ascensor_o_bajo: false, garaje: false, excluir_reformar: false
+})
+function quitaFiltros() {
+  if (conf.value) Object.assign(filtros, { ...conf.value.defecto, precio_max_portal: filtros.precio_max_portal, hab_min: filtros.hab_min, max_por_escaneo: filtros.max_por_escaneo })
+}
+const activos = computed(() => [
+  filtros.tipo !== 'ambos', filtros.m2_min > 0, filtros.banos_min > 1, filtros.coste_max_total < 240000,
+  filtros.exterior, filtros.ascensor_o_bajo, filtros.garaje, filtros.excluir_reformar
+].filter(Boolean).length)
 const activas = ref<string[]>([])
 watch(conf, (c) => {
   if (!c) return
@@ -30,11 +40,12 @@ async function guarda(escanear: boolean) {
   try {
     await $fetch('/api/scan/filtros', { method: 'PUT', body: { filtros, activas: activas.value } })
     await recargaConf()
+    emit('terminado')
     if (escanear) {
       await $fetch('/api/scan', { method: 'POST', body: {} })
       toast.add({ title: 'Escaneo pedido', description: 'Claude Code lo recogerá en unos segundos.', icon: 'i-lucide-radar' })
     } else {
-      toast.add({ title: 'Filtros guardados', icon: 'i-lucide-check' })
+      toast.add({ title: 'Filtros guardados', description: 'Aplicados también a las viviendas ya guardadas.', icon: 'i-lucide-check' })
     }
     await recargaEstado()
   } catch (e: unknown) {
@@ -72,7 +83,8 @@ watch(abierto, (v) => {
   <UModal
     v-model:open="abierto"
     title="Escanear portales"
-    description="Filtros de búsqueda y número de viviendas nuevas que se traen de cada web."
+    description="Lo que se busca en cada web. Se aplica al escanear y a las viviendas ya guardadas."
+    :ui="{ content: 'sm:max-w-2xl' }"
   >
     <UButton
       :icon="ocupado ? 'i-lucide-loader-circle' : 'i-lucide-radar'"
@@ -129,21 +141,24 @@ watch(abierto, (v) => {
           title="Claude Code conectado"
         />
 
-        <UFormField
-          label="Precio máximo en el portal"
-          help="Algo por encima de 220.000 €: el triaje descarta lo que pase de 240.000 € con impuestos."
-        >
-          <UInputNumber
-            v-model="filtros.precio_max_portal"
-            :min="50000"
-            :max="400000"
-            :step="5000"
-            locale="es-ES"
-            :format-options="{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }"
-            class="w-full"
-          />
-        </UFormField>
+        <p class="text-sm font-medium -mb-2">
+          Búsqueda en el portal
+        </p>
         <div class="grid grid-cols-2 gap-4">
+          <UFormField
+            label="Precio máximo"
+            help="Algo más de 220.000 €: con impuestos sube."
+          >
+            <UInputNumber
+              v-model="filtros.precio_max_portal"
+              :min="50000"
+              :max="400000"
+              :step="5000"
+              locale="es-ES"
+              :format-options="{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }"
+              class="w-full"
+            />
+          </UFormField>
           <UFormField label="Dormitorios mínimos">
             <USelect
               v-model="filtros.hab_min"
@@ -151,6 +166,90 @@ watch(abierto, (v) => {
               class="w-full"
             />
           </UFormField>
+        </div>
+
+        <USeparator />
+        <div class="flex items-center justify-between -mb-2">
+          <p class="text-sm font-medium">
+            Qué tiene que tener
+            <span
+              v-if="activos"
+              class="text-muted font-normal"
+            >({{ activos }} {{ activos === 1 ? 'filtro' : 'filtros' }})</span>
+          </p>
+          <UButton
+            v-if="activos"
+            label="Quitar filtros"
+            size="xs"
+            color="neutral"
+            variant="link"
+            @click="quitaFiltros"
+          />
+        </div>
+        <UTabs
+          v-model="filtros.tipo"
+          :items="[{ label: 'Pisos y casas', value: 'ambos' }, { label: 'Solo pisos', value: 'piso' }, { label: 'Solo casas', value: 'casa' }]"
+          :content="false"
+          size="sm"
+        />
+        <div class="grid grid-cols-2 gap-4">
+          <UFormField
+            label="Superficie mínima (m²)"
+            help="0 = sin mínimo"
+          >
+            <UInputNumber
+              v-model="filtros.m2_min"
+              :min="0"
+              :max="400"
+              :step="5"
+              class="w-full"
+            />
+          </UFormField>
+          <UFormField
+            label="Baños mínimos"
+            help="idealista no da los baños en el listado: allí no filtra."
+          >
+            <USelect
+              v-model="filtros.banos_min"
+              :items="[1, 2, 3]"
+              class="w-full"
+            />
+          </UFormField>
+        </div>
+        <UFormField
+          label="Coste máximo con todo"
+          :help="`${euros(filtros.coste_max_total)}: compra + impuestos + gastos + reforma estimada.`"
+        >
+          <USlider
+            v-model="filtros.coste_max_total"
+            :min="150000"
+            :max="240000"
+            :step="5000"
+          />
+        </UFormField>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+          <USwitch
+            v-model="filtros.exterior"
+            label="Con exterior"
+            description="Terraza, balcón, patio o jardín"
+          />
+          <USwitch
+            v-model="filtros.garaje"
+            label="Con cochera"
+          />
+          <USwitch
+            v-model="filtros.ascensor_o_bajo"
+            label="Ascensor o bajo"
+            description="Sin subir escaleras"
+          />
+          <USwitch
+            v-model="filtros.excluir_reformar"
+            label="Sin «para reformar»"
+          />
+        </div>
+
+        <USeparator />
+        <div class="grid grid-cols-2 gap-4">
           <UFormField
             label="Nuevas por web"
             help="Las mejores según el motor."
@@ -162,18 +261,18 @@ watch(abierto, (v) => {
               class="w-full"
             />
           </UFormField>
+          <UFormField label="Webs">
+            <div class="flex flex-col gap-1.5">
+              <UCheckbox
+                v-for="f in conf?.fuentes"
+                :key="f.id"
+                :model-value="activas.includes(f.id)"
+                :label="f.nombre"
+                @update:model-value="v => activas = v ? [...activas, f.id] : activas.filter(x => x !== f.id)"
+              />
+            </div>
+          </UFormField>
         </div>
-        <UFormField label="Webs">
-          <div class="flex flex-col gap-1.5">
-            <UCheckbox
-              v-for="f in conf?.fuentes"
-              :key="f.id"
-              :model-value="activas.includes(f.id)"
-              :label="f.nombre"
-              @update:model-value="v => activas = v ? [...activas, f.id] : activas.filter(x => x !== f.id)"
-            />
-          </div>
-        </UFormField>
         <p
           v-if="estado?.resultado?.resumen"
           class="text-xs text-muted"

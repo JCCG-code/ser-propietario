@@ -35,6 +35,7 @@ DESCARTA = {
     'fuera_de_cordoba': 'Fuera de Córdoba capital',
 }
 
+FILTROS = json.load(open(f'{V}/fuentes.json', encoding='utf-8')).get('filtros', {})
 ranking = {r['nombre']: r for r in json.load(open(f'{B}/ranking.json', encoding='utf-8'))}
 acc = json.load(open(f'{B}/access.json', encoding='utf-8'))['lugares']
 zi = json.load(open(f'{B}/zonas_idealista.json', encoding='utf-8'))
@@ -205,8 +206,28 @@ for fuente, scan in ultimos.items():
             motivos.append(f'Solo la compra ya supera {MAXIMO:,} €'.replace(',', '.'))
         if not precio:
             motivos.append('Sin precio')
-        if barrio and barrio not in ranking and barrio not in subzona_a_barrios:
-            pass
+        # Filtros del usuario (modal «Escanear» → fuentes.json). Dato ausente = no descarta.
+        casa = cat == 'casa'
+        exterior = it.get('exterior') == 1 or any(m in marcas for m in ('+terraza', '+patio', '+balcon', '+jardin')) or casa
+        accesible = it.get('ascensor') == 1 or re.search(r'bajo', it.get('planta') or '', re.I) or casa
+        if FILTROS.get('tipo') in ('piso', 'casa') and (FILTROS['tipo'] == 'casa') != casa:
+            motivos.append('Fuera de tus filtros: ' + ('solo casas' if FILTROS['tipo'] == 'casa' else 'solo pisos'))
+        if FILTROS.get('hab_min', 2) > 2 and it.get('hab') is not None and it['hab'] < FILTROS['hab_min']:
+            motivos.append(f"Fuera de tus filtros: menos de {FILTROS['hab_min']} dormitorios")
+        if FILTROS.get('m2_min') and m2 and m2 < FILTROS['m2_min']:
+            motivos.append(f"Fuera de tus filtros: menos de {FILTROS['m2_min']} m²")
+        if FILTROS.get('banos_min', 1) > 1 and it.get('banos') is not None and it['banos'] < FILTROS['banos_min']:
+            motivos.append(f"Fuera de tus filtros: menos de {FILTROS['banos_min']} baños")
+        if FILTROS.get('coste_max_total') and total and total > FILTROS['coste_max_total'] and not (compra and compra > MAXIMO):
+            motivos.append(f"Fuera de tus filtros: más de {FILTROS['coste_max_total']:,} € con todo".replace(',', '.'))
+        if FILTROS.get('exterior') and not exterior:
+            motivos.append('Fuera de tus filtros: sin exterior')
+        if FILTROS.get('ascensor_o_bajo') and not accesible:
+            motivos.append('Fuera de tus filtros: sin ascensor ni bajo')
+        if FILTROS.get('garaje') and not (it.get('garaje') or '+garaje' in marcas):
+            motivos.append('Fuera de tus filtros: sin cochera')
+        if FILTROS.get('excluir_reformar') and estado == 'reformar':
+            motivos.append('Fuera de tus filtros: para reformar')
         historial = old.get('historial_precio') or []
         if precio and (not historial or historial[-1]['precio'] != precio):
             historial = historial + [{'fecha': fecha_scan, 'precio': precio}]

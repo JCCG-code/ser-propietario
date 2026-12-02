@@ -13,5 +13,9 @@ out = []
 for s in F['fuentes']:
     if not s.get('activa') or (solo and s['id'] not in solo):
         continue
-    out.append({k: (x.format(**v) if isinstance(x, str) and k in ('abrir', 'llamada', 'comando') else x) for k, x in s.items()})
+    r = {k: (x.format(**v) if isinstance(x, str) and k in ('abrir', 'llamada', 'comando') else x) for k, x in s.items()}
+    if s.get('modo') == 'navegador':
+        sel = {k: f[k] for k in ('tipo', 'm2_min', 'banos_min', 'coste_max_total', 'exterior', 'ascensor_o_bajo', 'garaje', 'excluir_reformar') if k in f}
+        r['seleccion'] = f"__selecciona('{s['id']}', {int(f['max_por_escaneo'])}, {json.dumps(sel)})"
+    out.append(r)
 print(json.dumps({'filtros': f, 'fuentes': out}, ensure_ascii=False, indent=1))

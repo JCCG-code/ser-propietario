@@ -4,7 +4,15 @@
     "precio_max_portal": 225000,
     "hab_min": 2,
     "max_por_escaneo": 10,
-    "nota": "Filtros del portal (precio, dormitorios) en la URL. Después, en el navegador, __selecciona() descarta y puntúa con el motor y solo pasan las max_por_escaneo mejores NUEVAS de cada web (más las que bajen de precio)."
+    "tipo": "ambos",
+    "m2_min": 0,
+    "banos_min": 1,
+    "coste_max_total": 240000,
+    "exterior": false,
+    "ascensor_o_bajo": false,
+    "garaje": false,
+    "excluir_reformar": false,
+    "nota": "precio_max_portal y hab_min van en la URL del portal. El resto se aplica en el navegador (__selecciona) y en normaliza.py. Si un anuncio no trae el dato (p. ej. baños en idealista), no se descarta por él. 0 o false = sin filtro."
   },
   "fuentes": [
     {

@@ -55,7 +55,7 @@ window.__estado = () => ({ fin: !!window.__scan.fin, paginas: window.__scan.pagi
 //   - las `max` mejores que aún no se hayan enviado nunca, y
 //   - las ya enviadas que han BAJADO de precio (aparte, no cuentan en `max`).
 // Lo enviado se recuerda en el localStorage del portal (id → precio) al llamar a __confirma().
-window.__selecciona = (fuente, max = 10) => {
+window.__selecciona = (fuente, max = 10, F = {}) => {
   const M = window.__MOTOR
   const P = M.pesos
   const T = P.dinero_tramos
@@ -67,7 +67,7 @@ window.__selecciona = (fuente, max = 10) => {
   const lin = (v, a, va, b, vb) => va + (vb - va) * Math.min(1, Math.max(0, (v - a) / (b - a)))
   const todos = window.__scan.todos || window.__scan.items
   window.__scan.todos = todos
-  const cuenta = { leidos: todos.length, descartadas: 0, ya_enviadas: 0, nuevas_validas: 0, bajadas: 0 }
+  const cuenta = { leidos: todos.length, descartadas: 0, fuera_de_filtros: 0, ya_enviadas: 0, nuevas_validas: 0, bajadas: 0 }
   const nuevas = []
   const bajadas = []
   for (const x of todos) {
@@ -83,6 +83,16 @@ window.__selecciona = (fuente, max = 10) => {
     const c = x.conservacion_cod
     const estado = obra ? 'nueva' : (c === 4 || m.includes('+reformar')) ? 'reformar' : (c === 8 || m.includes('+reformado')) ? 'reformado' : [1, 2, 3].includes(c) ? ((x.antiguedad_cod || 0) >= 7 ? 'actualizar' : 'buena') : 'desconocido'
     const total = compra + REFORMA[estado] * (x.m2 || 0)
+    // Filtros del usuario (modal «Escanear»). Dato ausente = no descarta.
+    const exterior = x.exterior === 1 || m.some(k => ['+terraza', '+patio', '+balcon', '+jardin'].includes(k)) || casa
+    const accesible = x.ascensor === 1 || /bajo/i.test(x.planta || '') || casa
+    if ((F.tipo === 'piso' && casa) || (F.tipo === 'casa' && !casa)
+      || (F.m2_min && x.m2 != null && x.m2 < F.m2_min) || (F.banos_min > 1 && x.banos != null && x.banos < F.banos_min)
+      || (F.coste_max_total && total > F.coste_max_total) || (F.exterior && !exterior) || (F.ascensor_o_bajo && !accesible)
+      || (F.garaje && !(x.garaje || m.includes('+garaje'))) || (F.excluir_reformar && estado === 'reformar')) {
+      cuenta.fuera_de_filtros++
+      continue
+    }
     // Zona: barrio más cercano si hay coordenadas (≤1,5 km); si no, por el nombre de zona del portal
     let z = null
     if (x.lat != null && x.lon != null) {
@@ -98,9 +108,9 @@ window.__selecciona = (fuente, max = 10) => {
     }
     const notaZona = z ? z[casa ? 1 : 0] : 50
     const notaDinero = total <= T.ideal ? 100 : total <= T.objetivo ? lin(total, T.ideal, 100, T.objetivo, 60) : lin(total, T.objetivo, 60, T.maximo, 0)
-    const ext = x.exterior === 1 || m.some(k => ['+terraza', '+patio', '+balcon', '+jardin'].includes(k)) || casa
+    const ext = exterior
     const gar = !!x.garaje || m.includes('+garaje')
-    const acc = x.ascensor === 1 || /bajo/i.test(x.planta || '') || casa
+    const acc = accesible
     const notaExtras = 100 * ((gar ? D.garaje : 0) + (ext ? D.exterior : 0) + (casa ? D.casa : 0) + (acc ? D.accesible : 0)) / (D.garaje + D.exterior + D.casa + D.accesible)
     const nota = Math.round((P.zona * notaZona + P.dinero * notaDinero + P.extras * notaExtras) / (P.zona + P.dinero + P.extras))
     const antes = vistos[x.id]
