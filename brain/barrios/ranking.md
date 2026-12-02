@@ -29,7 +29,9 @@ El usuario quiere ver **todas** las opciones: no hay lista corta ni corte de "to
 4. **Seguridad**: binaria (zona desfavorecida sí/no), criterio en `criterio-ranking.md` §2.3.
 5. **Verde**: arbolado OSM incompleto.
 6. **Riesgo**: desde la v3 restan puntos la zona inundable (SNCZI) y el % de viviendas en suelo rústico. El Higuerón pasa del puesto 3 al 56 en pisos. Aun así, su precio medio sigue rebajado por las parcelas no hipotecables, así que su nota de precio está inflada. Villarrubia tiene bastante menos riesgo que El Higuerón, pero no cero (5 % de viviendas en zona T100, 5 % en suelo rústico).
-7. **Acceso**: tiempos sin tráfico desde un punto del barrio. Alcolea (14,9') y Villarrubia (14,0') están en el límite de 15' a la Ronda.
+7. **La nota es de la zona, no de la vivienda**: un barrio con nota media puede tener la mejor oportunidad (prueba 2026-12-02: piso de La Viñuela, barrio #49, era el que mejor cuadraba con el presupuesto). Nunca descartar una vivienda solo por la nota del barrio.
+8. **Subzona de idealista ≠ barrio OSM en los bordes**: idealista ubica algunas casas de Fray Albino en «Campo de la Verdad» (1.283 €/m²), mientras el ranking asigna Fray Albino a «Sector Sur – Santa Cruz» (1.238 €/m²). Diferencia pequeña; al analizar un anuncio, usar el barrio real de la dirección.
+9. **Acceso**: tiempos sin tráfico desde un punto del barrio. Alcolea (14,9') y Villarrubia (14,0') están en el límite de 15' a la Ronda.
 
 ## Pendiente
 

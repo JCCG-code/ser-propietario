@@ -69,3 +69,14 @@ La época no puntúa; sirve para saber dónde mirar primero.
 | 1979–2006 | NBE-CT-79: algo de aislamiento (escaso), ladrillo con cámara; hormigón armado; viguetas pretensadas | Aislamiento insuficiente, carpinterías de aluminio sin RPT, vidrio simple; fibrocemento en bajantes hasta 2002 (prohibición del amianto) [F] |
 | 2006–2019 | CTE: aislamiento obligatorio, mejores carpinterías | Ejecución (puentes térmicos, aislamientos mal colocados), boom 2003–2008 con calidades justas |
 | 2020+ | CTE DB-HE 2019 (edificios de consumo casi nulo) | Cumplimiento real vs memoria de calidades; "o similar" |
+
+## 7. Lecciones de la prueba con anuncios reales (2026-12-02)
+
+| Lección | Consecuencia |
+|---|---|
+| El propio anuncio puede declarar «no hipotecable» (rústica, proindiviso, pendiente de inscripción) | Leer el texto completo antes de evaluar materiales: el descarte 6 se aplica primero |
+| Edificios 1950–77 casi siempre quedan con grupo A en ❓ (aluminosis) | Pedir ITE/IEE del edificio antes de visitar; sin ella, el veredicto es «condicionado» |
+| «Estructura y cubierta bien conservadas» lo dice el vendedor | Tratarlo como ❓ hasta que lo vea un técnico propio |
+| El ITP salta de 3,5 % a 7 % en 150.000 €: una casa a 149.900 € ahorra ~5.000 € frente a una a 151.000 € | Fijarse en precios justo por encima de 150k: puede compensar negociar por debajo |
+| La cochera ofrecida aparte en el centro histórico cuesta ~35.000 € + ITP | En el casco, sumarla al coste total si se quiere cochera |
+| Memorias de obra nueva con «o similar», «Climalit o similar», solo preinstalación de A/A | Pedir U y factor solar de ventanas y contar 2–5k de climatización |

@@ -31,7 +31,7 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 
 ## Convenciones de `brain/`
 
-- `brain/` (antes `docs/`) es el **brain** de Claude: registro técnico, denso. Pruebas y análisis de anuncios van en `pruebas/`, no aquí.
+- `brain/` (antes `docs/`) es el **brain** de Claude: registro técnico, denso. Las pruebas del sistema son temporales: lo aprendido se pasa al brain y la prueba se borra.
 - Markdown con frontmatter y tablas uniformes (columnas fijas), pensado para leerse con **Nuxt Content**.
 - Distinguir siempre **dato con fuente** de **estimación/inferencia**.
 - Ficheros con `privado: true` en frontmatter **no** deben publicarse en la web.
@@ -48,4 +48,4 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 ## Trabajo futuro (fuera de alcance por ahora)
 
 - ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- App: Guía de calidad en lenguaje llano (`content/`), Mis viviendas (análisis de `pruebas/`), publicar en internet sin ficheros `privado: true`.
+- App: Guía de calidad en lenguaje llano (`content/`), Viviendas (opciones reales rastreadas en idealista, fotocasa, obranuevacordoba y similares), publicar en internet sin ficheros `privado: true`.
