@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 68 | Año mediano 1983 · 42 viviendas en muestra · 86 % unifamiliar |
-| Precio | 20 % | 67 | 1600 €/m² · zona idealista: Paraíso Arenal - La Colina |
+| Construcción | 25 % | 67.6 | Año mediano 1983 · 42 viviendas en muestra · 86 % unifamiliar |
+| Precio | 20 % | 66.7 | 1600 €/m² · zona idealista: Paraíso Arenal - La Colina |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 89 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 35 | 83 min andando a Tendillas · 8.0 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 56 | ruido 100 · servicios 30 · verde 4 |
+| Aparcamiento / cochera | 15 % | 89.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 35.0 | 83 min andando a Tendillas · 8.0 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 56.1 | ruido 100 · servicios 29.6 · verde 3.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

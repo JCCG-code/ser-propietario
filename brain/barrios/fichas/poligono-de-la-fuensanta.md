@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 48 | Año mediano 1974 · 3364 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 58 | 1736 €/m² · zona idealista: Fuensanta - Arcángel - Santuario |
+| Construcción | 25 % | 48.0 | Año mediano 1974 · 3364 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 57.6 | 1736 €/m² · zona idealista: Fuensanta - Arcángel - Santuario |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 34 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 78 | 26 min andando a Tendillas · 5.8 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 94 | ruido 88 · servicios 100 · verde 100 |
-| **Riesgo (resta)** | hasta −40 | **−0.7** | Inundable (SNCZI): 0 % viviendas en T100 · 6.7 % en T500 → riesgo 3/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
+| Aparcamiento / cochera | 15 % | 34.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 77.7 | 26 min andando a Tendillas · 5.8 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 94.4 | ruido 87.5 · servicios 100.0 · verde 100 |
+| **Riesgo (resta)** | hasta −40 | **−0.7** | Inundable (SNCZI): 0 % viviendas en T100 · 6.7 % en T500 → riesgo 3.4/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)
 

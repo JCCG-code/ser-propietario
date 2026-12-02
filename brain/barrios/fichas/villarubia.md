@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 70 | Año mediano 1991 · 825 viviendas en muestra · 51 % unifamiliar |
-| Precio | 20 % | 98 | 1134 €/m² · zona idealista: Villarrubia |
+| Construcción | 25 % | 69.8 | Año mediano 1991 · 825 viviendas en muestra · 51 % unifamiliar |
+| Precio | 20 % | 97.7 | 1134 €/m² · zona idealista: Villarrubia |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 77 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 5 | 196 min andando a Tendillas · 14.0 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 59 | ruido 100 · servicios 30 · verde 15 |
-| **Riesgo (resta)** | hasta −40 | **−5.0** | Inundable (SNCZI): 5.0 % viviendas en T100 · 5.4 % en T500 → riesgo 9/100 · Suelo rústico (Catastro): 5.4 % → riesgo 16/100 |
+| Aparcamiento / cochera | 15 % | 77.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 5.0 | 196 min andando a Tendillas · 14.0 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 58.6 | ruido 100 · servicios 30.0 · verde 15.3 |
+| **Riesgo (resta)** | hasta −40 | **−5.0** | Inundable (SNCZI): 5.0 % viviendas en T100 · 5.4 % en T500 → riesgo 8.6/100 · Suelo rústico (Catastro): 5.4 % → riesgo 16.2/100 |
 
 ## Épocas de construcción (% de viviendas)
 

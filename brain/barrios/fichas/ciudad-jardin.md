@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 50 | Año mediano 1967 · 10073 viviendas en muestra · 1 % unifamiliar |
-| Precio | 20 % | 43 | 1960 €/m² · zona idealista: Ciudad Jardín |
+| Construcción | 25 % | 50.1 | Año mediano 1967 · 10073 viviendas en muestra · 1 % unifamiliar |
+| Precio | 20 % | 42.7 | 1960 €/m² · zona idealista: Ciudad Jardín |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 38 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 97 | 17 min andando a Tendillas · 3.0 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 65 | ruido 40 · servicios 100 · verde 60 |
+| Aparcamiento / cochera | 15 % | 37.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 96.7 | 17 min andando a Tendillas · 3.0 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 64.9 | ruido 40.0 · servicios 100.0 · verde 59.6 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

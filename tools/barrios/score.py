@@ -66,7 +66,7 @@ for n,c in ca.items():
     casa=piso+BON*c['unifamiliar']/100 if c['unifamiliar']>=10 else None
     rows.append(dict(nombre=n,tipo=a['tipo'],distrito=a['distrito'].replace('Distrito ',''),zona_idealista=z,eur_m2=P,coste_75m2=compra(P),
         nota_piso=round(piso,1),nota_casa=round(casa,1) if casa else None,
-        **{k:round(v) for k,v in sub.items()},riesgo_inundable=round(r_inund),riesgo_suelo_rustico=round(r_legal),penalizacion=round(pen,1),inund_t100=q100,inund_t500=q500,suelo_rustico=rs.get('suelo_rustico'),ruido=round(ruido),servicios=round(serv),verde=round(verde),
+        **{k:round(v,1) for k,v in sub.items()},riesgo_inundable=round(r_inund,1),riesgo_suelo_rustico=round(r_legal,1),penalizacion=round(pen,1),inund_t100=q100,inund_t500=q500,suelo_rustico=rs.get('suelo_rustico'),ruido=round(ruido,1),servicios=round(serv,1),verde=round(verde,1),
         andar_min=a['andar_tendillas_min'],ronda_min=a['coche_ronda_min'],**{k:c[k] for k in ['anio_mediano','pre1940','p1940_59','p1960_79','p1980_2005','post2006','unifamiliar','viviendas']}))
 rows.sort(key=lambda r:-r['nota_piso'])
 for i,r in enumerate(rows,1): r['puesto_piso']=i

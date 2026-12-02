@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 75 | Año mediano 1991 · 1706 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 73 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
+| Construcción | 25 % | 75.0 | Año mediano 1991 · 1706 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 73.3 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
 | Seguridad | 15 % | 30 | Zona desfavorecida (mapa ERACIS) |
-| Aparcamiento / cochera | 15 % | 70 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 82 | 26 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 71 | ruido 90 · servicios 74 · verde 24 |
+| Aparcamiento / cochera | 15 % | 70.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 81.7 | 26 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 71.2 | ruido 90.0 · servicios 73.8 · verde 24.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 71 | Año mediano 1995 · 339 viviendas en muestra · 44 % unifamiliar |
-| Precio | 20 % | 96 | 1165 €/m² · zona idealista: El Higuerón |
+| Construcción | 25 % | 70.6 | Año mediano 1995 · 339 viviendas en muestra · 44 % unifamiliar |
+| Precio | 20 % | 95.7 | 1165 €/m² · zona idealista: El Higuerón |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 80 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 36 | 111 min andando a Tendillas · 7.8 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 55 | ruido 100 · servicios 30 · verde 0 |
-| **Riesgo (resta)** | hasta −40 | **−15.2** | Inundable (SNCZI): 7.1 % viviendas en T100 · 7.6 % en T500 → riesgo 9/100 · Suelo rústico (Catastro): 22.1 % → riesgo 66/100 |
+| Aparcamiento / cochera | 15 % | 80.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 36.0 | 111 min andando a Tendillas · 7.8 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 55.4 | ruido 100 · servicios 29.7 · verde 0.0 |
+| **Riesgo (resta)** | hasta −40 | **−15.2** | Inundable (SNCZI): 7.1 % viviendas en T100 · 7.6 % en T500 → riesgo 9.4/100 · Suelo rústico (Catastro): 22.1 % → riesgo 66.3/100 |
 
 ## Épocas de construcción (% de viviendas)
 

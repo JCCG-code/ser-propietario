@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 61 | Año mediano 1976 · 1163 viviendas en muestra · 21 % unifamiliar |
-| Precio | 20 % | 54 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
+| Construcción | 25 % | 61.3 | Año mediano 1976 · 1163 viviendas en muestra · 21 % unifamiliar |
+| Precio | 20 % | 53.7 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 28 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 92 | 9 min andando a Tendillas · 6.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 75 | ruido 60 · servicios 100 · verde 67 |
+| Aparcamiento / cochera | 15 % | 27.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 92.5 | 9 min andando a Tendillas · 6.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 75.5 | ruido 60.0 · servicios 100.0 · verde 67.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

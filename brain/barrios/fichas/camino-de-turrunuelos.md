@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 100 | Año mediano 2023 · 466 viviendas en muestra · 1 % unifamiliar |
-| Precio | 20 % | 73 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
+| Construcción | 25 % | 99.5 | Año mediano 2023 · 466 viviendas en muestra · 1 % unifamiliar |
+| Precio | 20 % | 73.3 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 70 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 50 | 55 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 46 | ruido 100 · servicios 0 · verde 4 |
-| **Riesgo (resta)** | hasta −40 | **−0.1** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.2 % → riesgo 1/100 |
+| Aparcamiento / cochera | 15 % | 70.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 50.0 | 55 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 45.7 | ruido 100 · servicios 0.0 · verde 3.5 |
+| **Riesgo (resta)** | hasta −40 | **−0.1** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.2 % → riesgo 0.6/100 |
 
 ## Épocas de construcción (% de viviendas)
 

@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 96 | Año mediano 2019 · 1513 viviendas en muestra · 13 % unifamiliar |
-| Precio | 20 % | 47 | 1897 €/m² · zona idealista: Brillante |
+| Construcción | 25 % | 95.5 | Año mediano 2019 · 1513 viviendas en muestra · 13 % unifamiliar |
+| Precio | 20 % | 46.9 | 1897 €/m² · zona idealista: Brillante |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 75 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 50 | 54 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 61 | ruido 100 · servicios 36 · verde 16 |
+| Aparcamiento / cochera | 15 % | 75.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 50.0 | 54 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 60.8 | ruido 100 · servicios 35.9 · verde 16.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

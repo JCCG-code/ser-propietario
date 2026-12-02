@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 55 | Año mediano 1970 · 1065 viviendas en muestra · 32 % unifamiliar |
-| Precio | 20 % | 20 | 2296 €/m² · zona idealista: Judería - San Basilio |
+| Construcción | 25 % | 55.0 | Año mediano 1970 · 1065 viviendas en muestra · 32 % unifamiliar |
+| Precio | 20 % | 20.3 | 2296 €/m² · zona idealista: Judería - San Basilio |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 28 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100 | 10 min andando a Tendillas · 4.9 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 79 | ruido 75 · servicios 100 · verde 52 |
+| Aparcamiento / cochera | 15 % | 27.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 100.0 | 10 min andando a Tendillas · 4.9 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 79.2 | ruido 75.0 · servicios 100.0 · verde 52.2 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

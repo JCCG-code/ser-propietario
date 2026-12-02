@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 75 | Año mediano 1995 · 2244 viviendas en muestra · 16 % unifamiliar |
-| Precio | 20 % | 66 | 1611 €/m² · zona idealista: Naranjo - Mirabueno |
+| Construcción | 25 % | 75.1 | Año mediano 1995 · 2244 viviendas en muestra · 16 % unifamiliar |
+| Precio | 20 % | 65.9 | 1611 €/m² · zona idealista: Naranjo - Mirabueno |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 60 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 48 | 42 min andando a Tendillas · 6.3 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 57 | ruido 95 · servicios 35 · verde 10 |
+| Aparcamiento / cochera | 15 % | 60.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 48.5 | 42 min andando a Tendillas · 6.3 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 57.2 | ruido 95.0 · servicios 35.4 · verde 10.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 58 | Año mediano 1977 · 924 viviendas en muestra · 10 % unifamiliar |
+| Construcción | 25 % | 57.9 | Año mediano 1977 · 924 viviendas en muestra · 10 % unifamiliar |
 | Precio | 20 % | 0 | 2604 €/m² · zona idealista: Centro |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 25 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 95 | 4 min andando a Tendillas · 6.0 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 77 | ruido 50 · servicios 100 · verde 97 |
+| Aparcamiento / cochera | 15 % | 25.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 95.0 | 4 min andando a Tendillas · 6.0 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 77.0 | ruido 50 · servicios 100.0 · verde 97.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

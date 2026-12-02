@@ -36,8 +36,15 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 - Distinguir siempre **dato con fuente** de **estimación/inferencia**.
 - Ficheros con `privado: true` en frontmatter **no** deben publicarse en la web.
 
+## App (Nuxt 4 + Nuxt UI 4)
+
+- La raíz del proyecto es la app Nuxt: código en `app/` (estructura de Nuxt 4), dependencias con **pnpm**.
+- Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Comprobar: `pnpm lint` y `pnpm typecheck`.
+- La app lee directamente `data/processed/barrios/ranking.json` y `pesos.json`. Recalcula el ranking en el navegador (`app/utils/ranking.ts`) con la misma fórmula que `tools/barrios/score.py`. **Si cambia la fórmula en uno, cambiarla en el otro.**
+- Secciones: Barrios (hecha), Guía de calidad y Mis viviendas (pendientes). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
+- Los pesos que el usuario cambie en la app se guardan en `localStorage` del navegador, no en `pesos.json`.
+
 ## Trabajo futuro (fuera de alcance por ahora)
 
-- **Web Nuxt + Nuxt UI** que consuma `brain/` y explique en lenguaje llano para no expertos.
 - ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- **Web Nuxt + Nuxt UI**: debe mostrar el ranking completo y permitir cambiar los pesos (`pesos.json`) recalculando con los subíndices de `ranking.json`.
+- App: Guía de calidad en lenguaje llano (`content/`), Mis viviendas (análisis de `pruebas/`), mapa de barrios, publicar en internet sin ficheros `privado: true`.

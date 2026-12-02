@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 68 | Año mediano 1984 · 2415 viviendas en muestra · 0 % unifamiliar |
+| Construcción | 25 % | 67.9 | Año mediano 1984 · 2415 viviendas en muestra · 0 % unifamiliar |
 | Precio | 20 % | 0 | 2649 €/m² · zona idealista: Cercadilla - Medina Azahara |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 56 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 98 | 16 min andando a Tendillas · 4.4 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 75 | ruido 55 · servicios 100 · verde 77 |
+| Aparcamiento / cochera | 15 % | 56.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 98.3 | 16 min andando a Tendillas · 4.4 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 75.1 | ruido 55.0 · servicios 100.0 · verde 76.8 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 63 | Año mediano 1981 · 1474 viviendas en muestra · 5 % unifamiliar |
-| Precio | 20 % | 37 | 2039 €/m² · zona idealista: Casco Histórico - Ollerías - Marrubial |
+| Construcción | 25 % | 62.8 | Año mediano 1981 · 1474 viviendas en muestra · 5 % unifamiliar |
+| Precio | 20 % | 37.4 | 2039 €/m² · zona idealista: Casco Histórico - Ollerías - Marrubial |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 27 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 93 | 19 min andando a Tendillas · 4.2 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 83 | ruido 90 · servicios 100 · verde 38 |
+| Aparcamiento / cochera | 15 % | 26.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 93.3 | 19 min andando a Tendillas · 4.2 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 83.0 | ruido 90.0 · servicios 100.0 · verde 37.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

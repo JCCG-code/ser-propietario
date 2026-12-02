@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 61 | Año mediano 1977 · 2841 viviendas en muestra · 5 % unifamiliar |
-| Precio | 20 % | 41 | 1991 €/m² · zona idealista: Huerta de la Reina |
+| Construcción | 25 % | 61.3 | Año mediano 1977 · 2841 viviendas en muestra · 5 % unifamiliar |
+| Precio | 20 % | 40.6 | 1991 €/m² · zona idealista: Huerta de la Reina |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 50 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 95 | 18 min andando a Tendillas · 3.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 81 | ruido 82 · servicios 100 · verde 45 |
+| Aparcamiento / cochera | 15 % | 50.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 95.0 | 18 min andando a Tendillas · 3.1 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 81.2 | ruido 82.5 · servicios 100.0 · verde 45.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

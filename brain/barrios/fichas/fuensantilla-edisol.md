@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 58 | Año mediano 1977 · 3027 viviendas en muestra · 3 % unifamiliar |
-| Precio | 20 % | 54 | 1792 €/m² · zona idealista: Levante - Lepanto - Fátima (distrito) |
+| Construcción | 25 % | 58.4 | Año mediano 1977 · 3027 viviendas en muestra · 3 % unifamiliar |
+| Precio | 20 % | 53.9 | 1792 €/m² · zona idealista: Levante - Lepanto - Fátima (distrito) |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 48 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 77 | 28 min andando a Tendillas · 5.2 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 70 | ruido 68 · servicios 100 · verde 25 |
+| Aparcamiento / cochera | 15 % | 47.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 77.3 | 28 min andando a Tendillas · 5.2 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 70.3 | ruido 67.5 · servicios 100.0 · verde 24.8 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

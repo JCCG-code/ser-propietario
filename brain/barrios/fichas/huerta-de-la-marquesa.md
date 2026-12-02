@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 49 | Año mediano 1975 · 923 viviendas en muestra · 2 % unifamiliar |
-| Precio | 20 % | 5 | 2528 €/m² · zona idealista: Zoco - Poniente |
+| Construcción | 25 % | 49.3 | Año mediano 1975 · 923 viviendas en muestra · 2 % unifamiliar |
+| Precio | 20 % | 4.8 | 2528 €/m² · zona idealista: Zoco - Poniente |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 37 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 87 | 23 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 83 | ruido 75 · servicios 100 · verde 72 |
+| Aparcamiento / cochera | 15 % | 37.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 86.7 | 23 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 83.2 | ruido 75.0 · servicios 100.0 · verde 72.2 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

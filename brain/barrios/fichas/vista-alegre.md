@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 68 | Año mediano 1989 · 1791 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 28 | 2186 €/m² · zona idealista: Vistalegre - Parque Cruz - Universidades |
+| Construcción | 25 % | 67.5 | Año mediano 1989 · 1791 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 27.6 | 2186 €/m² · zona idealista: Vistalegre - Parque Cruz - Universidades |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 60 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 90 | 21 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 80 | ruido 82 · servicios 100 · verde 40 |
+| Aparcamiento / cochera | 15 % | 60.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 90.0 | 21 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 80.1 | ruido 82.5 · servicios 100.0 · verde 40.0 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

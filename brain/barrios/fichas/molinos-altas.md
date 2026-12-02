@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 63 | Año mediano 1980 · 789 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 11 | 2439 €/m² · zona idealista: El Vial - Ronda de Tejares |
+| Construcción | 25 % | 62.9 | Año mediano 1980 · 789 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 10.7 | 2439 €/m² · zona idealista: El Vial - Ronda de Tejares |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 26 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100 | 11 min andando a Tendillas · 4.8 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 84 | ruido 75 · servicios 100 · verde 78 |
+| Aparcamiento / cochera | 15 % | 25.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 100.0 | 11 min andando a Tendillas · 4.8 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 84.4 | ruido 75.0 · servicios 100.0 · verde 78.2 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 46 | Año mediano 1962 · 6253 viviendas en muestra · 3 % unifamiliar |
-| Precio | 20 % | 91 | 1238 €/m² · zona idealista: Sector sur - Santa Cruz |
+| Construcción | 25 % | 45.8 | Año mediano 1962 · 6253 viviendas en muestra · 3 % unifamiliar |
+| Precio | 20 % | 90.8 | 1238 €/m² · zona idealista: Sector sur - Santa Cruz |
 | Seguridad | 15 % | 30 | Zona desfavorecida (mapa ERACIS) |
-| Aparcamiento / cochera | 15 % | 33 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 63 | 37 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 60 | ruido 90 · servicios 50 · verde 9 |
-| **Riesgo (resta)** | hasta −40 | **−4.2** | Inundable (SNCZI): 0 % viviendas en T100 · 41.5 % en T500 → riesgo 21/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
+| Aparcamiento / cochera | 15 % | 33.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 63.3 | 37 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 59.9 | ruido 90.0 · servicios 50.0 · verde 9.3 |
+| **Riesgo (resta)** | hasta −40 | **−4.2** | Inundable (SNCZI): 0 % viviendas en T100 · 41.5 % en T500 → riesgo 20.8/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)
 

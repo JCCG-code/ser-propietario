@@ -21,13 +21,13 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 75 | Año mediano 2000 · 337 viviendas en muestra · 25 % unifamiliar |
-| Precio | 20 % | 88 | 1283 €/m² · zona idealista: Campo de la Verdad |
+| Construcción | 25 % | 75.0 | Año mediano 2000 · 337 viviendas en muestra · 25 % unifamiliar |
+| Precio | 20 % | 87.8 | 1283 €/m² · zona idealista: Campo de la Verdad |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 69 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 95 | 18 min andando a Tendillas · 3.6 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 70 | ruido 88 · servicios 80 · verde 15 |
-| **Riesgo (resta)** | hasta −40 | **−10.0** | Inundable (SNCZI): 0 % viviendas en T100 · 100.0 % en T500 → riesgo 50/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
+| Aparcamiento / cochera | 15 % | 69.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 95.0 | 18 min andando a Tendillas · 3.6 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 70.4 | ruido 87.5 · servicios 80.0 · verde 15.0 |
+| **Riesgo (resta)** | hasta −40 | **−10.0** | Inundable (SNCZI): 0 % viviendas en T100 · 100.0 % en T500 → riesgo 50.0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)
 

@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 56 | Año mediano 1976 · 4902 viviendas en muestra · 5 % unifamiliar |
-| Precio | 20 % | 43 | 1954 €/m² · zona idealista: Valdeolleros - Zumbacón - Camping |
+| Construcción | 25 % | 55.6 | Año mediano 1976 · 4902 viviendas en muestra · 5 % unifamiliar |
+| Precio | 20 % | 43.1 | 1954 €/m² · zona idealista: Valdeolleros - Zumbacón - Camping |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 46 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 80 | 27 min andando a Tendillas · 4.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 82 | ruido 90 · servicios 100 · verde 34 |
+| Aparcamiento / cochera | 15 % | 45.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 80.0 | 27 min andando a Tendillas · 4.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 82.2 | ruido 90.0 · servicios 100.0 · verde 33.6 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

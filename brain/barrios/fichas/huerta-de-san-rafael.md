@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 55 | Año mediano 1972 · 2260 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 30 | 2145 €/m² · zona idealista: Santa Rosa - San José |
+| Construcción | 25 % | 54.8 | Año mediano 1972 · 2260 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 30.3 | 2145 €/m² · zona idealista: Santa Rosa - San José |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 40 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 88 | 22 min andando a Tendillas · 3.9 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 76 | ruido 80 · servicios 95 · verde 36 |
+| Aparcamiento / cochera | 15 % | 39.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 88.3 | 22 min andando a Tendillas · 3.9 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 76.4 | ruido 80.0 · servicios 95.0 · verde 35.8 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

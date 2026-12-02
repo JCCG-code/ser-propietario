@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 45 | Año mediano 1970 · 2136 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 20 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
+| Construcción | 25 % | 45.0 | Año mediano 1970 · 2136 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 20.3 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 30 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 58 | 40 min andando a Tendillas · 1.9 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 67 | ruido 90 · servicios 67 · verde 18 |
+| Aparcamiento / cochera | 15 % | 30.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 58.3 | 40 min andando a Tendillas · 1.9 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 67.4 | ruido 90.0 · servicios 67.0 · verde 17.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

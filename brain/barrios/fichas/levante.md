@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 53 | Año mediano 1976 · 2730 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 48 | 1875 €/m² · zona idealista: Levante |
+| Construcción | 25 % | 52.8 | Año mediano 1976 · 2730 viviendas en muestra · 0 % unifamiliar |
+| Precio | 20 % | 48.3 | 1875 €/m² · zona idealista: Levante |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 40 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 58 | 36 min andando a Tendillas · 6.4 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 71 | ruido 75 · servicios 100 · verde 11 |
+| Aparcamiento / cochera | 15 % | 40.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 58.0 | 36 min andando a Tendillas · 6.4 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 71.0 | ruido 75.0 · servicios 100.0 · verde 11.1 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

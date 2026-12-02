@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 52 | Año mediano 1970 · 5191 viviendas en muestra · 2 % unifamiliar |
-| Precio | 20 % | 43 | 1953 €/m² · zona idealista: La Viñuela |
+| Construcción | 25 % | 52.5 | Año mediano 1970 · 5191 viviendas en muestra · 2 % unifamiliar |
+| Precio | 20 % | 43.1 | 1953 €/m² · zona idealista: La Viñuela |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 39 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 80 | 26 min andando a Tendillas · 5.3 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 74 | ruido 68 · servicios 100 · verde 43 |
+| Aparcamiento / cochera | 15 % | 38.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 80.2 | 26 min andando a Tendillas · 5.3 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 74.1 | ruido 67.5 · servicios 100.0 · verde 43.4 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

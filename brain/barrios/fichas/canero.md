@@ -21,12 +21,12 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 53 | Año mediano 1953 · 2284 viviendas en muestra · 79 % unifamiliar |
-| Precio | 20 % | 58 | 1725 €/m² · zona idealista: Fuensanta - Zona Arcángel (distrito) |
+| Construcción | 25 % | 52.8 | Año mediano 1953 · 2284 viviendas en muestra · 79 % unifamiliar |
+| Precio | 20 % | 58.3 | 1725 €/m² · zona idealista: Fuensanta - Zona Arcángel (distrito) |
 | Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 74 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 52 | 36 min andando a Tendillas · 7.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 99 | ruido 100 · servicios 100 · verde 94 |
+| Aparcamiento / cochera | 15 % | 73.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
+| Acceso | 15 % | 52.5 | 36 min andando a Tendillas · 7.5 min en coche a la Ronda Oeste |
+| Resto de vida | 10 % | 98.9 | ruido 100 · servicios 100.0 · verde 94.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)
