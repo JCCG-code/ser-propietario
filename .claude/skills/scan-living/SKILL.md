@@ -14,6 +14,7 @@ Pipeline: **extraer** (por fuente, en lotes) → **unir** (`tools/viviendas/norm
 |---|---|
 | `/scan-living` | Escaneo completo de todas las fuentes activas |
 | `/scan-living <fuente>` | Solo esa fuente (p. ej. `/scan-living fotocasa`) |
+| `/scan-living … max N` | Cambia el máximo de nuevas por web en este escaneo (10 por defecto) |
 | `/scan-living analiza <clave>` | Análisis a fondo de una vivienda (`fuente:id`) con el brain |
 | `/scan-living añade <url>` | Añadir una web nueva como fuente |
 
@@ -22,41 +23,41 @@ Pipeline: **extraer** (por fuente, en lotes) → **unir** (`tools/viviendas/norm
 1. Leer `data/viviendas/fuentes.json`. Ignorar las fuentes con `"activa": false`.
 2. **Fuentes `modo: "script"`**: ejecutar su `comando` directamente con Bash, sin subagente.
 3. **Fuentes `modo: "navegador"`**: idealista y fotocasa bloquean el acceso automatizado desde la terminal. Se leen desde el Chrome del usuario, como un usuario normal: **nunca** con curl, falsificando el User-Agent ni saltando captchas.
-   - Lanzar **un subagente por lote** de `lote_paginas` páginas (`Agent`, `subagent_type: general-purpose`), con el prompt de §1.1.
-   - Primer lote de cada fuente: páginas 1–`lote_paginas`. Su informe trae `total` (anuncios en el portal). Páginas totales = ⌈total / por_pagina⌉. Lanzar los lotes siguientes.
-   - **Fuentes distintas en paralelo; lotes de una misma fuente, de uno en uno** (para no saturar el portal).
+   - **Un subagente por fuente** (`Agent`, `subagent_type: general-purpose`), con el prompt de §1.1. Fuentes distintas en paralelo.
+   - **Ahorro de tokens**: el subagente lee TODAS las páginas dentro del navegador (eso no gasta tokens), pero solo saca de él las `filtros.max_por_escaneo` (10) mejores **nuevas**, más las que hayan bajado de precio. Descartar y puntuar (`__selecciona`, con `motor.js`) también se hace en el navegador.
+   - Cada escaneo trae las 10 siguientes mejores que aún no se hayan enviado. Lo enviado se recuerda en el localStorage del portal.
    - Si un subagente informa de **captcha o bloqueo**: parar esa fuente, no reintentar. Avisar al usuario en el resumen; puede que tenga que abrir el portal y resolverlo él.
-4. Progreso para la barra de estado: `.claude/progreso/scan-<fuente>.json` → `{"label": "Scan <fuente>", "done": páginas_hechas, "total": páginas_totales}`. Borrarlo al acabar o al fallar.
+   - Si cambian los pesos del motor: `normaliza.py` regenera `motor.js` (o `python tools/viviendas/motor_js.py data`).
+4. Progreso para la barra de estado: `.claude/progreso/scan-<fuente>.json` → `{"label": "Scan <fuente>", "done": páginas_leídas, "total": páginas_totales}`. Borrarlo al acabar o al fallar.
 5. Al terminar todas las fuentes: `PYTHONIOENCODING=utf-8 python tools/viviendas/normaliza.py data`.
-6. **Resumen al usuario** (corto, sin listar cientos de viviendas):
-   - Por fuente: leídos / total del portal y errores.
-   - Candidatas activas y cuántas son nuevas desde el último escaneo.
-   - Bajadas de precio en candidatas (`historial_precio`).
-   - Retiradas.
-   - Las 5–10 candidatas nuevas más interesantes según el motor: barrio con buena nota, coste ≤ 220k, cochera o exterior.
-7. Commit en git: `scan: <fecha> — N candidatas` (solo `data/viviendas/`).
+6. **Resumen al usuario** (corto):
+   - Por fuente: anuncios leídos en el portal, descartados, válidos aún sin enviar, enviados y errores.
+   - Las nuevas seleccionadas, con barrio, precio, coste total y nota.
+   - Bajadas de precio.
+7. Commit en git: `scan: <fecha> — N nuevas` (solo `data/viviendas/`).
 
-### 1.1 Prompt del subagente de un lote
+### 1.1 Prompt del subagente de una fuente
 
 Sustituir `<…>` con los valores de `fuentes.json`.
 
 ```
-Extrae anuncios de <nombre> (páginas <DESDE>–<HASTA>) desde el Chrome del usuario.
+Escanea <nombre> desde el Chrome del usuario y quédate solo con las <max_por_escaneo> mejores nuevas.
 Proyecto: C:/Users/jccua/Documents/claude-workspace/ser-propietario (usa rutas relativas a él).
 
 1. Carga las herramientas de Chrome con ToolSearch (una sola llamada):
-   select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__tabs_close_mcp
+   select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__tabs_close_mcp
 2. tabs_context_mcp (createIfEmpty: true). Después crea TU pestaña con tabs_create_mcp y navega a: <abrir>
-3. Lee tools/viviendas/extractores/comun.js y <extractor>, y ejecuta su contenido tal cual con javascript_tool en tu pestaña (primero comun.js, luego el extractor).
-4. Ejecuta con javascript_tool: await <llamada con DESDE y HASTA sustituidos>
-   Tarda unos segundos por página. Devuelve {paginas, items, total, errores}.
-   Si "errores" menciona captcha o bloqueo: NO reintentes. Cierra la pestaña e informa.
-5. Saca los datos por trozos de 60: javascript_tool → __trozo(0, 60), __trozo(60, 60), …
-   Guarda cada trozo TAL CUAL (es una lista JSON) con Write en .cache/scan/<fuente>-<DESDE>-<n>.json (n = 0, 1, 2…).
-   No resumas ni modifiques los datos.
-6. Ejecuta: python tools/viviendas/junta_lote.py <fuente> <DESDE> <HASTA> <total> <paginas> [errores…]
-7. Cierra tu pestaña con tabs_close_mcp.
-8. Informa en una línea: fuente, páginas leídas, anuncios, total del portal, errores.
+3. Lee y ejecuta tal cual con javascript_tool, en este orden: tools/viviendas/extractores/comun.js, motor.js y <extractor>.
+4. Lanza la lectura sin esperar: javascript_tool → __lanza(<llamada>)
+5. Cada ~20 s (computer → wait 10, dos veces), consulta __estado(). Actualiza .claude/progreso/scan-<fuente>.json con
+   {"label": "Scan <fuente>", "done": paginas, "total": ceil(total / <por_pagina>)}. Sigue hasta que fin sea true.
+   Si "errores" menciona captcha o bloqueo: NO reintentes. Borra el progreso, cierra la pestaña e informa.
+6. javascript_tool → __selecciona('<fuente>', <max_por_escaneo>). Apunta lo que devuelve.
+7. javascript_tool → __trozo(0, 100). Guárdalo TAL CUAL con Write en .cache/scan/<fuente>-1-0.json. No lo resumas ni lo modifiques.
+8. Ejecuta: python tools/viviendas/junta_lote.py <fuente> 1 <paginas> <total> <paginas> [errores…]
+9. Solo si el paso 8 ha ido bien: javascript_tool → __confirma()
+10. Borra .claude/progreso/scan-<fuente>.json y cierra tu pestaña con tabs_close_mcp.
+11. Informa en pocas líneas: lo que devolvió __selecciona, páginas leídas, total del portal y errores.
 No abras anuncios individuales, no hagas clic en nada del portal, no rellenes formularios.
 ```
 

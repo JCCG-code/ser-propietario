@@ -256,3 +256,7 @@ resumen = {
 }
 json.dump({'resumen': resumen, 'anuncios': lista}, open(f'{V}/anuncios.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps(resumen, ensure_ascii=False, indent=1))
+
+# Motor compacto para la preselección en el navegador
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'motor_js.py'), DATA], check=False)

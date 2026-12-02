@@ -3,7 +3,8 @@
   "filtros": {
     "precio_max_portal": 225000,
     "hab_min": 2,
-    "nota": "precio_max_portal deja margen: con ITP 7 % + gastos, 225.000 € ≈ 243.000 € de compra; el triaje descarta lo que pase de 240.000 €."
+    "max_por_escaneo": 10,
+    "nota": "Los filtros del portal (precio y dormitorios) van en la URL. Después, en el navegador, __selecciona() descarta y puntúa con el motor y solo pasan las max_por_escaneo mejores NUEVAS de cada web (más las que bajen de precio). Lo ya enviado se recuerda en el localStorage del portal."
   },
   "fuentes": [
     {
@@ -13,9 +14,8 @@
       "modo": "navegador",
       "abrir": "https://www.idealista.com/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/",
       "extractor": "tools/viviendas/extractores/idealista.js",
-      "llamada": "__idealista('/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/', DESDE, HASTA)",
-      "por_pagina": 30,
-      "lote_paginas": 10
+      "llamada": "__idealista('/venta-viviendas/cordoba-cordoba/con-precio-hasta_225000,de-dos-dormitorios,de-tres-dormitorios,de-cuatro-cinco-habitaciones-o-mas/')",
+      "por_pagina": 30
     },
     {
       "id": "fotocasa",
@@ -24,9 +24,8 @@
       "modo": "navegador",
       "abrir": "https://www.fotocasa.es/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l?maxPrice=225000&minRooms=2",
       "extractor": "tools/viviendas/extractores/fotocasa.js",
-      "llamada": "__fotocasa('/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l', 'maxPrice=225000&minRooms=2', DESDE, HASTA)",
-      "por_pagina": 31,
-      "lote_paginas": 10
+      "llamada": "__fotocasa('/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l', 'maxPrice=225000&minRooms=2')",
+      "por_pagina": 31
     },
     {
       "id": "obranuevaencordoba",
