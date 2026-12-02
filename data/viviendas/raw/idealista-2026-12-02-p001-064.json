@@ -1,0 +1,152 @@
+{
+ "fuente": "idealista",
+ "fecha": "2026-12-02T20:30:07",
+ "total_portal": 1891,
+ "paginas": "1-64",
+ "errores": [],
+ "items": [
+  {
+   "id": "113009333",
+   "tipo": "Chalet adosado",
+   "zona": "Campo de la Verdad",
+   "precio": 139900,
+   "m2": 100,
+   "hab": 3,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg",
+   "marcas": [
+    "+patio",
+    "+garaje"
+   ],
+   "prenota": 90
+  },
+  {
+   "id": "109381856",
+   "tipo": "Casa o chalet",
+   "zona": "Campo de la Verdad",
+   "precio": 140000,
+   "m2": 196,
+   "hab": 3,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 90
+  },
+  {
+   "id": "112642336",
+   "tipo": "Casa o chalet independiente",
+   "zona": "Campo de la Verdad",
+   "precio": 140000,
+   "m2": 196,
+   "hab": 3,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg",
+   "marcas": [
+    "+reformado",
+    "+garaje"
+   ],
+   "prenota": 90
+  },
+  {
+   "id": "109936524",
+   "tipo": "Casa o chalet independiente",
+   "zona": "Villarrubia",
+   "precio": 160000,
+   "m2": 300,
+   "hab": 5,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg",
+   "marcas": [
+    "+reformado",
+    "+garaje"
+   ],
+   "prenota": 88
+  },
+  {
+   "id": "108028426",
+   "tipo": "Casa o chalet",
+   "zona": "Valdeolleros - Zumbacón - Camping",
+   "calle": "Calle Valdeolleros",
+   "precio": 165000,
+   "m2": 135,
+   "hab": 2,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 86
+  },
+  {
+   "id": "108842841",
+   "tipo": "Casa o chalet",
+   "zona": "El Higuerón",
+   "precio": 105000,
+   "m2": 84,
+   "hab": 3,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 85
+  },
+  {
+   "id": "112798316",
+   "tipo": "Casa o chalet independiente",
+   "zona": "El Higuerón",
+   "precio": 130000,
+   "m2": 75,
+   "hab": 2,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 85
+  },
+  {
+   "id": "111135925",
+   "tipo": "Piso",
+   "zona": "Miralbaida - Parque Azahara",
+   "precio": 102500,
+   "m2": 110,
+   "hab": 2,
+   "planta": "3ª planta exterior con ascensor",
+   "exterior": 1,
+   "ascensor": 1,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/59/b6/31/1429212039.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 83
+  },
+  {
+   "id": "111168185",
+   "tipo": "Piso",
+   "zona": "Naranjo - Mirabueno",
+   "precio": 135000,
+   "m2": 100,
+   "hab": 2,
+   "planta": "Bajo exterior sin ascensor",
+   "exterior": 1,
+   "ascensor": 0,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/b6/99/4b/1433910521.jpg",
+   "marcas": [
+    "+reformado",
+    "+patio",
+    "+garaje"
+   ],
+   "prenota": 82
+  },
+  {
+   "id": "112680492",
+   "tipo": "Casa o chalet independiente",
+   "zona": "Sector sur - Santa Cruz",
+   "calle": "Avenida Primero de Mayo, 12",
+   "precio": 50000,
+   "m2": 166,
+   "hab": 3,
+   "img": "blur/480_360_mq/0/id.pro.es.image.master/5d/08/fc/1478446839.jpg",
+   "marcas": [
+    "+garaje"
+   ],
+   "prenota": 82
+  }
+ ]
+}

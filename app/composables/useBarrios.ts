@@ -32,7 +32,8 @@ export function useBarrios() {
       const guardado = localStorage.getItem(STORAGE)
       if (guardado) {
         try {
-          pesos.value = { ...pesosPorDefecto(), ...JSON.parse(guardado) }
+          // vivienda aún no se edita en la app: siempre la de pesos.json
+          pesos.value = { ...pesosPorDefecto(), ...JSON.parse(guardado), vivienda: pesosPorDefecto().vivienda }
         } catch { /* pesos guardados corruptos: se ignoran */ }
       }
       watch(pesos, v => localStorage.setItem(STORAGE, JSON.stringify(v)), { deep: true })

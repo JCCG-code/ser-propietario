@@ -150,7 +150,7 @@ const duplicados = computed(() => (v.value?.duplicados ?? []).map(c => viviendas
                 {{ num(v.nota) }}
               </p>
               <p class="text-xs text-muted">
-                zona {{ v.notaZona == null ? '?' : num(v.notaZona) }} · dinero {{ num(v.notaDinero) }} · extras {{ num(v.notaExtras) }}
+                zona {{ v.notaZonaRel == null ? '?' : num(v.notaZonaRel) }}/100 · dinero {{ num(v.notaDinero) }} · extras {{ num(v.notaExtras) }}
               </p>
             </UCard>
             <UCard>

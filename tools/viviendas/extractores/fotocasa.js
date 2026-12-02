@@ -13,6 +13,8 @@ window.__fotocasa = async (ruta, query, desde = 1, hasta = 999, pausa = 2500) =>
     if (!S.total) S.total = res?.count ?? null
     const rs = res?.realEstates || []
     if (!rs.length) break
+    // fotocasa repite la última página si te pasas: parar si no hay ids nuevos
+    if (rs.every(r => S.items.some(x => x.id === String(r.id)))) break
     for (const r of rs) {
       const f = Object.fromEntries((r.features || []).map(x => [x.key, x.value]))
       const desc = r.description || ''
@@ -48,6 +50,7 @@ window.__fotocasa = async (ruta, query, desde = 1, hasta = 999, pausa = 2500) =>
       })
     }
     S.paginas = p
+    if (S.total && S.items.length >= S.total) break
     await window.__espera(pausa + Math.random() * 1500)
   }
   return { paginas: S.paginas, items: S.items.length, total: S.total, errores: S.errores }

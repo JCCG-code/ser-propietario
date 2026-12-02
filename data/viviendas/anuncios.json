@@ -1,10 +1,28 @@
 {
  "resumen": {
-  "actualizado": "2026-12-02T20:16:52",
+  "actualizado": "2026-12-02T20:32:29",
   "fuentes": {
+   "fotocasa": {
+    "fichero": "fotocasa-2026-12-02-p001-073.json",
+    "fecha": "2026-12-02T20:31:10",
+    "total_portal": 2241,
+    "leidos": 10,
+    "paginas": "1-73",
+    "errores": [],
+    "completo": false
+   },
+   "idealista": {
+    "fichero": "idealista-2026-12-02-p001-064.json",
+    "fecha": "2026-12-02T20:30:07",
+    "total_portal": 1891,
+    "leidos": 10,
+    "paginas": "1-64",
+    "errores": [],
+    "completo": false
+   },
    "obranuevaencordoba": {
     "fichero": "obranuevaencordoba-2026-12-02.json",
-    "fecha": "2026-12-02T20:08:02",
+    "fecha": "2026-12-02T20:23:43",
     "total_portal": 7,
     "leidos": 7,
     "paginas": "1",
@@ -12,12 +30,1197 @@
     "completo": true
    }
   },
-  "total": 7,
-  "activos": 7,
-  "candidatas": 3,
+  "total": 27,
+  "activos": 27,
+  "candidatas": 23,
   "sin_barrio": 1
  },
  "anuncios": [
+  {
+   "clave": "fotocasa:177067647",
+   "fuente": "fotocasa",
+   "id": "177067647",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-trastero-piscina-amueblado/177067647/d",
+   "img": "https://static.fotocasa.es/images/ads/f3d96bfa-70db-4b13-9f92-499b86aeb2ac?rule=web_412x257",
+   "titulo": "CountryHouse en El Higuerón",
+   "tipo": "CountryHouse",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "El Higuerón",
+   "calle": null,
+   "lat": 37.9064299,
+   "lon": -4.8525802,
+   "barrio": "El Higuerón",
+   "barrios_posibles": [
+    "El Higuerón"
+   ],
+   "barrio_metodo": "coordenadas fuera de barrio",
+   "en_ranking": true,
+   "precio": 160000,
+   "m2": 120,
+   "hab": 4,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+jardin",
+    "+garaje",
+    "+trastero",
+    "+piscina"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 173200,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 0,
+    "total": 173200,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 160000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:182419675",
+   "fuente": "fotocasa",
+   "id": "182419675",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba/terraza-trastero/182419675/d",
+   "img": "https://static.fotocasa.es/images/ads/1188f1eb-8b33-4089-982d-4d239f69daad?rule=web_412x257",
+   "titulo": "House_Chalet en El Higuerón",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "El Higuerón",
+   "calle": null,
+   "lat": 37.8387274063926,
+   "lon": -4.885130212025415,
+   "barrio": "El Higuerón",
+   "barrios_posibles": [
+    "El Higuerón"
+   ],
+   "barrio_metodo": "coordenadas fuera de barrio",
+   "en_ranking": true,
+   "precio": 123000,
+   "m2": 205,
+   "hab": 4,
+   "hab_opciones": null,
+   "banos": 3,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "buena",
+   "marcas": [
+    "+garaje",
+    "+terraza",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 129305,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 16400,
+    "total": 145705,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 123000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:189029392",
+   "fuente": "fotocasa",
+   "id": "189029392",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-jardin-trastero-patio/189029392/d",
+   "img": "https://static.fotocasa.es/images/ads/6c9453ea-c289-444d-9715-c545d235efbb?rule=web_412x257",
+   "titulo": "House_Chalet en Villarrubia",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Villarrubia",
+   "calle": null,
+   "lat": 37.840001485041604,
+   "lon": -4.936153985406795,
+   "barrio": "Villarubia",
+   "barrios_posibles": [
+    "Villarubia"
+   ],
+   "barrio_metodo": "coordenadas (pedanía)",
+   "en_ranking": true,
+   "precio": 160000,
+   "m2": 165,
+   "hab": 5,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "buena",
+   "marcas": [
+    "+patio",
+    "+jardin",
+    "+garaje",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 173200,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 13200,
+    "total": 186400,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 160000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:190375540",
+   "fuente": "fotocasa",
+   "id": "190375540",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-jardin-trastero-patio-piscina/190375540/d",
+   "img": "https://static.fotocasa.es/images/ads/aa7a2e90-7185-4a95-b960-528512c2e45c?rule=web_412x257",
+   "titulo": "House_Chalet en El Higuerón",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "El Higuerón",
+   "calle": null,
+   "lat": 37.8463867,
+   "lon": -4.8811157,
+   "barrio": "El Higuerón",
+   "barrios_posibles": [
+    "El Higuerón"
+   ],
+   "barrio_metodo": "coordenadas fuera de barrio",
+   "en_ranking": true,
+   "precio": 135000,
+   "m2": 130,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "desconocido",
+   "marcas": [
+    "+patio",
+    "+jardin",
+    "+garaje",
+    "+trastero",
+    "+piscina"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 141725,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 19500,
+    "total": 161225,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 135000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:190879170",
+   "fuente": "fotocasa",
+   "id": "190879170",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/amueblado/190879170/d",
+   "img": "https://static.fotocasa.es/images/ads/f3ec14b3-7ff7-4ef8-9a82-d2dd702038df?rule=web_412x257",
+   "titulo": "House_Chalet en Campo de la Verdad - Miraflores",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad - Miraflores",
+   "calle": null,
+   "lat": 37.86789517482942,
+   "lon": -4.774388083237067,
+   "barrio": "Fray Albino",
+   "barrios_posibles": [
+    "Fray Albino"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 140000,
+   "m2": 180,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+patio",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 146900,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 0,
+    "total": 146900,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 140000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:190902967",
+   "fuente": "fotocasa",
+   "id": "190902967",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-jardin-trastero-patio/190902967/d",
+   "img": "https://static.fotocasa.es/images/ads/9a50fe78-6dd2-43d3-ad73-d59336c4a7a5?rule=web_412x257",
+   "titulo": "House_Chalet en Villarrubia",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Villarrubia",
+   "calle": null,
+   "lat": 37.83808906557991,
+   "lon": -4.938522028634088,
+   "barrio": "Villarubia",
+   "barrios_posibles": [
+    "Villarubia"
+   ],
+   "barrio_metodo": "coordenadas (pedanía)",
+   "en_ranking": true,
+   "precio": 160000,
+   "m2": 165,
+   "hab": 5,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "buena",
+   "marcas": [
+    "+patio",
+    "+jardin",
+    "+garaje",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 173200,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 13200,
+    "total": 186400,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 160000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:190926258",
+   "fuente": "fotocasa",
+   "id": "190926258",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-calefaccion-trastero-patio/190926258/d",
+   "img": "https://static.fotocasa.es/images/ads/b1ccd0d3-8ef0-4b3b-ad41-61a17ed27dfd?rule=web_412x257",
+   "titulo": "House_Chalet en Campo de la Verdad - Miraflores",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad - Miraflores",
+   "calle": null,
+   "lat": 37.86609818214787,
+   "lon": -4.772590876999015,
+   "barrio": "Fray Albino",
+   "barrios_posibles": [
+    "Fray Albino"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 140000,
+   "m2": 196,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+patio",
+    "+garaje",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 146900,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 0,
+    "total": 146900,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 140000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:191162952",
+   "fuente": "fotocasa",
+   "id": "191162952",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-calefaccion-parking-jardin-patio-piscina-amueblado-television/191162952/d",
+   "img": "https://static.fotocasa.es/images/ads/8e8ef858-f30d-4bcc-88e2-595b5f6c3db7?rule=web_412x257",
+   "titulo": "House_Chalet en Villarrubia",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Villarrubia",
+   "calle": null,
+   "lat": 37.83815426672784,
+   "lon": -4.9385551064029665,
+   "barrio": "Villarubia",
+   "barrios_posibles": [
+    "Villarubia"
+   ],
+   "barrio_metodo": "coordenadas (pedanía)",
+   "en_ranking": true,
+   "precio": 144900,
+   "m2": 120,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "buena",
+   "marcas": [
+    "+jardin",
+    "+patio",
+    "+garaje",
+    "+piscina"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 151972,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 9600,
+    "total": 161572,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 144900
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:191404238",
+   "fuente": "fotocasa",
+   "id": "191404238",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-patio-no-amueblado/191404238/d",
+   "img": "https://static.fotocasa.es/images/ads/a3b21734-76bf-4f9a-adde-12133c2785ba?rule=web_412x257",
+   "titulo": "SemidetachedHouse en Villarrubia",
+   "tipo": "SemidetachedHouse",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Villarrubia",
+   "calle": null,
+   "lat": 37.8393061,
+   "lon": -4.9352781,
+   "barrio": "Villarubia",
+   "barrios_posibles": [
+    "Villarubia"
+   ],
+   "barrio_metodo": "coordenadas (pedanía)",
+   "en_ranking": true,
+   "precio": 149500,
+   "m2": 205,
+   "hab": 4,
+   "hab_opciones": null,
+   "banos": 2,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "buena",
+   "marcas": [
+    "+patio",
+    "+terraza",
+    "+balcon",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 156732,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 16400,
+    "total": 173132,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 149500
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "fotocasa:191441037",
+   "fuente": "fotocasa",
+   "id": "191441037",
+   "url": "https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-terraza-trastero/191441037/d",
+   "img": "https://static.fotocasa.es/images/ads/7cc881ea-f64e-4da9-b78c-0d5e79d44e9c?rule=web_412x257",
+   "titulo": "House_Chalet en Campo de la Verdad - Miraflores",
+   "tipo": "House_Chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad - Miraflores",
+   "calle": null,
+   "lat": 37.86362137828146,
+   "lon": -4.773567791563986,
+   "barrio": "Sector Sur",
+   "barrios_posibles": [
+    "Sector Sur"
+   ],
+   "barrio_metodo": "coordenadas",
+   "en_ranking": true,
+   "precio": 160000,
+   "m2": 196,
+   "hab": 4,
+   "hab_opciones": null,
+   "banos": 3,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "incluido",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+terraza",
+    "+garaje",
+    "+balcon",
+    "+trastero"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 173200,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 0,
+    "total": 173200,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 160000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:108028426",
+   "fuente": "idealista",
+   "id": "108028426",
+   "url": "https://www.idealista.com/inmueble/108028426/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg",
+   "titulo": "Casa o chalet en Calle Valdeolleros, Valdeolleros - Zumbacón - Camping",
+   "tipo": "Casa o chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Valdeolleros - Zumbacón - Camping",
+   "calle": "Calle Valdeolleros",
+   "lat": null,
+   "lon": null,
+   "barrio": null,
+   "barrios_posibles": [
+    "Valdeolleros",
+    "Camping",
+    "Zumbacón-Gavilán"
+   ],
+   "barrio_metodo": "zona del anuncio (varios barrios posibles)",
+   "en_ranking": true,
+   "precio": 165000,
+   "m2": 135,
+   "hab": 2,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 178550,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 20250,
+    "total": 198800,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 165000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:108842841",
+   "fuente": "idealista",
+   "id": "108842841",
+   "url": "https://www.idealista.com/inmueble/108842841/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg",
+   "titulo": "Casa o chalet en El Higuerón",
+   "tipo": "Casa o chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "El Higuerón",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "El Higuerón",
+   "barrios_posibles": [
+    "El Higuerón"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 105000,
+   "m2": 84,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 110675,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 12600,
+    "total": 123275,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 105000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:109381856",
+   "fuente": "idealista",
+   "id": "109381856",
+   "url": "https://www.idealista.com/inmueble/109381856/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg",
+   "titulo": "Casa o chalet en Campo de la Verdad",
+   "tipo": "Casa o chalet",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "Campo de la Verdad-Miraflores",
+   "barrios_posibles": [
+    "Campo de la Verdad-Miraflores"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 140000,
+   "m2": 196,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 146900,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 29400,
+    "total": 176300,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 140000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:109936524",
+   "fuente": "idealista",
+   "id": "109936524",
+   "url": "https://www.idealista.com/inmueble/109936524/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg",
+   "titulo": "Casa o chalet independiente en Villarrubia",
+   "tipo": "Casa o chalet independiente",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Villarrubia",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "Villarubia",
+   "barrios_posibles": [
+    "Villarubia"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 160000,
+   "m2": 300,
+   "hab": 5,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 173200,
+    "impuestos": "ITP 7,0 %",
+    "reforma_estimada": 0,
+    "total": 173200,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 160000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:111135925",
+   "fuente": "idealista",
+   "id": "111135925",
+   "url": "https://www.idealista.com/inmueble/111135925/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/59/b6/31/1429212039.jpg",
+   "titulo": "Piso en Miralbaida - Parque Azahara",
+   "tipo": "Piso",
+   "categoria": "piso",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Miralbaida - Parque Azahara",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": null,
+   "barrios_posibles": [
+    "Moreras",
+    "Miralbaida",
+    "Parque Azahara",
+    "Palmeras",
+    "Electromecánicas",
+    "Camino de Turruñuelos"
+   ],
+   "barrio_metodo": "zona del anuncio (varios barrios posibles)",
+   "en_ranking": true,
+   "precio": 102500,
+   "m2": 110,
+   "hab": 2,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": "3ª planta exterior con ascensor",
+   "exterior": 1,
+   "ascensor": 1,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 108087,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 16500,
+    "total": 124587,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 102500
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:111168185",
+   "fuente": "idealista",
+   "id": "111168185",
+   "url": "https://www.idealista.com/inmueble/111168185/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/b6/99/4b/1433910521.jpg",
+   "titulo": "Piso en Naranjo - Mirabueno",
+   "tipo": "Piso",
+   "categoria": "piso",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Naranjo - Mirabueno",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "El Naranjo",
+   "barrios_posibles": [
+    "El Naranjo"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 135000,
+   "m2": 100,
+   "hab": 2,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": "Bajo exterior sin ascensor",
+   "exterior": 1,
+   "ascensor": 0,
+   "garaje": "mencionado",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+patio",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 141725,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 0,
+    "total": 141725,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 135000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:112642336",
+   "fuente": "idealista",
+   "id": "112642336",
+   "url": "https://www.idealista.com/inmueble/112642336/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg",
+   "titulo": "Casa o chalet independiente en Campo de la Verdad",
+   "tipo": "Casa o chalet independiente",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "Campo de la Verdad-Miraflores",
+   "barrios_posibles": [
+    "Campo de la Verdad-Miraflores"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 140000,
+   "m2": 196,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "reformado",
+   "marcas": [
+    "+reformado",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 146900,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 0,
+    "total": 146900,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 140000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:112680492",
+   "fuente": "idealista",
+   "id": "112680492",
+   "url": "https://www.idealista.com/inmueble/112680492/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/5d/08/fc/1478446839.jpg",
+   "titulo": "Casa o chalet independiente en Avenida Primero de Mayo, 12, Sector sur - Santa Cruz",
+   "tipo": "Casa o chalet independiente",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Sector sur - Santa Cruz",
+   "calle": "Avenida Primero de Mayo, 12",
+   "lat": null,
+   "lon": null,
+   "barrio": null,
+   "barrios_posibles": [
+    "Sector Sur",
+    "Polígono Guadalquivir",
+    "Fray Albino"
+   ],
+   "barrio_metodo": "zona del anuncio (varios barrios posibles)",
+   "en_ranking": true,
+   "precio": 50000,
+   "m2": 166,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 53750,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 24900,
+    "total": 78650,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 50000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:112798316",
+   "fuente": "idealista",
+   "id": "112798316",
+   "url": "https://www.idealista.com/inmueble/112798316/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg",
+   "titulo": "Casa o chalet independiente en El Higuerón",
+   "tipo": "Casa o chalet independiente",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "El Higuerón",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "El Higuerón",
+   "barrios_posibles": [
+    "El Higuerón"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 130000,
+   "m2": 75,
+   "hab": 2,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 136550,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 11250,
+    "total": 147800,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 130000
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
+  {
+   "clave": "idealista:113009333",
+   "fuente": "idealista",
+   "id": "113009333",
+   "url": "https://www.idealista.com/inmueble/113009333/",
+   "img": "https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg",
+   "titulo": "Chalet adosado en Campo de la Verdad",
+   "tipo": "Chalet adosado",
+   "categoria": "casa",
+   "obra_nueva": false,
+   "regimen": null,
+   "zona_portal": "Campo de la Verdad",
+   "calle": null,
+   "lat": null,
+   "lon": null,
+   "barrio": "Campo de la Verdad-Miraflores",
+   "barrios_posibles": [
+    "Campo de la Verdad-Miraflores"
+   ],
+   "barrio_metodo": "zona del anuncio",
+   "en_ranking": true,
+   "precio": 139900,
+   "m2": 100,
+   "hab": 3,
+   "hab_opciones": null,
+   "banos": null,
+   "planta": null,
+   "exterior": null,
+   "ascensor": null,
+   "garaje": "mencionado",
+   "estado": "desconocido",
+   "marcas": [
+    "+patio",
+    "+garaje"
+   ],
+   "alarmas": [],
+   "coste": {
+    "compra": 146796,
+    "impuestos": "ITP 3,5 %",
+    "reforma_estimada": 15000,
+    "total": 161796,
+    "nivel": "ok"
+   },
+   "triaje": "candidata",
+   "motivos": [],
+   "estado_anuncio": "activo",
+   "primera_vez": "2026-12-02",
+   "ultima_vez": "2026-12-02",
+   "historial_precio": [
+    {
+     "fecha": "2026-12-02",
+     "precio": 139900
+    }
+   ],
+   "analisis": null,
+   "resumen": null,
+   "duplicados": []
+  },
   {
    "clave": "obranuevaencordoba:central-lofts-apartments",
    "fuente": "obranuevaencordoba",
@@ -382,7 +1585,9 @@
    },
    "triaje": "descartada",
    "motivos": [
-    "Solo la compra ya supera 240.000 €"
+    "Solo la compra ya supera 240.000 €",
+    "Fuera de tus filtros: menos de 75 m²",
+    "Fuera de tus filtros: menos de 2 baños"
    ],
    "estado_anuncio": "activo",
    "primera_vez": "2026-12-02",

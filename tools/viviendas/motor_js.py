@@ -16,7 +16,11 @@ def n(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').lower()
 
 
-nota = {r['nombre']: (round(r['nota_piso']), round(r['nota_casa'] if r.get('nota_casa') is not None else r['nota_piso'])) for r in rk}
+# Reescalado 0-100 dentro de cada tipo (igual que app/utils/viviendas.ts): peor barrio 0, mejor 100.
+_p = [r['nota_piso'] for r in rk]
+_c = [r['nota_casa'] for r in rk if r.get('nota_casa') is not None]
+rel = lambda v, xs: round(100 * (v - min(xs)) / (max(xs) - min(xs)))
+nota = {r['nombre']: (rel(r['nota_piso'], _p), rel(r['nota_casa'], _c) if r.get('nota_casa') is not None else rel(r['nota_piso'], _p)) for r in rk}
 barrios = [[b, round(acc[b]['lat'], 4), round(acc[b]['lon'], 4), *nota[b]] for b in nota]
 zonas = {n(b): list(v) for b, v in nota.items()}
 for b, z in zi['barrio_a_subzona'].items():

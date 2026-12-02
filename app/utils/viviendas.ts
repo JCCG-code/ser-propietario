@@ -66,6 +66,7 @@ export interface ResumenScan {
 
 export interface Valorada extends Anuncio {
   notaZona: number | null
+  notaZonaRel: number | null
   notaDinero: number
   notaExtras: number
   nota: number
@@ -100,11 +101,23 @@ export function notaDinero(total: number | null, t: PesosVivienda['dinero_tramos
   return lineal(total, t.objetivo, 60, t.maximo, 0)
 }
 
-export function valora(a: Anuncio, pesos: Pesos, piso: Map<string, Fila>, casa: Map<string, Fila>): Valorada {
+export interface Rango { min: number, max: number }
+export const rango = (filas: Fila[]): Rango => {
+  const n = filas.map(f => f.nota)
+  return { min: Math.min(...n), max: Math.max(...n) }
+}
+
+// La zona se reescala 0-100 dentro de su tipo (peor barrio 0, mejor 100): las notas de barrio van de ~50 a ~77
+// y, sin reescalar, el dinero (0-100) se comería a la zona y siempre ganaría lo barato de las afueras.
+export function valora(a: Anuncio, pesos: Pesos, piso: Map<string, Fila>, casa: Map<string, Fila>, rPiso: Rango, rCasa: Rango): Valorada {
   const p = pesos.vivienda
-  const fila = (n: string) => (a.categoria === 'casa' ? casa.get(n) ?? piso.get(n) : piso.get(n))
-  const posibles = (a.barrio ? [a.barrio] : a.barrios_posibles).map(fila).filter((f): f is Fila => !!f)
+  const nombres = a.barrio ? [a.barrio] : a.barrios_posibles
+  const usaCasa = a.categoria === 'casa' && nombres.some(n => casa.has(n))
+  const mapa = usaCasa ? casa : piso
+  const r = usaCasa ? rCasa : rPiso
+  const posibles = nombres.map(n => mapa.get(n)).filter((f): f is Fila => !!f)
   const notaZona = posibles.length ? posibles.reduce((s, f) => s + f.nota, 0) / posibles.length : null
+  const notaZonaRel = notaZona == null ? null : Math.max(0, Math.min(100, (100 * (notaZona - r.min)) / (r.max - r.min || 1)))
   const tieneExterior = a.exterior === 1 || a.marcas.some(m => ['+terraza', '+patio', '+balcon', '+jardin'].includes(m)) || a.categoria === 'casa'
   const tieneGaraje = a.garaje === 'incluido' || (a.garaje === 'mencionado')
   const accesible = a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa'
@@ -114,8 +127,8 @@ export function valora(a: Anuncio, pesos: Pesos, piso: Map<string, Fila>, casa: 
   const nd = notaDinero(a.coste.total, p.dinero_tramos)
   const suma = p.zona + p.dinero + p.extras || 1
   // Sin barrio conocido, la zona cuenta como 50 (neutra)
-  const nota = (p.zona * (notaZona ?? 50) + p.dinero * nd + p.extras * notaExtras) / suma
-  return { ...a, notaZona, notaDinero: nd, notaExtras, nota: Math.round(nota * 10) / 10, tieneExterior, tieneGaraje }
+  const nota = (p.zona * (notaZonaRel ?? 50) + p.dinero * nd + p.extras * notaExtras) / suma
+  return { ...a, notaZona, notaZonaRel, notaDinero: nd, notaExtras, nota: Math.round(nota * 10) / 10, tieneExterior, tieneGaraje }
 }
 
 export const COLOR_VEREDICTO = { verde: 'success', amarillo: 'warning', rojo: 'error', condicionado: 'info' } as const

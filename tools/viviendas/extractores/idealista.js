@@ -37,6 +37,7 @@ window.__idealista = async (base, desde = 1, hasta = 999, pausa = 2500) => {
       })
     }
     S.paginas = p
+    if (S.total && S.items.length >= S.total) break
     await window.__espera(pausa + Math.random() * 1500)
   }
   return { paginas: S.paginas, items: S.items.length, total: S.total, errores: S.errores }

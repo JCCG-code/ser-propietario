@@ -28,14 +28,14 @@
     "suelo_rustico_formula": "riesgo = 3*%viviendas en suelo rustico"
   },
   "vivienda": {
-    "descripcion": "Cómo se valora cada vivienda (0-100). zona = nota del barrio en el motor; dinero = coste total frente al presupuesto; extras = cochera, exterior, casa, accesibilidad.",
+    "descripcion": "Cómo se valora cada vivienda (0-100). zona = nota del barrio en el motor REESCALADA 0-100 dentro de su tipo (peor barrio 0, mejor 100), para que pese lo mismo que el dinero; dinero = coste total frente al presupuesto; extras = cochera, exterior, accesibilidad. Casa sin plus propio: el motor ya le da bonus_casa (pisos y casas al mismo nivel).",
     "zona": 0.45,
     "dinero": 0.35,
     "extras": 0.2,
     "extras_detalle": {
       "garaje": 40,
       "exterior": 30,
-      "casa": 20,
+      "casa": 0,
       "accesible": 10
     },
     "dinero_tramos": {

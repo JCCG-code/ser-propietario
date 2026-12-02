@@ -27,7 +27,9 @@ export function useViviendas() {
   const viviendas = computed<Valorada[]>(() => {
     const piso = new Map(filasPiso.value.map(f => [f.nombre, f]))
     const casa = new Map(filasCasa.value.map(f => [f.nombre, f]))
-    return (data.value?.anuncios ?? []).map(a => valora(a, pesos.value, piso, casa))
+    const rPiso = rango(filasPiso.value)
+    const rCasa = rango(filasCasa.value.filter(f => f.nota != null))
+    return (data.value?.anuncios ?? []).map(a => valora(a, pesos.value, piso, casa, rPiso, rCasa))
   })
 
   function marcar(clave: string, cambio: Partial<MiMarca>) {
