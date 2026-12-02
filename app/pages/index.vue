@@ -7,7 +7,35 @@ type Vista = 'candidatas' | 'favoritas' | 'todas' | 'descartadas'
 const vista = useState<Vista>('viv-vista', () => 'candidatas')
 const tipo = useState<'todas' | 'piso' | 'casa'>('viv-tipo', () => 'todas')
 const presupuesto = useState<'todo' | 'ok' | 'justo'>('viv-presu', () => 'todo')
-const orden = useState<'nota' | 'coste' | 'nuevas' | 'm2'>('viv-orden', () => 'nota')
+// Criterios de orden: valor de cada vivienda y sentido por defecto. Sin dato → siempre al final.
+const ORDENES = {
+  nota: { label: 'Puntuación', icon: 'i-lucide-star', valor: (v: Valorada) => v.nota, dir: 'desc' },
+  zona: { label: 'Nota de la zona', icon: 'i-lucide-map-pin', valor: (v: Valorada) => v.notaZona, dir: 'desc' },
+  precio: { label: 'Precio del anuncio', icon: 'i-lucide-tag', valor: (v: Valorada) => v.precio, dir: 'asc' },
+  coste: { label: 'Coste con todo', icon: 'i-lucide-wallet', valor: (v: Valorada) => v.coste.total, dir: 'asc' },
+  eurm2: { label: 'Precio por m²', icon: 'i-lucide-ruler', valor: (v: Valorada) => (v.precio && v.m2 ? v.precio / v.m2 : null), dir: 'asc' },
+  m2: { label: 'Superficie', icon: 'i-lucide-maximize', valor: (v: Valorada) => v.m2, dir: 'desc' },
+  hab: { label: 'Dormitorios', icon: 'i-lucide-bed-double', valor: (v: Valorada) => v.hab, dir: 'desc' },
+  nuevas: { label: 'Fecha (vista por primera vez)', icon: 'i-lucide-calendar', valor: (v: Valorada) => new Date(v.primera_vez).getTime(), dir: 'desc' }
+} as const
+type Orden = keyof typeof ORDENES
+const orden = useState<Orden>('viv-orden', () => 'nota')
+const sentido = useState<'asc' | 'desc'>('viv-sentido', () => 'desc')
+const itemsOrden = Object.entries(ORDENES).map(([value, o]) => ({ value, label: o.label, icon: o.icon }))
+function cambiaOrden(o: Orden) {
+  orden.value = o
+  sentido.value = ORDENES[o].dir
+}
+if (import.meta.client) {
+  onMounted(() => {
+    const g = JSON.parse(localStorage.getItem('ser-propietario:orden') || 'null')
+    if (g?.orden in ORDENES) {
+      orden.value = g.orden
+      sentido.value = g.sentido === 'asc' ? 'asc' : 'desc'
+    }
+    watch([orden, sentido], () => localStorage.setItem('ser-propietario:orden', JSON.stringify({ orden: orden.value, sentido: sentido.value })))
+  })
+}
 const soloExterior = useState('viv-ext', () => false)
 const soloGaraje = useState('viv-gar', () => false)
 const busca = useState('viv-busca', () => '')
@@ -37,16 +65,17 @@ const filtradas = computed(() => {
     if (q && !normal([v.titulo, v.barrio, v.zona_portal, v.calle, ...v.barrios_posibles].filter(Boolean).join(' ')).includes(q)) return false
     return true
   })
-  const cmp: Record<typeof orden.value, (a: Valorada, b: Valorada) => number> = {
-    nota: (a, b) => b.nota - a.nota,
-    coste: (a, b) => (a.coste.total ?? Infinity) - (b.coste.total ?? Infinity),
-    nuevas: (a, b) => b.primera_vez.localeCompare(a.primera_vez) || b.nota - a.nota,
-    m2: (a, b) => (b.m2 ?? 0) - (a.m2 ?? 0)
-  }
-  return lista.sort(cmp[orden.value])
+  const valor = ORDENES[orden.value].valor
+  const signo = sentido.value === 'asc' ? 1 : -1
+  return lista.sort((a, b) => {
+    const x = valor(a)
+    const y = valor(b)
+    if (x == null || y == null) return x == null ? (y == null ? b.nota - a.nota : 1) : -1
+    return signo * (x - y) || b.nota - a.nota
+  })
 })
 
-watch([vista, tipo, presupuesto, orden, soloExterior, soloGaraje, busca], () => {
+watch([vista, tipo, presupuesto, orden, sentido, soloExterior, soloGaraje, busca], () => {
   cuantas.value = BLOQUE
 })
 const visibles = computed(() => filtradas.value.slice(0, cuantas.value))
@@ -123,12 +152,25 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
             :items="[{ label: 'Cualquier coste', value: 'todo' }, { label: 'Hasta 220.000 €', value: 'ok' }, { label: 'Hasta 240.000 €', value: 'justo' }]"
             class="w-40"
           />
-          <USelect
-            v-model="orden"
-            :items="[{ label: 'Mejor nota', value: 'nota' }, { label: 'Más barata (con todo)', value: 'coste' }, { label: 'Más recientes', value: 'nuevas' }, { label: 'Más grande', value: 'm2' }]"
-            icon="i-lucide-arrow-down-wide-narrow"
-            class="w-48"
-          />
+          <UFieldGroup>
+            <USelect
+              :model-value="orden"
+              :items="itemsOrden"
+              :icon="ORDENES[orden].icon"
+              class="w-56"
+              aria-label="Ordenar por"
+              @update:model-value="v => cambiaOrden(v as Orden)"
+            />
+            <UTooltip :text="sentido === 'asc' ? 'De menor a mayor' : 'De mayor a menor'">
+              <UButton
+                :icon="sentido === 'asc' ? 'i-lucide-arrow-up-narrow-wide' : 'i-lucide-arrow-down-wide-narrow'"
+                color="neutral"
+                variant="outline"
+                :aria-label="sentido === 'asc' ? 'Orden ascendente' : 'Orden descendente'"
+                @click="sentido = sentido === 'asc' ? 'desc' : 'asc'"
+              />
+            </UTooltip>
+          </UFieldGroup>
           <USwitch
             v-model="soloExterior"
             label="Con exterior"
