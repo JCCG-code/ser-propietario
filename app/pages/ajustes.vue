@@ -307,7 +307,7 @@ onMounted(() => setTimeout(detecta, 400))
         <div class="text-sm space-y-2">
           <p>
             La extensión lee las webs desde tu propio Chrome, como si las abrieras tú, a ritmo humano y sin gastar nada.
-            Solo actúa cuando pulsas «Buscar nuevas» o «Revisar».
+            Solo actúa cuando pulsas «Escanear».
           </p>
           <p class="font-medium">
             Cómo instalarla (una vez):

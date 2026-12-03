@@ -8,7 +8,6 @@ globalThis.__lectores.idealista = {
   nombre: 'idealista',
   origen: 'https://www.idealista.com',
   porPagina: 30,
-  revisarConListado: true,
 
   ruta(f) {
     const d = Math.min(4, Math.max(1, f.hab_min))

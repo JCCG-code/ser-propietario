@@ -5,7 +5,7 @@ description: Trabajo de Claude sobre las viviendas de «Ser propietario» (Córd
 
 # /vivienda
 
-El escaneo de webs lo hace la **extensión de Chrome** (`extension/`), lanzada desde la app con «Buscar nuevas» o «Revisar». No gasta tokens y Claude no interviene. Esta skill cubre lo que sí necesita a Claude.
+El escaneo de webs lo hace la **extensión de Chrome** (`extension/`), lanzada desde la app con «Escanear». No gasta tokens y Claude no interviene. Esta skill cubre lo que sí necesita a Claude.
 
 | Invocación | Qué hace |
 |---|---|

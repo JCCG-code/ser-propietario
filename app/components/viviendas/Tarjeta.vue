@@ -217,7 +217,7 @@ function alterna(m: Marca) {
       <div class="flex items-center gap-1">
         <UCheckbox
           :model-value="seleccionada"
-          aria-label="Seleccionar para revisar"
+          aria-label="Seleccionar"
           class="mr-1"
           @update:model-value="x => emit('selecciona', x === true)"
         />

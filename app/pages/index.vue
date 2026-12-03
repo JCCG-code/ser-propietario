@@ -114,11 +114,6 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observador?.disconnect())
 
-// Claves de anuncios para «Revisar»: las retiradas solo entran si se marcan o se elige «todas»
-const claves = (vs: ViviendaValorada[], conRetiradas: boolean) => vs.flatMap(v => v.anuncios.filter(a => conRetiradas || a.estado_anuncio === 'activo').map(a => a.clave))
-const clavesSeleccion = computed(() => claves(viviendas.value.filter(v => seleccion.value.has(v.id)), true))
-const clavesVisibles = computed(() => claves(filtradas.value, false))
-const clavesTodas = computed(() => claves(viviendas.value, true))
 function selecciona(id: number, si: boolean) {
   const s = new Set(seleccion.value)
   if (si) s.add(id)
@@ -132,7 +127,7 @@ async function juntaSeleccion() {
   seleccion.value = new Set()
 }
 async function eliminaSeleccion() {
-  await eliminar(claves(viviendas.value.filter(v => seleccion.value.has(v.id)), true))
+  await eliminar(viviendas.value.filter(v => seleccion.value.has(v.id)).flatMap(v => v.anuncios.map(a => a.clave)))
   seleccion.value = new Set()
 }
 const pendientes = computed(() => viviendas.value.filter(v => v.duplicados.length).length)
@@ -152,9 +147,6 @@ const presupuestoItems = computed(() => [
     >
       <template #links>
         <ViviendasPanelEscaneo
-          :seleccionadas="clavesSeleccion"
-          :visibles="clavesVisibles"
-          :todas="clavesTodas"
           @terminado="refresh()"
         />
       </template>
@@ -165,7 +157,7 @@ const presupuestoItems = computed(() => [
       class="py-16"
       icon="i-lucide-house-plus"
       title="Aún no hay viviendas"
-      description="Pulsa «Buscar nuevas»: la extensión de Chrome lee las webs que tengas elegidas en Ajustes y guarda todas las que pasan tus filtros."
+      description="Pulsa «Escanear»: la extensión de Chrome lee las webs que tengas elegidas en Ajustes y guarda todas las que pasan tus filtros."
       :actions="[{ label: 'Ajustes', to: '/ajustes', icon: 'i-lucide-sliders-horizontal', color: 'neutral', variant: 'subtle' }]"
     />
 

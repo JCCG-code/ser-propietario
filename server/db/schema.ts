@@ -79,9 +79,9 @@ export const anuncio = pgTable('anuncio', {
 
 export const escaneo = pgTable('escaneo', {
   id: serial('id').primaryKey(),
-  tanda: uuid('tanda').notNull(), // un clic en «Buscar nuevas» o «Revisar» = una tanda (un escaneo por web)
+  tanda: uuid('tanda').notNull(), // un clic en «Escanear» = una tanda (un escaneo por web)
   usuarioId: integer('usuario_id').notNull().references(() => usuario.id),
-  tipo: text('tipo').notNull(), // nuevas | revision
+  tipo: text('tipo').notNull(), // escaneo (antes: nuevas | revision)
   fuente: text('fuente').notNull(),
   estado: text('estado').notNull().default('en_curso'), // en_curso | ok | error | captcha | detenido | interrumpido
   inicio: ts('inicio').notNull().defaultNow(),

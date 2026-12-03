@@ -1,5 +1,6 @@
 // Motor común de la extensión: abre la web en una pestaña en segundo plano, ejecuta su lector página a página
 // a ritmo humano (3–5 s entre páginas, una web detrás de otra) y envía lo leído a la API de la app.
+// Un solo tipo de trabajo, «Escanear»: busca nuevas y comprueba las guardadas a la vez.
 // Igual para todas las webs: lo propio de cada una está en lectores/<id>.js.
 importScripts('lectores/comun.js', 'lectores/idealista.js', 'lectores/fotocasa.js', 'lectores/obranuevaencordoba.js')
 
@@ -120,7 +121,12 @@ async function cierraPestana(tabId) {
   } catch { /* ya estaba cerrada */ }
 }
 
-// --- Un trabajo: «Buscar nuevas» o «Revisar» en varias webs ---
+// --- Un escaneo («Escanear»), web a web ---
+// 1. Lee el listado entero (con los filtros del usuario en la URL) y lo manda: el servidor guarda las nuevas que
+//    pasan sus filtros y actualiza las guardadas que salen en él.
+// 2. Calcula la huella de las fotos que aún no la tienen (fotos iguales = mismo piso).
+// 3. Abre uno a uno los anuncios guardados que no han salido en el listado (solo si se leyó entero):
+//    vivo (con su precio), retirado o «no se sabe».
 async function corre(t) {
   const resumen = []
   for (const web of t.webs) {
@@ -130,87 +136,80 @@ async function corre(t) {
       continue
     }
     if ((await estado()).detener) break
-    const claves = t.tipo === 'revision' ? (t.claves ?? []).filter(c => c.startsWith(`${web}:`)) : undefined
-    if (t.tipo === 'revision' && !claves.length) continue
-    const esc = await api(t.api, 'POST', '/api/escaneos', { tipo: t.tipo, fuente: web, tanda: t.tanda, claves })
+    const esc = await api(t.api, 'POST', '/api/escaneos', { fuente: web, tanda: t.tanda })
     await guarda({ trabajo: { ...t, web, escaneoId: esc.id } })
     let tabId
     const latido = async (hecho, total, nota) => {
       const r = await api(t.api, 'PATCH', `/api/escaneos/${esc.id}`, { progreso: { hecho, total, nota } })
       if (r.estado !== 'en_curso' || (await estado()).detener) throw new Parar('detenido', 'Detenido desde la app')
     }
+    const captcha = () => new Parar('captcha', `Captcha en ${lector.nombre}: resuélvelo en la pestaña y vuelve a lanzar`)
     try {
       const tab = await abrePestana(lector.inicio(esc.filtros))
       tabId = tab.id
       await guarda({ trabajo: { ...t, web, escaneoId: esc.id, tabId } })
 
-      // 1. Listado (en «Revisar» solo si compensa: muchos anuncios que comprobar)
+      // 1. Listado entero
       const items = []
-      const hacerListado = t.tipo === 'nuevas' || (lector.revisarConListado && esc.objetivos.length > 10)
-      if (hacerListado) {
-        let memo = null
-        let total = null
-        let paginas = 0
-        let completo = false
-        const errores = []
-        for (let n = 1; n <= 1000; n++) {
-          const r = await enPestana(tabId, web, 'pagina', [n, esc.filtros, memo])
-          if (r.captcha) throw new Parar('captcha', `Captcha en ${lector.nombre}: resuélvelo en la pestaña y vuelve a lanzar`)
-          if (r.error) {
-            errores.push(r.error)
-            break
-          }
-          if (r.aviso) errores.push(r.aviso)
-          items.push(...r.items)
-          memo = r.memo
-          total = r.total ?? total
-          paginas = n
-          await latido(n, r.totalPaginas ?? null, `${items.length} anuncios leídos`)
-          if (r.fin) {
-            completo = true
-            break
-          }
-          await espera(PAUSA())
+      let memo = null
+      let total = null
+      let paginas = 0
+      let completo = false
+      const errores = []
+      for (let n = 1; n <= 1000; n++) {
+        const r = await enPestana(tabId, web, 'pagina', [n, esc.filtros, memo])
+        if (r.captcha) throw captcha()
+        if (r.error) {
+          errores.push(r.error)
+          break
         }
-        const res = await api(t.api, 'POST', `/api/escaneos/${esc.id}/listado`, { items, total_portal: total, paginas, completo, errores })
+        if (r.aviso) errores.push(r.aviso)
+        items.push(...r.items)
+        memo = r.memo
+        total = r.total ?? total
+        paginas = n
+        await latido(n, r.totalPaginas ?? null, `${items.length} anuncios leídos`)
+        if (r.fin) {
+          completo = true
+          break
+        }
+        await espera(PAUSA())
+      }
+      const res = await api(t.api, 'POST', `/api/escaneos/${esc.id}/listado`, { items, total_portal: total, paginas, completo, errores })
 
-        // Fotos: huella de las de los anuncios guardados que aún no la tienen (fotos iguales = mismo piso)
-        if (t.tipo === 'nuevas' && res.huellas?.length) {
-          let enviadas = 0
-          const lista = await huellas(res.huellas, async (hechas) => {
-            if (hechas.length - enviadas >= 25) {
-              const lote = hechas.slice(enviadas, enviadas + 25)
-              enviadas += lote.length
-              await api(t.api, 'POST', `/api/escaneos/${esc.id}/huellas`, { huellas: lote })
-            }
-            if (hechas.length % 10 === 0) await latido(hechas.length, res.huellas.length, `Comparando fotos: ${hechas.length} de ${res.huellas.length} anuncios`)
-          })
-          if (lista.length > enviadas) await api(t.api, 'POST', `/api/escaneos/${esc.id}/huellas`, { huellas: lista.slice(enviadas) })
-        }
+      // 2. Fotos: huella de las de los anuncios guardados que aún no la tienen
+      if (res.huellas?.length) {
+        let enviadas = 0
+        const lista = await huellas(res.huellas, async (hechas) => {
+          if (hechas.length - enviadas >= 25) {
+            const lote = hechas.slice(enviadas, enviadas + 25)
+            enviadas += lote.length
+            await api(t.api, 'POST', `/api/escaneos/${esc.id}/huellas`, { huellas: lote })
+          }
+          if (hechas.length % 10 === 0) await latido(hechas.length, res.huellas.length, `Comparando fotos: ${hechas.length} de ${res.huellas.length} anuncios`)
+        })
+        if (lista.length > enviadas) await api(t.api, 'POST', `/api/escaneos/${esc.id}/huellas`, { huellas: lista.slice(enviadas) })
       }
 
-      // 2. Revisar: abrir uno a uno solo los guardados que no han salido en el listado
-      if (t.tipo === 'revision') {
-        const vistos = new Set(items.map(i => `${web}:${i.id}`))
-        const pendientes = esc.objetivos.filter(o => !vistos.has(o.clave))
-        let lote = []
-        const envia = async () => {
-          if (lote.length) await api(t.api, 'POST', `/api/escaneos/${esc.id}/revision`, { resultados: lote })
-          lote = []
-        }
-        for (const [i, o] of pendientes.entries()) {
-          if (i > 0 || hacerListado) await espera(PAUSA())
-          const r = await enPestana(tabId, web, 'anuncio', [o])
-          if (r.captcha) {
-            await envia()
-            throw new Parar('captcha', `Captcha en ${lector.nombre}: resuélvelo en la pestaña y vuelve a lanzar`)
-          }
-          lote.push({ clave: o.clave, estado: r.estado, precio: r.precio ?? null, motivo: r.motivo })
-          if (lote.length >= 10) await envia()
-          await latido(i + 1, pendientes.length, `${i + 1} de ${pendientes.length} anuncios abiertos`)
-        }
-        await envia()
+      // 3. Guardados que no han salido en el listado: abrirlos uno a uno
+      const pendientes = res.objetivos ?? []
+      let lote = []
+      const envia = async () => {
+        if (lote.length) await api(t.api, 'POST', `/api/escaneos/${esc.id}/revision`, { resultados: lote })
+        lote = []
       }
+      for (const [i, o] of pendientes.entries()) {
+        await espera(PAUSA())
+        const r = await enPestana(tabId, web, 'anuncio', [o])
+        if (r.captcha) {
+          await envia()
+          throw captcha()
+        }
+        lote.push({ clave: o.clave, estado: r.estado, precio: r.precio ?? null, motivo: r.motivo })
+        if (lote.length >= 10) await envia()
+        await latido(i + 1, pendientes.length, `Comprobando los que no salen en el listado: ${i + 1} de ${pendientes.length}`)
+      }
+      await envia()
 
       await api(t.api, 'POST', `/api/escaneos/${esc.id}/fin`, { estado: 'ok' })
       resumen.push({ web, estado: 'ok' })
@@ -263,9 +262,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, responder) => {
       if (st.trabajo?.tabId) await cierraPestana(st.trabajo.tabId)
       return { ok: true }
     }
-    if (accion === 'buscar' || accion === 'revisar') {
+    if (accion === 'escanear') {
       if (st.trabajo) return { ok: false, motivo: 'Ya hay un escaneo en marcha' }
-      const t = { tipo: accion === 'buscar' ? 'nuevas' : 'revision', tanda: datos.tanda, webs: datos.webs ?? [], claves: datos.claves, api: datos.api }
+      const t = { tanda: datos.tanda, webs: datos.webs ?? [], api: datos.api }
       await guarda({ trabajo: t, detener: false })
       // Sin await: la app sigue el progreso en la base de datos
       corre(t).catch(e => console.error('[escáner]', e)).finally(() => guarda({ trabajo: null, detener: false }))

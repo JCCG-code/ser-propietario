@@ -738,7 +738,8 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 2	1	fotocasa:190956687	idealista:112607562	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
 3	1	fotocasa:190956331	idealista:112610892	Parque Azahara · 2 dorm. · 82 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
 4	1	fotocasa:190956331	idealista:112607562	Parque Azahara · 2 dorm. · 82 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
-191	1	fotocasa:190956331	fotocasa:190956687	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 186.000 € · 2 dorm. · 82 y 83 m² · a 0 m	pendiente	2026-12-03 13:08:09.477813+01	misma
+229	1	fotocasa:189662059	fotocasa:191505496	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 138.500 € · 3 dorm. · 130 y 130 m² · a 323 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+301	1	fotocasa:189029392	fotocasa:190902967	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 160.000 € · 5 dorm. · 165 y 165 m² · a 298 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 193	1	fotocasa:191542612	fotocasa:191549027	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 285 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 194	1	fotocasa:191542612	fotocasa:191546731	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 317 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 195	1	fotocasa:191542612	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 369 m	pendiente	2026-12-03 13:08:09.477813+01	misma
@@ -774,8 +775,8 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 225	1	fotocasa:190991811	fotocasa:191546731	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 149 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 226	1	fotocasa:190991811	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 429 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 227	1	fotocasa:190991811	fotocasa:191543460	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 253 m	pendiente	2026-12-03 13:08:09.477813+01	misma
+191	1	fotocasa:190956331	fotocasa:190956687	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 186.000 € · 2 dorm. · 82 y 83 m² · a 0 m	rechazado	2026-12-03 13:08:09.477813+01	misma
 228	1	fotocasa:190991811	fotocasa:191302266	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 123 m	pendiente	2026-12-03 13:08:09.477813+01	misma
-229	1	fotocasa:189662059	fotocasa:191505496	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 138.500 € · 3 dorm. · 130 y 130 m² · a 323 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 230	1	fotocasa:191233973	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 4 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 231	1	fotocasa:191233973	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 34 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 232	1	fotocasa:191233973	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 32 m	pendiente	2026-12-03 13:08:09.477813+01	misma
@@ -847,7 +848,6 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 298	1	fotocasa:191233526	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 299	1	fotocasa:191233526	fotocasa:191233646	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 221 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 300	1	fotocasa:191233526	fotocasa:191233649	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	pendiente	2026-12-03 13:08:09.477813+01	misma
-301	1	fotocasa:189029392	fotocasa:190902967	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 160.000 € · 5 dorm. · 165 y 165 m² · a 298 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 302	1	fotocasa:191233646	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 231 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 303	1	fotocasa:191233646	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 226 m	pendiente	2026-12-03 13:08:09.477813+01	misma
 304	1	fotocasa:191233646	fotocasa:191233935	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 223 m	pendiente	2026-12-03 13:08:09.477813+01	misma
@@ -980,7 +980,6 @@ COPY public.vivienda (id, usuario_id, creada, marca, nota, principal) FROM stdin
 48	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 49	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 50	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-51	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 52	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 53	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 54	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
@@ -1033,7 +1032,6 @@ COPY public.vivienda (id, usuario_id, creada, marca, nota, principal) FROM stdin
 101	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 102	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 103	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-104	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 105	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 106	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 107	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
@@ -1078,6 +1076,8 @@ COPY public.vivienda (id, usuario_id, creada, marca, nota, principal) FROM stdin
 11	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
 12	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
 1	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
+51	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
+104	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
 \.
 
 
@@ -1099,7 +1099,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:190956687	13
 1	fotocasa:190956331	14
 1	fotocasa:183704548	15
-1	fotocasa:191505496	16
 1	fotocasa:191493204	17
 1	fotocasa:191156858	18
 1	fotocasa:190140276	19
@@ -1165,7 +1164,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:189755812	82
 1	fotocasa:191453131	83
 1	fotocasa:191254257	84
-1	fotocasa:190902967	85
 1	fotocasa:191549027	86
 1	fotocasa:191546731	87
 1	fotocasa:191544007	88
@@ -1218,6 +1216,8 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:188004713	135
 1	fotocasa:190342301	12
 1	fotocasa:190394659	12
+1	fotocasa:191505496	51
+1	fotocasa:190902967	104
 1	fotocasa:187602515	136
 1	fotocasa:189024830	137
 1	fotocasa:189459970	138
@@ -1263,7 +1263,7 @@ SELECT pg_catalog.setval('public.duplicado_id_seq', 503, true);
 -- Name: escaneo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.escaneo_id_seq', 10, true);
+SELECT pg_catalog.setval('public.escaneo_id_seq', 11, true);
 
 
 --

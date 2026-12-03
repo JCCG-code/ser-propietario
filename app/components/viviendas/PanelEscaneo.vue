@@ -1,16 +1,11 @@
 <script setup lang="ts">
-// Botones «Buscar nuevas», «Revisar» y «Detener», y el progreso del escaneo en curso.
+// Botón «Escanear» (o «Detener») y el progreso del escaneo en curso. Un escaneo lee el listado entero de cada web,
+// guarda las nuevas, actualiza las guardadas y abre una a una las que no salen en él (vivas o retiradas).
 // El trabajo lo hace la extensión de Chrome; aquí solo se le pide y se sigue en la base de datos.
-const props = defineProps<{
-  seleccionadas: string[] // claves de anuncios de las viviendas marcadas
-  visibles: string[] // claves de las que se ven con los filtros (sin retiradas)
-  todas: string[] // todas las guardadas (incluidas retiradas)
-}>()
 const emit = defineEmits<{ terminado: [] }>()
 
 interface Tanda {
   tanda: string
-  tipo: 'nuevas' | 'revision'
   enCurso: boolean
   inicio: string
   escaneos: { id: number, fuente: string, estado: string, progreso: { hecho: number, total?: number | null, nota?: string } | null, resumen: Record<string, number> | null, errores: string[], totalPortal: number | null, leidos: number | null }[]
@@ -24,7 +19,7 @@ const enCurso = computed(() => !!tanda.value?.enCurso)
 const webs = computed(() => yo.value?.webs ?? [])
 const lanzando = ref(false)
 
-async function lanza(tipo: 'buscar' | 'revisar', claves?: string[]) {
+async function lanza() {
   detecta()
   if (!version.value) {
     toast.add({ title: 'Falta la extensión', description: 'Instálala una vez: mira «Cómo instalar la extensión» en Ajustes.', color: 'warning', icon: 'i-lucide-puzzle' })
@@ -34,12 +29,11 @@ async function lanza(tipo: 'buscar' | 'revisar', claves?: string[]) {
     toast.add({ title: 'No hay webs elegidas', description: 'Elige en Ajustes qué webs quieres escanear.', color: 'warning', icon: 'i-lucide-globe' })
     return
   }
-  if (tipo === 'revisar' && !claves?.length) return
   lanzando.value = true
   try {
-    const r = await envia(tipo, { tanda: crypto.randomUUID(), webs: webs.value, claves })
+    const r = await envia('escanear', { tanda: crypto.randomUUID(), webs: webs.value })
     if (!r.ok) throw new Error(r.motivo)
-    toast.add({ title: tipo === 'buscar' ? 'Buscando viviendas nuevas…' : `Revisando ${claves!.length} anuncios…`, description: 'La extensión trabaja en una pestaña en segundo plano: no la cierres.', icon: 'i-lucide-radar' })
+    toast.add({ title: 'Escaneando…', description: 'La extensión trabaja en una pestaña en segundo plano: no la cierres.', icon: 'i-lucide-radar' })
     setTimeout(sondea, 1500)
   } catch (e) {
     toast.add({ title: 'No se pudo empezar', description: (e as Error).message, color: 'error', icon: 'i-lucide-circle-x' })
@@ -61,12 +55,6 @@ async function detener() {
     deteniendo.value = false
   }
 }
-
-const revisar = computed(() => [[
-  { label: `Las marcadas (${props.seleccionadas.length})`, icon: 'i-lucide-square-check', disabled: !props.seleccionadas.length, onSelect: () => lanza('revisar', props.seleccionadas) },
-  { label: `Las que se ven (${props.visibles.length})`, icon: 'i-lucide-filter', disabled: !props.visibles.length, onSelect: () => lanza('revisar', props.visibles) },
-  { label: `Todas las guardadas (${props.todas.length})`, icon: 'i-lucide-list', disabled: !props.todas.length, onSelect: () => lanza('revisar', props.todas) }
-]])
 
 // Resumen de una tanda en una línea
 const NOMBRES: Record<string, string> = { nuevas: 'nuevas', bajadas: 'bajadas', subidas: 'subidas', retiradas: 'retiradas', reaparecidas: 'reaparecidas', revisadas: 'revisadas', juntadas_por_fotos: 'juntadas por fotos iguales', no_se_sabe: 'sin respuesta clara' }
@@ -97,7 +85,7 @@ async function sondea() {
     const t = tanda.value
     const mal = t?.escaneos.filter(e => e.estado !== 'ok') ?? []
     toast.add({
-      title: t?.tipo === 'revision' ? 'Revisión terminada' : 'Búsqueda terminada',
+      title: 'Escaneo terminado',
       description: resumen.value + (mal.length ? ` · ${mal.map(e => `${NOMBRE_WEB[e.fuente]}: ${ESTADOS[e.estado]?.texto ?? e.estado}`).join(', ')}` : ''),
       color: mal.length ? 'warning' : 'success',
       icon: 'i-lucide-house-plus'
@@ -128,21 +116,11 @@ onBeforeUnmount(() => clearTimeout(timer))
         />
       </template>
       <template v-else>
-        <UDropdownMenu :items="revisar">
-          <UButton
-            label="Revisar"
-            icon="i-lucide-refresh-cw"
-            color="neutral"
-            variant="subtle"
-            trailing-icon="i-lucide-chevron-down"
-            :disabled="lanzando"
-          />
-        </UDropdownMenu>
         <UButton
-          label="Buscar nuevas"
+          label="Escanear"
           icon="i-lucide-radar"
           :loading="lanzando"
-          @click="lanza('buscar')"
+          @click="lanza()"
         />
       </template>
       <UTooltip :text="version ? `Extensión conectada (v${version})` : 'Extensión no detectada'">
@@ -186,7 +164,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       v-else-if="tanda"
       class="text-xs text-muted text-right"
     >
-      Último {{ tanda.tipo === 'revision' ? 'repaso' : 'escaneo' }}: {{ fechaHora(tanda.inicio) }} · {{ resumen }}
+      Último escaneo: {{ fechaHora(tanda.inicio) }} · {{ resumen }}
       <template
         v-for="e in tanda.escaneos.filter(x => x.estado !== 'ok')"
         :key="e.id"

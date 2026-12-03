@@ -1,7 +1,7 @@
 # Extensión «Ser propietario — escáner»
 
 Lee anuncios de vivienda desde el Chrome del usuario y se los envía a la app. Gasta **0 tokens**: Claude no interviene.
-Solo actúa cuando el usuario pulsa «Buscar nuevas» o «Revisar» en la app.
+Solo actúa cuando el usuario pulsa «Escanear» en la app.
 
 ## Instalar (una vez)
 
@@ -27,7 +27,6 @@ Tras cambiar el código: botón de recargar en la tarjeta de la extensión y rec
 ```js
 globalThis.__lectores.<id> = {
   id, nombre, origen,               // origen = 'https://www.web.com'
-  revisarConListado: true|false,    // en «Revisar», ¿compensa leer el listado antes de abrir anuncios uno a uno?
   inicio(filtros) → url             // dónde abrir la pestaña
   async pagina(n, filtros, memo)    // → { items, total, totalPaginas, fin, memo, captcha?, error?, aviso? }
   async anuncio({ clave, id, url, precio })  // → { estado: 'vivo'|'retirado'|'desconocido', precio?, motivo?, captcha? }
@@ -44,7 +43,7 @@ globalThis.__lectores.<id> = {
 
 `app → puente.js → sw.js` → por cada web activa del usuario:
 `POST /api/escaneos` → pestaña → `pagina(1..n)` (con `PATCH /api/escaneos/:id` de progreso; si responde `detenido`, para) →
-`POST …/listado` → (en «Buscar nuevas») huella dHash de las fotos de los guardados que no la tienen → `POST …/huellas` → (en «Revisar») `anuncio()` de los que no salieron en el listado → `POST …/revision` → `POST …/fin`.
+`POST …/listado` (guarda las nuevas, actualiza las guardadas que salen; responde qué fotos huellar y qué guardados no salieron) → huella dHash de esas fotos → `POST …/huellas` → si el listado se leyó entero, `anuncio()` de cada guardado que no salió → `POST …/revision` → `POST …/fin`.
 
 ## Guardar páginas de prueba
 

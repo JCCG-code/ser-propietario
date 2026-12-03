@@ -5,7 +5,6 @@ globalThis.__lectores.fotocasa = {
   nombre: 'fotocasa',
   origen: 'https://www.fotocasa.es',
   porPagina: 31,
-  revisarConListado: true,
 
   ruta: '/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l',
   query(f) {

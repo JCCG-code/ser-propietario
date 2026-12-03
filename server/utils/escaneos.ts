@@ -1,12 +1,12 @@
-// Escaneos que hace la extensión de Chrome. Flujo por web:
-//   POST /api/escaneos                → crea el escaneo (y, si es revisión, devuelve qué anuncios comprobar)
+// Escaneos que hace la extensión de Chrome («Escanear»). Flujo por web:
+//   POST /api/escaneos                → crea el escaneo y devuelve los filtros del usuario
 //   PATCH /api/escaneos/:id           → progreso y latido; responde si hay que parar
-//   POST /api/escaneos/:id/listado    → todo lo leído en el listado del portal
-//   POST /api/escaneos/:id/huellas    → huellas de las fotos (tras el listado): fotos iguales = mismo piso
-//   POST /api/escaneos/:id/revision   → resultado de abrir anuncios uno a uno (vivo / retirado / no se sabe)
+//   POST /api/escaneos/:id/listado    → todo lo leído en el listado: guarda las nuevas que pasan los filtros del usuario,
+//                                       actualiza las guardadas que salen y devuelve qué fotos huellar y qué guardados abrir
+//   POST /api/escaneos/:id/huellas    → huellas de las fotos: fotos iguales = mismo piso
+//   POST /api/escaneos/:id/revision   → guardados que no salieron en el listado, abiertos uno a uno (vivo / retirado / no se sabe)
 //   POST /api/escaneos/:id/fin        → cierre
-// «Buscar nuevas» guarda solo las N mejores nuevas según el usuario y, de paso, actualiza las ya guardadas
-// que aparezcan en el listado. Nunca retira nada: eso solo lo hace «Revisar».
+// Solo se retira un anuncio si al abrirlo la web dice que ya no está, y solo se abren si el listado se leyó entero.
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
@@ -78,14 +78,13 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
   // Ya guardados que salen en el listado (gratis): precio y reapariciones
   for (const g of guardados) {
     const f = filas.get(g.clave)!
-    await visto(e, g, { precio: f.precio ?? null, fila: f }, r, e.tipo === 'revision')
+    await visto(e, g, { precio: f.precio ?? null, fila: f }, r, true)
     suma(r, 'ya_guardadas')
   }
 
-  // Nuevos: solo en «Buscar nuevas». Se guardan todos los que pasan los filtros del usuario (leer el listado
-  // no cuesta nada: decisión del usuario 2026-12-03).
+  // Nuevos: se guardan todos los que pasan los filtros del usuario (leer el listado no cuesta nada: decisión del usuario 2026-12-03).
   const nuevasClaves: string[] = []
-  if (e.tipo === 'nuevas') {
+  {
     const [u] = await db.select().from(tablas.usuario).where(eq(tablas.usuario.id, e.usuarioId))
     const aj = ajustesDe(u!)
     const motor = motorDe(aj)
@@ -121,8 +120,14 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
     errores: meta.errores ?? []
   })
   if (nuevasClaves.length) await trasAlta(nuevasClaves)
-  // Fotos pendientes de huella (en «Buscar nuevas»): la extensión las calcula y las manda a …/huellas
-  return { ...r, huellas: e.tipo === 'nuevas' ? await sinHuellas(e.fuente) : [] }
+  // Fotos pendientes de huella, y guardados de esta web que no han salido en el listado (para abrirlos uno a uno).
+  // Si el listado no se leyó entero (error o corte), no se abre nada: faltar en él no significaría nada.
+  const negra = (await db.select().from(tablas.listaNegra).where(eq(tablas.listaNegra.usuarioId, e.usuarioId))).map(x => x.anuncioClave)
+  const objetivos = meta.completo
+    ? (await db.select({ clave: tablas.anuncio.clave, id: tablas.anuncio.idPortal, url: tablas.anuncio.url, precio: tablas.anuncio.precio }).from(tablas.anuncio)
+        .where(and(eq(tablas.anuncio.fuente, e.fuente), eq(tablas.anuncio.estado, 'activo')))).filter(a => !filas.has(a.clave) && !negra.includes(a.clave))
+    : []
+  return { ...r, huellas: await sinHuellas(e.fuente), objetivos }
 }
 
 export interface ResultadoRevision { clave: string, estado: 'vivo' | 'retirado' | 'desconocido', precio?: number | null, motivo?: string }
@@ -345,13 +350,12 @@ async function guardaCopia(tanda: string) {
     const filas = await useDb().select().from(tablas.escaneo).where(eq(tablas.escaneo.tanda, tanda))
     const r: Resumen = {}
     for (const f of filas) for (const [k, v] of Object.entries(f.resumen ?? {})) suma(r, k, v)
-    const tipo = filas[0]?.tipo === 'revision' ? 'revisión' : 'nuevas'
-    const linea = [`${r.nuevas ?? 0} nuevas`, r.bajadas && `${r.bajadas} bajadas`, r.subidas && `${r.subidas} subidas`, r.retiradas && `${r.retiradas} retiradas`, r.reaparecidas && `${r.reaparecidas} reaparecidas`].filter(Boolean).join(', ')
+    const linea = [`${r.nuevas ?? 0} nuevas`, r.bajadas && `${r.bajadas} bajadas`, r.subidas && `${r.subidas} subidas`, r.retiradas && `${r.retiradas} retiradas`, r.reaparecidas && `${r.reaparecidas} reaparecidas`, r.juntadas_por_fotos && `${r.juntadas_por_fotos} juntadas por fotos`].filter(Boolean).join(', ')
     await ex('node', ['scripts/db.mjs', 'dump'], { cwd: process.cwd() })
     await ex('git', ['add', '--', 'data/viviendas/db.sql'], { cwd: process.cwd() })
     const { stdout } = await ex('git', ['diff', '--cached', '--name-only', '--', 'data/viviendas/db.sql'], { cwd: process.cwd() })
     if (stdout.trim()) {
-      await ex('git', ['commit', '-m', `scan (${tipo}): ${new Date().toISOString().slice(0, 10)} — ${linea}`, '--', 'data/viviendas/db.sql'], { cwd: process.cwd() })
+      await ex('git', ['commit', '-m', `escaneo: ${new Date().toISOString().slice(0, 10)} — ${linea}`, '--', 'data/viviendas/db.sql'], { cwd: process.cwd() })
     }
   } catch (err) {
     console.error('[escaneo] No se pudo guardar la copia de la base de datos:', err)

@@ -7,7 +7,6 @@ globalThis.__lectores.obranuevaencordoba = {
   id: 'obranuevaencordoba',
   nombre: 'Obra nueva en Córdoba',
   origen: 'https://obranuevaencordoba.es',
-  revisarConListado: false,
 
   inicio() {
     return `${this.origen}/`
