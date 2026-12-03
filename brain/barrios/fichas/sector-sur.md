@@ -4,29 +4,28 @@ tipo: barrio
 distrito: Sur
 puesto_piso: 66
 puesto_casa: null
-nota_piso: 50.4
+nota_piso: 54.5
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Sector Sur
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **50.4** (puesto 66 de 67) |
+| **Piso** (0–100) | **54.5** (puesto 66 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 45.8 | Año mediano 1962 · 6253 viviendas en muestra · 3 % unifamiliar |
-| Precio | 20 % | 90.8 | 1238 €/m² · zona idealista: Sector sur - Santa Cruz |
-| Seguridad | 15 % | 30 | Zona desfavorecida (mapa ERACIS) |
-| Aparcamiento / cochera | 15 % | 33.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 63.3 | 37 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 59.9 | ruido 90.0 · servicios 50.0 · verde 9.3 |
+| Construcción | 27 % | 45.8 | Año mediano 1962 · 6253 viviendas en muestra · 3 % unifamiliar |
+| Precio | 21 % | 90.8 | 1238 €/m² · zona idealista: Sector sur - Santa Cruz |
+| Seguridad | 16 % | 30 | Zona desfavorecida (mapa ERACIS) |
+| Acceso | 25 % | 63.3 | 37 min andando a Tendillas · 2.1 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 59.9 | ruido 90.0 · servicios 50.0 · verde 9.3 |
 | **Riesgo (resta)** | hasta −40 | **−4.2** | Inundable (SNCZI): 0 % viviendas en T100 · 41.5 % en T500 → riesgo 20.8/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

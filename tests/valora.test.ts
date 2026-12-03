@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import ranking from '../data/processed/barrios/ranking.json'
 import pesos from '../data/processed/barrios/pesos.json'
 import type { Barrio, Pesos } from '../shared/utils/ranking'
-import { creaMotor, evalua, puntua, type Ajustes, type AnuncioApp } from '../shared/utils/valora'
+import { creaMotor, evalua, exteriorDe, puntua, type Ajustes, type AnuncioApp } from '../shared/utils/valora'
 
 const aj = (o: Partial<Ajustes> = {}): Ajustes => ({
   nombre: 'x',
@@ -24,6 +24,25 @@ const anuncio = (o: Partial<AnuncioApp> = {}): AnuncioApp => ({
 })
 
 describe('valora (para cada usuario)', () => {
+  it('exterior = terraza, azotea, patio o jardín; ni balcón ni «exterior» del portal; casa sin mención → revisar', () => {
+    expect(exteriorDe(anuncio({ marcas: ['+terraza'] }))).toBe('si')
+    expect(exteriorDe(anuncio({ marcas: ['+balcon'], exterior: 1 }))).toBe('no')
+    expect(exteriorDe(anuncio({ categoria: 'casa' }))).toBe('revisar')
+    expect(exteriorDe(anuncio({ categoria: 'casa' }), false)).toBe('no')
+    expect(exteriorDe(anuncio({ marcas: ['+patio'] }), false)).toBe('no') // manda lo que marca el usuario
+    const conFiltro = aj({ filtros: { ...aj().filtros, exterior: true } })
+    expect(evalua(anuncio({ marcas: ['+balcon'] }), conFiltro).triaje).toBe('descartada')
+    expect(evalua(anuncio({ categoria: 'casa' }), conFiltro).triaje).toBe('candidata') // por revisar no descarta
+  })
+
+  it('lo que exiges en tus filtros (cochera, exterior) no suma nota: todas lo tienen', () => {
+    const p = pesos as unknown as Pesos
+    const exige = creaMotor(ranking as unknown as Barrio[], p, aj().presupuesto, { garaje: true, exterior: true })
+    const con = puntua(anuncio({ garaje: 'incluido', marcas: ['+terraza'] }), exige)
+    const sin = puntua(anuncio({ garaje: null, marcas: [] }), exige)
+    expect(con.notaExtras).toBe(sin.notaExtras)
+  })
+
   it('el presupuesto es del usuario: el mismo piso cabe o se sale según sus ajustes', () => {
     expect(evalua(anuncio(), aj()).nivel).toBe('ok')
     const corto = evalua(anuncio(), aj({ presupuesto: { ideal: 150000, objetivo: 170000, maximo: 190000 } }))

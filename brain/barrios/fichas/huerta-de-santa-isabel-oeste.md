@@ -2,31 +2,30 @@
 title: Huerta de Santa Isabel Oeste
 tipo: barrio
 distrito: Poniente Norte
-puesto_piso: 19
+puesto_piso: 44
 puesto_casa: null
-nota_piso: 67.9
+nota_piso: 66.2
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Huerta de Santa Isabel Oeste
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **67.9** (puesto 19 de 67) |
+| **Piso** (0–100) | **66.2** (puesto 44 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 100.0 | Año mediano 2022 · 2148 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 20.3 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 70.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 50.0 | 50 min andando a Tendillas · 2.4 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 58.2 | ruido 100 · servicios 27.1 · verde 18.7 |
+| Construcción | 27 % | 100.0 | Año mediano 2022 · 2148 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 20.3 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 50.0 | 50 min andando a Tendillas · 2.4 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 58.2 | ruido 100 · servicios 27.1 · verde 18.7 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

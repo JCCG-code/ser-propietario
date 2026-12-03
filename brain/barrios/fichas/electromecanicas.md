@@ -2,31 +2,30 @@
 title: Electromecánicas
 tipo: barrio
 distrito: Poniente Norte
-puesto_piso: 11
-puesto_casa: 2
-nota_piso: 69.1
-nota_casa: 82.5
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 48
+puesto_casa: 9
+nota_piso: 65.6
+nota_casa: 79.0
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Electromecánicas
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **69.1** (puesto 11 de 67) |
-| **Casa** (0–115) | **82.5** |
+| **Piso** (0–100) | **65.6** (puesto 48 de 67) |
+| **Casa** (0–115) | **79.0** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 54.7 | Año mediano 1954 · 551 viviendas en muestra · 89 % unifamiliar |
-| Precio | 20 % | 73.3 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 79.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 50.0 | 50 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 63.4 | ruido 97.5 · servicios 45.0 · verde 18.7 |
+| Construcción | 27 % | 54.7 | Año mediano 1954 · 551 viviendas en muestra · 89 % unifamiliar |
+| Precio | 21 % | 73.3 | 1501 €/m² · zona idealista: Miralbaida - Parque Azahara |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 50.0 | 50 min andando a Tendillas · 2.1 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 63.4 | ruido 97.5 · servicios 45.0 · verde 18.7 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

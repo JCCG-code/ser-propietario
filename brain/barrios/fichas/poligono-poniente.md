@@ -2,31 +2,30 @@
 title: Polígono Poniente
 tipo: barrio
 distrito: Poniente Sur
-puesto_piso: 30
+puesto_piso: 43
 puesto_casa: null
-nota_piso: 66.0
+nota_piso: 66.2
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Polígono Poniente
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **66.0** (puesto 30 de 67) |
+| **Piso** (0–100) | **66.2** (puesto 43 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 86.5 | Año mediano 1998 · 4806 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 4.8 | 2528 €/m² · zona idealista: Zoco - Poniente |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 69.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 71.7 | 32 min andando a Tendillas · 1.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 72.0 | ruido 72.5 · servicios 88.8 · verde 41.5 |
+| Construcción | 27 % | 86.5 | Año mediano 1998 · 4806 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 4.8 | 2528 €/m² · zona idealista: Zoco - Poniente |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 71.7 | 32 min andando a Tendillas · 1.5 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 72.0 | ruido 72.5 · servicios 88.8 · verde 41.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -1,14 +1,13 @@
 {
-  "version": 4,
-  "fecha": "2026-12-02",
-  "descripcion": "Pesos del ranking de barrios. Editables desde la app; los subíndices (0-100) están en ranking.json.",
+  "version": 5,
+  "fecha": "2026-12-03",
+  "descripcion": "Pesos del ranking de barrios. Editables desde la app; los subíndices (0-100) están en ranking.json. Los de principal se normalizan (suman 1 al calcular). v5 (2026-12-03, petición del usuario): sin aparcamiento/cochera (la cochera se exige en sus filtros de búsqueda, así que no distingue barrios); acceso = 50 % andando a Tendillas + 50 % coche a la vía rápida más cercana (Ronda Oeste, A-4 o A-45) y pesa un 25 %.",
   "principal": {
-    "construccion": 0.25,
-    "precio": 0.2,
-    "seguridad": 0.15,
-    "aparcamiento": 0.15,
-    "acceso": 0.15,
-    "vida": 0.1
+    "construccion": 0.27,
+    "precio": 0.21,
+    "seguridad": 0.16,
+    "acceso": 0.25,
+    "vida": 0.11
   },
   "vida_resto": {
     "ruido": 0.45,
@@ -17,7 +16,7 @@
   },
   "acceso": {
     "andar_tendillas": 0.5,
-    "coche_ronda": 0.5
+    "coche_via_rapida": 0.5
   },
   "bonus_casa_max": 15,
   "penalizaciones": {
@@ -28,7 +27,7 @@
     "suelo_rustico_formula": "riesgo = 3*%viviendas en suelo rustico"
   },
   "vivienda": {
-    "descripcion": "Cómo se valora cada vivienda (0-100). zona = nota del barrio en el motor REESCALADA 0-100 dentro de su tipo (peor barrio 0, mejor 100), para que pese lo mismo que el dinero; dinero = coste total frente al presupuesto; extras = cochera, exterior, accesibilidad. Casa sin plus propio: el motor ya le da bonus_casa (pisos y casas al mismo nivel).",
+    "descripcion": "Cómo se valora cada vivienda (0-100). zona = nota del barrio en el motor REESCALADA 0-100 dentro de su tipo (peor barrio 0, mejor 100), para que pese lo mismo que el dinero; dinero = coste total frente al presupuesto; extras = cochera, exterior (terraza/azotea/patio/jardín), accesibilidad. Lo que el usuario exige en sus filtros (cochera, exterior) no puntúa: filtra (todas las que quedan lo tienen). Casa sin plus propio: el motor ya le da bonus_casa (pisos y casas al mismo nivel).",
     "zona": 0.45,
     "dinero": 0.35,
     "extras": 0.2,

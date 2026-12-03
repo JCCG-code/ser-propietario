@@ -2,31 +2,30 @@
 title: El Naranjo
 tipo: barrio
 distrito: Norte Sierra
-puesto_piso: 14
-puesto_casa: 14
-nota_piso: 69.0
-nota_casa: 71.4
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 32
+puesto_casa: 20
+nota_piso: 68.5
+nota_casa: 70.9
+generado: 2026-12-03
+pesos: v5
 ---
 
 # El Naranjo
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **69.0** (puesto 14 de 67) |
-| **Casa** (0–115) | **71.4** |
+| **Piso** (0–100) | **68.5** (puesto 32 de 67) |
+| **Casa** (0–115) | **70.9** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 75.1 | Año mediano 1995 · 2244 viviendas en muestra · 16 % unifamiliar |
-| Precio | 20 % | 65.9 | 1611 €/m² · zona idealista: Naranjo - Mirabueno |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 60.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 48.5 | 42 min andando a Tendillas · 6.3 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 57.2 | ruido 95.0 · servicios 35.4 · verde 10.5 |
+| Construcción | 27 % | 75.1 | Año mediano 1995 · 2244 viviendas en muestra · 16 % unifamiliar |
+| Precio | 21 % | 65.9 | 1611 €/m² · zona idealista: Naranjo - Mirabueno |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 48.5 | 42 min andando a Tendillas · 6.3 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 57.2 | ruido 95.0 · servicios 35.4 · verde 10.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

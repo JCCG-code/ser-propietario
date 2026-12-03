@@ -41,6 +41,7 @@ actualizado: 2026-12-02
 | Puertas interiores | 250–450 €/ud | [E] |
 | Licencia de obra + proyecto (si hay redistribución o casco histórico) | 3–6 % del presupuesto + ICIO | [E] |
 | Imprevistos | +10–20 % | [E] |
+| Derribar y construir nueva (unifamiliar) | Construcción 1.323 €/m² media España (Sociedad de Tasación, sept. 2025); adosada sencilla en Sevilla 1.814 €/m² (OCU 2025); + honorarios 4–6 % del PEM + licencia/ICIO ~4 % + derribo. Trabajo: **1.300–1.800 €/m² construido** [E] | [F, OCU 2026 «construir una vivienda»; Cronoshare] |
 
 ## 3. Criterio compensa / no compensa
 

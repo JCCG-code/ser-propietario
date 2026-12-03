@@ -41,6 +41,60 @@
    -4.8001415
   ]
  ],
+ "entradas_autovia": [
+  [
+   37.7842507,
+   -4.8168343
+  ],
+  [
+   37.7969201,
+   -4.8112201
+  ],
+  [
+   37.8016353,
+   -4.8065094
+  ],
+  [
+   37.8093312,
+   -4.8009534
+  ],
+  [
+   37.8137891,
+   -4.797136
+  ],
+  [
+   37.8197738,
+   -4.7957014
+  ],
+  [
+   37.8738759,
+   -4.7633019
+  ],
+  [
+   37.8879309,
+   -4.717088
+  ],
+  [
+   37.8898004,
+   -4.7439383
+  ],
+  [
+   37.8926002,
+   -4.6906186
+  ],
+  [
+   37.8929204,
+   -4.6845983
+  ],
+  [
+   37.8971873,
+   -4.6664783
+  ],
+  [
+   37.9067928,
+   -4.6042538
+  ]
+ ],
  "lugares": {
   "San Miguel-Capuchinos": {
    "tipo": "barrio",
@@ -50,7 +104,9 @@
    "area_ha": 11.7,
    "andar_tendillas_min": 4,
    "andar_tendillas_km": 0.33,
-   "coche_ronda_min": 6.0
+   "coche_ronda_min": 6.0,
+   "coche_autovia_min": 6.1,
+   "coche_via_rapida_min": 6.0
   },
   "Huerta de Santa Isabel": {
    "tipo": "barrio",
@@ -60,7 +116,9 @@
    "area_ha": 40.1,
    "andar_tendillas_min": 32,
    "andar_tendillas_km": 2.4,
-   "coche_ronda_min": 1.5
+   "coche_ronda_min": 1.5,
+   "coche_autovia_min": 6.7,
+   "coche_via_rapida_min": 1.5
   },
   "El Brillante": {
    "tipo": "barrio",
@@ -70,7 +128,9 @@
    "area_ha": 433.1,
    "andar_tendillas_min": 55,
    "andar_tendillas_km": 4.14,
-   "coche_ronda_min": 4.9
+   "coche_ronda_min": 4.9,
+   "coche_autovia_min": 8.7,
+   "coche_via_rapida_min": 4.9
   },
   "Cañero": {
    "tipo": "barrio",
@@ -80,7 +140,9 @@
    "area_ha": 35.8,
    "andar_tendillas_min": 36,
    "andar_tendillas_km": 2.68,
-   "coche_ronda_min": 7.5
+   "coche_ronda_min": 7.5,
+   "coche_autovia_min": 3.7,
+   "coche_via_rapida_min": 3.7
   },
   "Sector Sur": {
    "tipo": "barrio",
@@ -90,7 +152,9 @@
    "area_ha": 91.9,
    "andar_tendillas_min": 37,
    "andar_tendillas_km": 2.76,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 3.0,
+   "coche_via_rapida_min": 2.1
   },
   "Viñuela-Rescatado": {
    "tipo": "barrio",
@@ -100,7 +164,9 @@
    "area_ha": 24.8,
    "andar_tendillas_min": 26,
    "andar_tendillas_km": 1.93,
-   "coche_ronda_min": 5.3
+   "coche_ronda_min": 5.3,
+   "coche_autovia_min": 2.8,
+   "coche_via_rapida_min": 2.8
   },
   "San Cayetano": {
    "tipo": "barrio",
@@ -110,7 +176,9 @@
    "area_ha": 14.4,
    "andar_tendillas_min": 19,
    "andar_tendillas_km": 1.39,
-   "coche_ronda_min": 4.4
+   "coche_ronda_min": 4.4,
+   "coche_autovia_min": 4.0,
+   "coche_via_rapida_min": 4.0
   },
   "Sagunto": {
    "tipo": "barrio",
@@ -120,7 +188,9 @@
    "area_ha": 29.7,
    "andar_tendillas_min": 30,
    "andar_tendillas_km": 2.23,
-   "coche_ronda_min": 6.2
+   "coche_ronda_min": 6.2,
+   "coche_autovia_min": 2.9,
+   "coche_via_rapida_min": 2.9
   },
   "San Francisco-Ribera": {
    "tipo": "barrio",
@@ -130,7 +200,9 @@
    "area_ha": 9.1,
    "andar_tendillas_min": 11,
    "andar_tendillas_km": 0.84,
-   "coche_ronda_min": 6.2
+   "coche_ronda_min": 6.2,
+   "coche_autovia_min": 2.4,
+   "coche_via_rapida_min": 2.4
   },
   "Arroyo del Moro": {
    "tipo": "barrio",
@@ -140,7 +212,9 @@
    "area_ha": 46.8,
    "andar_tendillas_min": 27,
    "andar_tendillas_km": 2.05,
-   "coche_ronda_min": 2.5
+   "coche_ronda_min": 2.5,
+   "coche_autovia_min": 6.7,
+   "coche_via_rapida_min": 2.5
   },
   "Asomadilla": {
    "tipo": "barrio",
@@ -150,7 +224,9 @@
    "area_ha": 90.3,
    "andar_tendillas_min": 40,
    "andar_tendillas_km": 2.96,
-   "coche_ronda_min": 4.7
+   "coche_ronda_min": 4.7,
+   "coche_autovia_min": 6.3,
+   "coche_via_rapida_min": 4.7
   },
   "Palmeras": {
    "tipo": "barrio",
@@ -160,7 +236,9 @@
    "area_ha": 14.7,
    "andar_tendillas_min": 58,
    "andar_tendillas_km": 4.34,
-   "coche_ronda_min": 3.0
+   "coche_ronda_min": 3.0,
+   "coche_autovia_min": 8.9,
+   "coche_via_rapida_min": 3.0
   },
   "Ribera": {
    "tipo": "barrio",
@@ -170,7 +248,9 @@
    "area_ha": 13.4,
    "andar_tendillas_min": 15,
    "andar_tendillas_km": 1.16,
-   "coche_ronda_min": 7.1
+   "coche_ronda_min": 7.1,
+   "coche_autovia_min": 3.3,
+   "coche_via_rapida_min": 3.3
   },
   "Cercadilla-Medina Azahara": {
    "tipo": "barrio",
@@ -180,7 +260,9 @@
    "area_ha": 27.4,
    "andar_tendillas_min": 16,
    "andar_tendillas_km": 1.24,
-   "coche_ronda_min": 4.4
+   "coche_ronda_min": 4.4,
+   "coche_autovia_min": 5.4,
+   "coche_via_rapida_min": 4.4
   },
   "Parque Figueroa": {
    "tipo": "barrio",
@@ -190,7 +272,9 @@
    "area_ha": 30.4,
    "andar_tendillas_min": 40,
    "andar_tendillas_km": 2.98,
-   "coche_ronda_min": 1.9
+   "coche_ronda_min": 1.9,
+   "coche_autovia_min": 7.4,
+   "coche_via_rapida_min": 1.9
   },
   "Huerta de San Rafael": {
    "tipo": "barrio",
@@ -200,7 +284,9 @@
    "area_ha": 25.3,
    "andar_tendillas_min": 22,
    "andar_tendillas_km": 1.68,
-   "coche_ronda_min": 3.9
+   "coche_ronda_min": 3.9,
+   "coche_autovia_min": 4.9,
+   "coche_via_rapida_min": 3.9
   },
   "Cerro de la Golondrina": {
    "tipo": "barrio",
@@ -210,7 +296,9 @@
    "area_ha": 18.5,
    "andar_tendillas_min": 19,
    "andar_tendillas_km": 1.43,
-   "coche_ronda_min": 6.4
+   "coche_ronda_min": 6.4,
+   "coche_autovia_min": 2.9,
+   "coche_via_rapida_min": 2.9
   },
   "Catedral": {
    "tipo": "barrio",
@@ -220,7 +308,9 @@
    "area_ha": 27.7,
    "andar_tendillas_min": 10,
    "andar_tendillas_km": 0.73,
-   "coche_ronda_min": 4.9
+   "coche_ronda_min": 4.9,
+   "coche_autovia_min": 5.0,
+   "coche_via_rapida_min": 4.9
   },
   "Huerta de la Reina": {
    "tipo": "barrio",
@@ -230,7 +320,9 @@
    "area_ha": 24.2,
    "andar_tendillas_min": 18,
    "andar_tendillas_km": 1.38,
-   "coche_ronda_min": 3.1
+   "coche_ronda_min": 3.1,
+   "coche_autovia_min": 5.8,
+   "coche_via_rapida_min": 3.1
   },
   "Centro Comercial": {
    "tipo": "barrio",
@@ -240,7 +332,9 @@
    "area_ha": 58.3,
    "andar_tendillas_min": 9,
    "andar_tendillas_km": 0.68,
-   "coche_ronda_min": 4.2
+   "coche_ronda_min": 4.2,
+   "coche_autovia_min": 5.6,
+   "coche_via_rapida_min": 4.2
   },
   "Arcángel": {
    "tipo": "barrio",
@@ -250,7 +344,9 @@
    "area_ha": 28.0,
    "andar_tendillas_min": 21,
    "andar_tendillas_km": 1.57,
-   "coche_ronda_min": 4.9
+   "coche_ronda_min": 4.9,
+   "coche_autovia_min": 1.1,
+   "coche_via_rapida_min": 1.1
   },
   "San Pedro": {
    "tipo": "barrio",
@@ -260,7 +356,9 @@
    "area_ha": 13.8,
    "andar_tendillas_min": 9,
    "andar_tendillas_km": 0.65,
-   "coche_ronda_min": 6.5
+   "coche_ronda_min": 6.5,
+   "coche_autovia_min": 2.7,
+   "coche_via_rapida_min": 2.7
   },
   "Vista Alegre": {
    "tipo": "barrio",
@@ -270,7 +368,9 @@
    "area_ha": 32.9,
    "andar_tendillas_min": 21,
    "andar_tendillas_km": 1.54,
-   "coche_ronda_min": 2.5
+   "coche_ronda_min": 2.5,
+   "coche_autovia_min": 4.4,
+   "coche_via_rapida_min": 2.5
   },
   "Miralbaida": {
    "tipo": "barrio",
@@ -280,7 +380,9 @@
    "area_ha": 18.3,
    "andar_tendillas_min": 45,
    "andar_tendillas_km": 3.35,
-   "coche_ronda_min": 1.2
+   "coche_ronda_min": 1.2,
+   "coche_autovia_min": 7.3,
+   "coche_via_rapida_min": 1.2
   },
   "Santa Marina": {
    "tipo": "barrio",
@@ -290,7 +392,9 @@
    "area_ha": 17.1,
    "andar_tendillas_min": 13,
    "andar_tendillas_km": 0.99,
-   "coche_ronda_min": 5.0
+   "coche_ronda_min": 5.0,
+   "coche_autovia_min": 4.5,
+   "coche_via_rapida_min": 4.5
   },
   "Polígono Guadalquivir": {
    "tipo": "barrio",
@@ -300,7 +404,9 @@
    "area_ha": 86.5,
    "andar_tendillas_min": 46,
    "andar_tendillas_km": 3.45,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 3.7,
+   "coche_via_rapida_min": 2.1
   },
   "Santuario": {
    "tipo": "barrio",
@@ -310,7 +416,9 @@
    "area_ha": 32.1,
    "andar_tendillas_min": 30,
    "andar_tendillas_km": 2.22,
-   "coche_ronda_min": 5.9
+   "coche_ronda_min": 5.9,
+   "coche_autovia_min": 2.1,
+   "coche_via_rapida_min": 2.1
   },
   "Arruzafilla": {
    "tipo": "barrio",
@@ -320,7 +428,9 @@
    "area_ha": 67.2,
    "andar_tendillas_min": 34,
    "andar_tendillas_km": 2.55,
-   "coche_ronda_min": 1.6
+   "coche_ronda_min": 1.6,
+   "coche_autovia_min": 6.7,
+   "coche_via_rapida_min": 1.6
   },
   "Parque Cruz Conde": {
    "tipo": "barrio",
@@ -330,7 +440,9 @@
    "area_ha": 206.2,
    "andar_tendillas_min": 43,
    "andar_tendillas_km": 3.2,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 4.8,
+   "coche_via_rapida_min": 2.1
   },
   "Fuensantilla-Edisol": {
    "tipo": "barrio",
@@ -340,7 +452,9 @@
    "area_ha": 20.6,
    "andar_tendillas_min": 28,
    "andar_tendillas_km": 2.1,
-   "coche_ronda_min": 5.2
+   "coche_ronda_min": 5.2,
+   "coche_autovia_min": 3.9,
+   "coche_via_rapida_min": 3.9
   },
   "Molinos Altas": {
    "tipo": "barrio",
@@ -350,7 +464,9 @@
    "area_ha": 10.9,
    "andar_tendillas_min": 11,
    "andar_tendillas_km": 0.8,
-   "coche_ronda_min": 4.8
+   "coche_ronda_min": 4.8,
+   "coche_autovia_min": 5.0,
+   "coche_via_rapida_min": 4.8
   },
   "Camino de Turruñuelos": {
    "tipo": "barrio",
@@ -360,7 +476,9 @@
    "area_ha": 56.4,
    "andar_tendillas_min": 55,
    "andar_tendillas_km": 4.13,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 8.4,
+   "coche_via_rapida_min": 2.1
   },
   "Camping": {
    "tipo": "barrio",
@@ -370,7 +488,9 @@
    "area_ha": 20.5,
    "andar_tendillas_min": 30,
    "andar_tendillas_km": 2.27,
-   "coche_ronda_min": 2.9
+   "coche_ronda_min": 2.9,
+   "coche_autovia_min": 6.3,
+   "coche_via_rapida_min": 2.9
   },
   "Parque Fidiana": {
    "tipo": "barrio",
@@ -380,7 +500,9 @@
    "area_ha": 12.7,
    "andar_tendillas_min": 41,
    "andar_tendillas_km": 3.1,
-   "coche_ronda_min": 7.2
+   "coche_ronda_min": 7.2,
+   "coche_autovia_min": 3.3,
+   "coche_via_rapida_min": 3.3
   },
   "Huerta del Rey de Vallellano": {
    "tipo": "barrio",
@@ -390,7 +512,9 @@
    "area_ha": 13.6,
    "andar_tendillas_min": 13,
    "andar_tendillas_km": 1.0,
-   "coche_ronda_min": 4.3
+   "coche_ronda_min": 4.3,
+   "coche_autovia_min": 5.3,
+   "coche_via_rapida_min": 4.3
   },
   "Campo de la Verdad-Miraflores": {
    "tipo": "barrio",
@@ -400,7 +524,9 @@
    "area_ha": 21.9,
    "andar_tendillas_min": 18,
    "andar_tendillas_km": 1.34,
-   "coche_ronda_min": 3.6
+   "coche_ronda_min": 3.6,
+   "coche_autovia_min": 2.0,
+   "coche_via_rapida_min": 2.0
   },
   "El Tablero": {
    "tipo": "barrio",
@@ -410,7 +536,9 @@
    "area_ha": 70.9,
    "andar_tendillas_min": 45,
    "andar_tendillas_km": 3.39,
-   "coche_ronda_min": 2.7
+   "coche_ronda_min": 2.7,
+   "coche_autovia_min": 7.7,
+   "coche_via_rapida_min": 2.7
   },
   "Fray Albino": {
    "tipo": "barrio",
@@ -420,7 +548,9 @@
    "area_ha": 87.7,
    "andar_tendillas_min": 31,
    "andar_tendillas_km": 2.31,
-   "coche_ronda_min": 3.8
+   "coche_ronda_min": 3.8,
+   "coche_autovia_min": 3.6,
+   "coche_via_rapida_min": 3.6
   },
   "El Patriarca": {
    "tipo": "barrio",
@@ -430,7 +560,9 @@
    "area_ha": 85.9,
    "andar_tendillas_min": 54,
    "andar_tendillas_km": 4.02,
-   "coche_ronda_min": 2.5
+   "coche_ronda_min": 2.5,
+   "coche_autovia_min": 8.1,
+   "coche_via_rapida_min": 2.5
   },
   "Huerta de la Marquesa": {
    "tipo": "barrio",
@@ -440,7 +572,9 @@
    "area_ha": 11.2,
    "andar_tendillas_min": 23,
    "andar_tendillas_km": 1.71,
-   "coche_ronda_min": 2.5
+   "coche_ronda_min": 2.5,
+   "coche_autovia_min": 5.2,
+   "coche_via_rapida_min": 2.5
   },
   "Santa Rosa": {
    "tipo": "barrio",
@@ -450,7 +584,9 @@
    "area_ha": 9.4,
    "andar_tendillas_min": 22,
    "andar_tendillas_km": 1.67,
-   "coche_ronda_min": 4.5
+   "coche_ronda_min": 4.5,
+   "coche_autovia_min": 4.3,
+   "coche_via_rapida_min": 4.3
   },
   "Polígono Poniente": {
    "tipo": "barrio",
@@ -460,7 +596,9 @@
    "area_ha": 87.2,
    "andar_tendillas_min": 32,
    "andar_tendillas_km": 2.42,
-   "coche_ronda_min": 1.5
+   "coche_ronda_min": 1.5,
+   "coche_autovia_min": 5.2,
+   "coche_via_rapida_min": 1.5
   },
   "San Basilio": {
    "tipo": "barrio",
@@ -470,7 +608,9 @@
    "area_ha": 15.5,
    "andar_tendillas_min": 19,
    "andar_tendillas_km": 1.4,
-   "coche_ronda_min": 3.8
+   "coche_ronda_min": 3.8,
+   "coche_autovia_min": 4.0,
+   "coche_via_rapida_min": 3.8
   },
   "San Lorenzo": {
    "tipo": "barrio",
@@ -480,7 +620,9 @@
    "area_ha": 23.4,
    "andar_tendillas_min": 19,
    "andar_tendillas_km": 1.39,
-   "coche_ronda_min": 5.6
+   "coche_ronda_min": 5.6,
+   "coche_autovia_min": 3.0,
+   "coche_via_rapida_min": 3.0
   },
   "Ciudad Jardín": {
    "tipo": "barrio",
@@ -490,7 +632,9 @@
    "area_ha": 51.2,
    "andar_tendillas_min": 17,
    "andar_tendillas_km": 1.26,
-   "coche_ronda_min": 3.0
+   "coche_ronda_min": 3.0,
+   "coche_autovia_min": 4.0,
+   "coche_via_rapida_min": 3.0
   },
   "San Andrés-San Pablo": {
    "tipo": "barrio",
@@ -500,7 +644,9 @@
    "area_ha": 20.2,
    "andar_tendillas_min": 10,
    "andar_tendillas_km": 0.73,
-   "coche_ronda_min": 5.6
+   "coche_ronda_min": 5.6,
+   "coche_autovia_min": 4.3,
+   "coche_via_rapida_min": 4.3
   },
   "La Magdalena": {
    "tipo": "barrio",
@@ -510,7 +656,9 @@
    "area_ha": 7.6,
    "andar_tendillas_min": 15,
    "andar_tendillas_km": 1.12,
-   "coche_ronda_min": 6.3
+   "coche_ronda_min": 6.3,
+   "coche_autovia_min": 2.5,
+   "coche_via_rapida_min": 2.5
   },
   "Moreras": {
    "tipo": "barrio",
@@ -520,7 +668,9 @@
    "area_ha": 17.9,
    "andar_tendillas_min": 26,
    "andar_tendillas_km": 1.96,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 6.2,
+   "coche_via_rapida_min": 2.1
   },
   "Parque Azahara": {
    "tipo": "barrio",
@@ -530,7 +680,9 @@
    "area_ha": 21.6,
    "andar_tendillas_min": 52,
    "andar_tendillas_km": 3.89,
-   "coche_ronda_min": 2.0
+   "coche_ronda_min": 2.0,
+   "coche_autovia_min": 7.8,
+   "coche_via_rapida_min": 2.0
   },
   "Huerta de Santa Isabel Oeste": {
    "tipo": "barrio",
@@ -540,7 +692,9 @@
    "area_ha": 42.5,
    "andar_tendillas_min": 50,
    "andar_tendillas_km": 3.76,
-   "coche_ronda_min": 2.4
+   "coche_ronda_min": 2.4,
+   "coche_autovia_min": 9.0,
+   "coche_via_rapida_min": 2.4
   },
   "La Trinidad, San Juan y Todos los Santos": {
    "tipo": "barrio",
@@ -550,7 +704,9 @@
    "area_ha": 12.3,
    "andar_tendillas_min": 7,
    "andar_tendillas_km": 0.49,
-   "coche_ronda_min": 10.3
+   "coche_ronda_min": 10.3,
+   "coche_autovia_min": 6.5,
+   "coche_via_rapida_min": 6.5
   },
   "El Naranjo": {
    "tipo": "barrio",
@@ -560,7 +716,9 @@
    "area_ha": 56.7,
    "andar_tendillas_min": 42,
    "andar_tendillas_km": 3.18,
-   "coche_ronda_min": 6.3
+   "coche_ronda_min": 6.3,
+   "coche_autovia_min": 6.7,
+   "coche_via_rapida_min": 6.3
   },
   "Ollerías": {
    "tipo": "barrio",
@@ -570,7 +728,9 @@
    "area_ha": 12.9,
    "andar_tendillas_min": 19,
    "andar_tendillas_km": 1.41,
-   "coche_ronda_min": 4.2
+   "coche_ronda_min": 4.2,
+   "coche_autovia_min": 3.2,
+   "coche_via_rapida_min": 3.2
   },
   "Fátima": {
    "tipo": "barrio",
@@ -580,7 +740,9 @@
    "area_ha": 86.0,
    "andar_tendillas_min": 40,
    "andar_tendillas_km": 3.02,
-   "coche_ronda_min": 5.8
+   "coche_ronda_min": 5.8,
+   "coche_autovia_min": 4.6,
+   "coche_via_rapida_min": 4.6
   },
   "San Rafael de la Albaida": {
    "tipo": "barrio",
@@ -590,7 +752,9 @@
    "area_ha": 19.0,
    "andar_tendillas_min": 47,
    "andar_tendillas_km": 3.5,
-   "coche_ronda_min": 1.5
+   "coche_ronda_min": 1.5,
+   "coche_autovia_min": 7.8,
+   "coche_via_rapida_min": 1.5
   },
   "Las Margaritas": {
    "tipo": "barrio",
@@ -600,7 +764,9 @@
    "area_ha": 40.6,
    "andar_tendillas_min": 22,
    "andar_tendillas_km": 1.69,
-   "coche_ronda_min": 2.4
+   "coche_ronda_min": 2.4,
+   "coche_autovia_min": 5.9,
+   "coche_via_rapida_min": 2.4
   },
   "El Salvador y la Compañía": {
    "tipo": "barrio",
@@ -610,7 +776,9 @@
    "area_ha": 7.4,
    "andar_tendillas_min": 4,
    "andar_tendillas_km": 0.26,
-   "coche_ronda_min": 5.3
+   "coche_ronda_min": 5.3,
+   "coche_autovia_min": 3.2,
+   "coche_via_rapida_min": 3.2
   },
   "Levante": {
    "tipo": "barrio",
@@ -620,7 +788,9 @@
    "area_ha": 21.3,
    "andar_tendillas_min": 36,
    "andar_tendillas_km": 2.72,
-   "coche_ronda_min": 6.4
+   "coche_ronda_min": 6.4,
+   "coche_autovia_min": 3.1,
+   "coche_via_rapida_min": 3.1
   },
   "Valdeolleros": {
    "tipo": "barrio",
@@ -630,7 +800,9 @@
    "area_ha": 36.0,
    "andar_tendillas_min": 27,
    "andar_tendillas_km": 2.0,
-   "coche_ronda_min": 4.5
+   "coche_ronda_min": 4.5,
+   "coche_autovia_min": 4.3,
+   "coche_via_rapida_min": 4.3
   },
   "Electromecánicas": {
    "tipo": "barrio",
@@ -640,7 +812,9 @@
    "area_ha": 41.1,
    "andar_tendillas_min": 50,
    "andar_tendillas_km": 3.71,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 8.2,
+   "coche_via_rapida_min": 2.1
   },
   "Zumbacón-Gavilán": {
    "tipo": "barrio",
@@ -650,7 +824,9 @@
    "area_ha": 15.4,
    "andar_tendillas_min": 25,
    "andar_tendillas_km": 1.87,
-   "coche_ronda_min": 4.5
+   "coche_ronda_min": 4.5,
+   "coche_autovia_min": 3.5,
+   "coche_via_rapida_min": 3.5
   },
   "Olivos Borrachos": {
    "tipo": "barrio",
@@ -660,7 +836,9 @@
    "area_ha": 13.1,
    "andar_tendillas_min": 28,
    "andar_tendillas_km": 2.13,
-   "coche_ronda_min": 2.1
+   "coche_ronda_min": 2.1,
+   "coche_autovia_min": 6.6,
+   "coche_via_rapida_min": 2.1
   },
   "El Arenal": {
    "tipo": "pedania/urbanizacion",
@@ -670,7 +848,9 @@
    "area_ha": null,
    "andar_tendillas_min": 39,
    "andar_tendillas_km": 2.95,
-   "coche_ronda_min": 6.2
+   "coche_ronda_min": 6.2,
+   "coche_autovia_min": 2.5,
+   "coche_via_rapida_min": 2.5
   },
   "Los Morales": {
    "tipo": "barrio",
@@ -680,7 +860,9 @@
    "area_ha": 43.5,
    "andar_tendillas_min": 83,
    "andar_tendillas_km": 6.2,
-   "coche_ronda_min": 8.0
+   "coche_ronda_min": 8.0,
+   "coche_autovia_min": 12.0,
+   "coche_via_rapida_min": 8.0
   },
   "Polígono de la Fuensanta": {
    "tipo": "barrio",
@@ -690,7 +872,9 @@
    "area_ha": 52.0,
    "andar_tendillas_min": 26,
    "andar_tendillas_km": 1.96,
-   "coche_ronda_min": 5.8
+   "coche_ronda_min": 5.8,
+   "coche_autovia_min": 2.5,
+   "coche_via_rapida_min": 2.5
   },
   "Prágdena": {
    "tipo": "pedania/urbanizacion",
@@ -700,7 +884,9 @@
    "area_ha": null,
    "andar_tendillas_min": 494,
    "andar_tendillas_km": 37.05,
-   "coche_ronda_min": 45.6
+   "coche_ronda_min": 45.6,
+   "coche_autovia_min": 32.2,
+   "coche_via_rapida_min": 32.2
   },
   "El Negrete": {
    "tipo": "pedania/urbanizacion",
@@ -710,7 +896,9 @@
    "area_ha": null,
    "andar_tendillas_min": 113,
    "andar_tendillas_km": 8.44,
-   "coche_ronda_min": 15.9
+   "coche_ronda_min": 15.9,
+   "coche_autovia_min": 20.0,
+   "coche_via_rapida_min": 15.9
   },
   "La Barquera": {
    "tipo": "pedania/urbanizacion",
@@ -720,7 +908,9 @@
    "area_ha": null,
    "andar_tendillas_min": 151,
    "andar_tendillas_km": 11.32,
-   "coche_ronda_min": 10.3
+   "coche_ronda_min": 10.3,
+   "coche_autovia_min": 14.2,
+   "coche_via_rapida_min": 10.3
   },
   "Los Cansinos": {
    "tipo": "pedania/urbanizacion",
@@ -730,7 +920,9 @@
    "area_ha": null,
    "andar_tendillas_min": 309,
    "andar_tendillas_km": 23.19,
-   "coche_ronda_min": 20.0
+   "coche_ronda_min": 20.0,
+   "coche_autovia_min": 5.6,
+   "coche_via_rapida_min": 5.6
   },
   "Cerro Muriano": {
    "tipo": "pedania/urbanizacion",
@@ -740,7 +932,9 @@
    "area_ha": null,
    "andar_tendillas_min": 213,
    "andar_tendillas_km": 15.97,
-   "coche_ronda_min": 19.0
+   "coche_ronda_min": 19.0,
+   "coche_autovia_min": 17.2,
+   "coche_via_rapida_min": 17.2
   },
   "Santa María de Trassierra": {
    "tipo": "pedania/urbanizacion",
@@ -750,7 +944,9 @@
    "area_ha": null,
    "andar_tendillas_min": 184,
    "andar_tendillas_km": 14.27,
-   "coche_ronda_min": 20.4
+   "coche_ronda_min": 20.4,
+   "coche_autovia_min": 26.7,
+   "coche_via_rapida_min": 20.4
   },
   "Alcolea": {
    "tipo": "pedania/urbanizacion",
@@ -760,7 +956,9 @@
    "area_ha": null,
    "andar_tendillas_min": 217,
    "andar_tendillas_km": 16.27,
-   "coche_ronda_min": 14.9
+   "coche_ronda_min": 14.9,
+   "coche_autovia_min": 9.6,
+   "coche_via_rapida_min": 9.6
   },
   "Barriada del Ángel": {
    "tipo": "pedania/urbanizacion",
@@ -770,7 +968,9 @@
    "area_ha": null,
    "andar_tendillas_min": 284,
    "andar_tendillas_km": 21.29,
-   "coche_ronda_min": 17.6
+   "coche_ronda_min": 17.6,
+   "coche_autovia_min": 8.1,
+   "coche_via_rapida_min": 8.1
   },
   "Peñatejada": {
    "tipo": "pedania/urbanizacion",
@@ -780,7 +980,9 @@
    "area_ha": null,
    "andar_tendillas_min": 77,
    "andar_tendillas_km": 5.74,
-   "coche_ronda_min": 9.6
+   "coche_ronda_min": 9.6,
+   "coche_autovia_min": 7.8,
+   "coche_via_rapida_min": 7.8
   },
   "Torreblanca": {
    "tipo": "pedania/urbanizacion",
@@ -790,7 +992,9 @@
    "area_ha": null,
    "andar_tendillas_min": 82,
    "andar_tendillas_km": 6.16,
-   "coche_ronda_min": 9.4
+   "coche_ronda_min": 9.4,
+   "coche_autovia_min": 7.6,
+   "coche_via_rapida_min": 7.6
   },
   "Encinarejo de Córdoba": {
    "tipo": "pedania/urbanizacion",
@@ -800,7 +1004,9 @@
    "area_ha": null,
    "andar_tendillas_min": 225,
    "andar_tendillas_km": 16.85,
-   "coche_ronda_min": 17.4
+   "coche_ronda_min": 17.4,
+   "coche_autovia_min": 21.4,
+   "coche_via_rapida_min": 17.4
   },
   "Veredón de los Frailes": {
    "tipo": "pedania/urbanizacion",
@@ -810,7 +1016,9 @@
    "area_ha": null,
    "andar_tendillas_min": 219,
    "andar_tendillas_km": 16.42,
-   "coche_ronda_min": 14.7
+   "coche_ronda_min": 14.7,
+   "coche_autovia_min": 20.6,
+   "coche_via_rapida_min": 14.7
   },
   "Villarubia": {
    "tipo": "pedania/urbanizacion",
@@ -820,7 +1028,9 @@
    "area_ha": null,
    "andar_tendillas_min": 196,
    "andar_tendillas_km": 14.72,
-   "coche_ronda_min": 14.0
+   "coche_ronda_min": 14.0,
+   "coche_autovia_min": 19.4,
+   "coche_via_rapida_min": 14.0
   },
   "Vereda Real Soriana": {
    "tipo": "pedania/urbanizacion",
@@ -830,7 +1040,9 @@
    "area_ha": null,
    "andar_tendillas_min": 157,
    "andar_tendillas_km": 11.74,
-   "coche_ronda_min": 10.7
+   "coche_ronda_min": 10.7,
+   "coche_autovia_min": 16.6,
+   "coche_via_rapida_min": 10.7
   },
   "Majaneque": {
    "tipo": "pedania/urbanizacion",
@@ -840,7 +1052,9 @@
    "area_ha": null,
    "andar_tendillas_min": 171,
    "andar_tendillas_km": 12.85,
-   "coche_ronda_min": 12.2
+   "coche_ronda_min": 12.2,
+   "coche_autovia_min": 16.1,
+   "coche_via_rapida_min": 12.2
   },
   "La Golondrina": {
    "tipo": "pedania/urbanizacion",
@@ -850,7 +1064,9 @@
    "area_ha": null,
    "andar_tendillas_min": 142,
    "andar_tendillas_km": 10.66,
-   "coche_ronda_min": 8.7
+   "coche_ronda_min": 8.7,
+   "coche_autovia_min": 12.7,
+   "coche_via_rapida_min": 8.7
   },
   "Aguilarejo Alto y Bajo": {
    "tipo": "pedania/urbanizacion",
@@ -860,7 +1076,9 @@
    "area_ha": null,
    "andar_tendillas_min": 139,
    "andar_tendillas_km": 10.42,
-   "coche_ronda_min": 9.9
+   "coche_ronda_min": 9.9,
+   "coche_autovia_min": 15.7,
+   "coche_via_rapida_min": 9.9
   },
   "La Gorgoja": {
    "tipo": "pedania/urbanizacion",
@@ -870,7 +1088,9 @@
    "area_ha": null,
    "andar_tendillas_min": 147,
    "andar_tendillas_km": 11.01,
-   "coche_ronda_min": 11.9
+   "coche_ronda_min": 11.9,
+   "coche_autovia_min": 17.8,
+   "coche_via_rapida_min": 11.9
   },
   "Moroqui": {
    "tipo": "pedania/urbanizacion",
@@ -880,7 +1100,9 @@
    "area_ha": null,
    "andar_tendillas_min": 148,
    "andar_tendillas_km": 11.13,
-   "coche_ronda_min": 15.3
+   "coche_ronda_min": 15.3,
+   "coche_autovia_min": 21.2,
+   "coche_via_rapida_min": 15.3
   },
   "Fontanar de Quintos": {
    "tipo": "pedania/urbanizacion",
@@ -890,7 +1112,9 @@
    "area_ha": null,
    "andar_tendillas_min": 147,
    "andar_tendillas_km": 11.03,
-   "coche_ronda_min": 8.6
+   "coche_ronda_min": 8.6,
+   "coche_autovia_min": 12.5,
+   "coche_via_rapida_min": 8.6
   },
   "Cañuelo Bajo": {
    "tipo": "pedania/urbanizacion",
@@ -900,7 +1124,9 @@
    "area_ha": null,
    "andar_tendillas_min": 119,
    "andar_tendillas_km": 8.91,
-   "coche_ronda_min": 7.4
+   "coche_ronda_min": 7.4,
+   "coche_autovia_min": 7.4,
+   "coche_via_rapida_min": 7.4
   },
   "El Alcaide": {
    "tipo": "pedania/urbanizacion",
@@ -910,7 +1136,9 @@
    "area_ha": null,
    "andar_tendillas_min": 66,
    "andar_tendillas_km": 4.99,
-   "coche_ronda_min": 3.3
+   "coche_ronda_min": 3.3,
+   "coche_autovia_min": 7.2,
+   "coche_via_rapida_min": 3.3
   },
   "Santa Clara": {
    "tipo": "pedania/urbanizacion",
@@ -920,7 +1148,9 @@
    "area_ha": null,
    "andar_tendillas_min": 204,
    "andar_tendillas_km": 15.32,
-   "coche_ronda_min": 4.4
+   "coche_ronda_min": 4.4,
+   "coche_autovia_min": 8.3,
+   "coche_via_rapida_min": 4.4
   },
   "Llanos del Castillo": {
    "tipo": "pedania/urbanizacion",
@@ -930,7 +1160,9 @@
    "area_ha": null,
    "andar_tendillas_min": 124,
    "andar_tendillas_km": 9.3,
-   "coche_ronda_min": 5.5
+   "coche_ronda_min": 5.5,
+   "coche_autovia_min": 9.4,
+   "coche_via_rapida_min": 5.5
   },
   "Terrenos del Castillo": {
    "tipo": "pedania/urbanizacion",
@@ -940,7 +1172,9 @@
    "area_ha": null,
    "andar_tendillas_min": 146,
    "andar_tendillas_km": 10.97,
-   "coche_ronda_min": 5.3
+   "coche_ronda_min": 5.3,
+   "coche_autovia_min": 9.2,
+   "coche_via_rapida_min": 5.3
   },
   "El Higuerón": {
    "tipo": "pedania/urbanizacion",
@@ -950,7 +1184,9 @@
    "area_ha": null,
    "andar_tendillas_min": 111,
    "andar_tendillas_km": 8.33,
-   "coche_ronda_min": 7.8
+   "coche_ronda_min": 7.8,
+   "coche_autovia_min": 13.1,
+   "coche_via_rapida_min": 7.8
   },
   "Veredón de los Pinos": {
    "tipo": "pedania/urbanizacion",
@@ -960,7 +1196,9 @@
    "area_ha": null,
    "andar_tendillas_min": 84,
    "andar_tendillas_km": 6.32,
-   "coche_ronda_min": 7.0
+   "coche_ronda_min": 7.0,
+   "coche_autovia_min": 10.9,
+   "coche_via_rapida_min": 7.0
   },
   "Casilla del Aire": {
    "tipo": "pedania/urbanizacion",
@@ -970,7 +1208,9 @@
    "area_ha": null,
    "andar_tendillas_min": 93,
    "andar_tendillas_km": 7.0,
-   "coche_ronda_min": 7.1
+   "coche_ronda_min": 7.1,
+   "coche_autovia_min": 13.4,
+   "coche_via_rapida_min": 7.1
   },
   "La Gitana": {
    "tipo": "pedania/urbanizacion",
@@ -980,7 +1220,9 @@
    "area_ha": null,
    "andar_tendillas_min": 96,
    "andar_tendillas_km": 7.68,
-   "coche_ronda_min": 9.4
+   "coche_ronda_min": 9.4,
+   "coche_autovia_min": 15.7,
+   "coche_via_rapida_min": 9.4
   },
   "El Hornillo": {
    "tipo": "pedania/urbanizacion",
@@ -990,7 +1232,9 @@
    "area_ha": null,
    "andar_tendillas_min": 140,
    "andar_tendillas_km": 10.92,
-   "coche_ronda_min": 14.4
+   "coche_ronda_min": 14.4,
+   "coche_autovia_min": 20.7,
+   "coche_via_rapida_min": 14.4
   },
   "Torrehoria": {
    "tipo": "pedania/urbanizacion",
@@ -1000,7 +1244,9 @@
    "area_ha": null,
    "andar_tendillas_min": 150,
    "andar_tendillas_km": 11.7,
-   "coche_ronda_min": 16.5
+   "coche_ronda_min": 16.5,
+   "coche_autovia_min": 22.8,
+   "coche_via_rapida_min": 16.5
   },
   "El Jardinito": {
    "tipo": "pedania/urbanizacion",
@@ -1010,7 +1256,9 @@
    "area_ha": null,
    "andar_tendillas_min": 155,
    "andar_tendillas_km": 11.61,
-   "coche_ronda_min": 24.2
+   "coche_ronda_min": 24.2,
+   "coche_autovia_min": 30.5,
+   "coche_via_rapida_min": 24.2
   },
   "Campo Alegre": {
    "tipo": "pedania/urbanizacion",
@@ -1020,7 +1268,9 @@
    "area_ha": null,
    "andar_tendillas_min": 171,
    "andar_tendillas_km": 13.28,
-   "coche_ronda_min": 21.3
+   "coche_ronda_min": 21.3,
+   "coche_autovia_min": 27.6,
+   "coche_via_rapida_min": 21.3
   },
   "La Caballera": {
    "tipo": "pedania/urbanizacion",
@@ -1030,7 +1280,9 @@
    "area_ha": null,
    "andar_tendillas_min": 220,
    "andar_tendillas_km": 16.5,
-   "coche_ronda_min": 27.0
+   "coche_ronda_min": 27.0,
+   "coche_autovia_min": 33.3,
+   "coche_via_rapida_min": 27.0
   },
   "El Salado": {
    "tipo": "pedania/urbanizacion",
@@ -1040,7 +1292,9 @@
    "area_ha": null,
    "andar_tendillas_min": 173,
    "andar_tendillas_km": 13.42,
-   "coche_ronda_min": 20.1
+   "coche_ronda_min": 20.1,
+   "coche_autovia_min": 26.4,
+   "coche_via_rapida_min": 20.1
   },
   "El Puerto": {
    "tipo": "pedania/urbanizacion",
@@ -1050,7 +1304,9 @@
    "area_ha": null,
    "andar_tendillas_min": 225,
    "andar_tendillas_km": 17.34,
-   "coche_ronda_min": 24.9
+   "coche_ronda_min": 24.9,
+   "coche_autovia_min": 31.2,
+   "coche_via_rapida_min": 24.9
   },
   "Brimz": {
    "tipo": "pedania/urbanizacion",
@@ -1060,7 +1316,9 @@
    "area_ha": null,
    "andar_tendillas_min": 247,
    "andar_tendillas_km": 18.51,
-   "coche_ronda_min": 19.3
+   "coche_ronda_min": 19.3,
+   "coche_autovia_min": 17.5,
+   "coche_via_rapida_min": 17.5
   },
   "Urbanización Las Solanas del Pilar": {
    "tipo": "pedania/urbanizacion",
@@ -1070,7 +1328,9 @@
    "area_ha": null,
    "andar_tendillas_min": 220,
    "andar_tendillas_km": 16.51,
-   "coche_ronda_min": 31.1
+   "coche_ronda_min": 31.1,
+   "coche_autovia_min": 35.2,
+   "coche_via_rapida_min": 31.1
   },
   "Las Jaras": {
    "tipo": "pedania/urbanizacion",
@@ -1080,7 +1340,9 @@
    "area_ha": null,
    "andar_tendillas_min": 170,
    "andar_tendillas_km": 12.75,
-   "coche_ronda_min": 22.2
+   "coche_ronda_min": 22.2,
+   "coche_autovia_min": 26.3,
+   "coche_via_rapida_min": 22.2
   },
   "Guardentera": {
    "tipo": "pedania/urbanizacion",
@@ -1090,7 +1352,9 @@
    "area_ha": null,
    "andar_tendillas_min": 138,
    "andar_tendillas_km": 10.37,
-   "coche_ronda_min": 18.9
+   "coche_ronda_min": 18.9,
+   "coche_autovia_min": 23.0,
+   "coche_via_rapida_min": 18.9
   },
   "El Melgarejo": {
    "tipo": "pedania/urbanizacion",
@@ -1100,7 +1364,9 @@
    "area_ha": null,
    "andar_tendillas_min": 126,
    "andar_tendillas_km": 9.47,
-   "coche_ronda_min": 18.1
+   "coche_ronda_min": 18.1,
+   "coche_autovia_min": 22.2,
+   "coche_via_rapida_min": 18.1
   },
   "Huerta de la Cruz": {
    "tipo": "pedania/urbanizacion",
@@ -1110,7 +1376,9 @@
    "area_ha": null,
    "andar_tendillas_min": 112,
    "andar_tendillas_km": 8.42,
-   "coche_ronda_min": 14.1
+   "coche_ronda_min": 14.1,
+   "coche_autovia_min": 18.2,
+   "coche_via_rapida_min": 14.1
   },
   "La Matriz": {
    "tipo": "pedania/urbanizacion",
@@ -1120,7 +1388,9 @@
    "area_ha": null,
    "andar_tendillas_min": 148,
    "andar_tendillas_km": 11.13,
-   "coche_ronda_min": 16.2
+   "coche_ronda_min": 16.2,
+   "coche_autovia_min": 20.3,
+   "coche_via_rapida_min": 16.2
   },
   "Santo Domingo": {
    "tipo": "pedania/urbanizacion",
@@ -1130,7 +1400,9 @@
    "area_ha": null,
    "andar_tendillas_min": 110,
    "andar_tendillas_km": 8.56,
-   "coche_ronda_min": 17.1
+   "coche_ronda_min": 17.1,
+   "coche_autovia_min": 20.0,
+   "coche_via_rapida_min": 17.1
   },
   "Campiñuela Baja": {
    "tipo": "pedania/urbanizacion",
@@ -1140,7 +1412,9 @@
    "area_ha": null,
    "andar_tendillas_min": 63,
    "andar_tendillas_km": 4.73,
-   "coche_ronda_min": 8.7
+   "coche_ronda_min": 8.7,
+   "coche_autovia_min": 6.9,
+   "coche_via_rapida_min": 6.9
   },
   "Universidad Laboral": {
    "tipo": "pedania/urbanizacion",
@@ -1150,7 +1424,9 @@
    "area_ha": null,
    "andar_tendillas_min": 87,
    "andar_tendillas_km": 6.53,
-   "coche_ronda_min": 11.3
+   "coche_ronda_min": 11.3,
+   "coche_autovia_min": 8.2,
+   "coche_via_rapida_min": 8.2
   },
   "Las Corralijas": {
    "tipo": "pedania/urbanizacion",
@@ -1160,7 +1436,9 @@
    "area_ha": null,
    "andar_tendillas_min": 107,
    "andar_tendillas_km": 7.99,
-   "coche_ronda_min": 10.9
+   "coche_ronda_min": 10.9,
+   "coche_autovia_min": 9.1,
+   "coche_via_rapida_min": 9.1
   },
   "Montón de Tierra": {
    "tipo": "pedania/urbanizacion",
@@ -1170,7 +1448,9 @@
    "area_ha": null,
    "andar_tendillas_min": 165,
    "andar_tendillas_km": 12.38,
-   "coche_ronda_min": 12.4
+   "coche_ronda_min": 12.4,
+   "coche_autovia_min": 9.2,
+   "coche_via_rapida_min": 9.2
   },
   "Porrillas": {
    "tipo": "pedania/urbanizacion",
@@ -1180,7 +1460,9 @@
    "area_ha": null,
    "andar_tendillas_min": 206,
    "andar_tendillas_km": 15.41,
-   "coche_ronda_min": 14.8
+   "coche_ronda_min": 14.8,
+   "coche_autovia_min": 11.7,
+   "coche_via_rapida_min": 11.7
   },
   "Hospital Psiquiátrico": {
    "tipo": "pedania/urbanizacion",
@@ -1190,7 +1472,9 @@
    "area_ha": null,
    "andar_tendillas_min": 199,
    "andar_tendillas_km": 14.89,
-   "coche_ronda_min": 15.7
+   "coche_ronda_min": 15.7,
+   "coche_autovia_min": 12.5,
+   "coche_via_rapida_min": 12.5
   },
   "Urbanización Encinares de Alcolea": {
    "tipo": "pedania/urbanizacion",
@@ -1200,7 +1484,9 @@
    "area_ha": null,
    "andar_tendillas_min": 216,
    "andar_tendillas_km": 16.22,
-   "coche_ronda_min": 17.7
+   "coche_ronda_min": 17.7,
+   "coche_autovia_min": 14.6,
+   "coche_via_rapida_min": 14.6
   },
   "Urbanización El Sol": {
    "tipo": "pedania/urbanizacion",
@@ -1210,7 +1496,9 @@
    "area_ha": null,
    "andar_tendillas_min": 220,
    "andar_tendillas_km": 16.52,
-   "coche_ronda_min": 17.4
+   "coche_ronda_min": 17.4,
+   "coche_autovia_min": 14.3,
+   "coche_via_rapida_min": 14.3
   },
   "Las Quemadas": {
    "tipo": "pedania/urbanizacion",
@@ -1220,7 +1508,9 @@
    "area_ha": null,
    "andar_tendillas_min": 103,
    "andar_tendillas_km": 7.74,
-   "coche_ronda_min": 13.0
+   "coche_ronda_min": 13.0,
+   "coche_autovia_min": 5.1,
+   "coche_via_rapida_min": 5.1
   },
   "Las Quemadillas": {
    "tipo": "pedania/urbanizacion",
@@ -1230,7 +1520,9 @@
    "area_ha": null,
    "andar_tendillas_min": 83,
    "andar_tendillas_km": 6.2,
-   "coche_ronda_min": 11.3
+   "coche_ronda_min": 11.3,
+   "coche_autovia_min": 5.9,
+   "coche_via_rapida_min": 5.9
   },
   "Camino Lope García": {
    "tipo": "pedania/urbanizacion",
@@ -1240,7 +1532,9 @@
    "area_ha": null,
    "andar_tendillas_min": 42,
    "andar_tendillas_km": 3.16,
-   "coche_ronda_min": 8.7
+   "coche_ronda_min": 8.7,
+   "coche_autovia_min": 4.7,
+   "coche_via_rapida_min": 4.7
   },
   "Camino Carbonell": {
    "tipo": "pedania/urbanizacion",
@@ -1250,7 +1544,9 @@
    "area_ha": null,
    "andar_tendillas_min": 45,
    "andar_tendillas_km": 3.41,
-   "coche_ronda_min": 8.4
+   "coche_ronda_min": 8.4,
+   "coche_autovia_min": 4.3,
+   "coche_via_rapida_min": 4.3
   },
   "San Cristóbal": {
    "tipo": "pedania/urbanizacion",
@@ -1260,7 +1556,9 @@
    "area_ha": null,
    "andar_tendillas_min": 122,
    "andar_tendillas_km": 9.13,
-   "coche_ronda_min": 15.6
+   "coche_ronda_min": 15.6,
+   "coche_autovia_min": 18.5,
+   "coche_via_rapida_min": 15.6
   },
   "Las Pitas": {
    "tipo": "pedania/urbanizacion",
@@ -1270,7 +1568,9 @@
    "area_ha": null,
    "andar_tendillas_min": 146,
    "andar_tendillas_km": 10.95,
-   "coche_ronda_min": 25.4
+   "coche_ronda_min": 25.4,
+   "coche_autovia_min": 23.6,
+   "coche_via_rapida_min": 23.6
   },
   "Pedroches": {
    "tipo": "pedania/urbanizacion",
@@ -1280,7 +1580,9 @@
    "area_ha": null,
    "andar_tendillas_min": 61,
    "andar_tendillas_km": 4.4,
-   "coche_ronda_min": 13.2
+   "coche_ronda_min": 13.2,
+   "coche_autovia_min": 11.4,
+   "coche_via_rapida_min": 11.4
   },
   "Atalayuela": {
    "tipo": "pedania/urbanizacion",
@@ -1290,7 +1592,9 @@
    "area_ha": null,
    "andar_tendillas_min": 326,
    "andar_tendillas_km": 23.31,
-   "coche_ronda_min": 12.7
+   "coche_ronda_min": 12.7,
+   "coche_autovia_min": 12.4,
+   "coche_via_rapida_min": 12.4
   },
   "Santa Cruz": {
    "tipo": "pedania/urbanizacion",
@@ -1300,7 +1604,9 @@
    "area_ha": null,
    "andar_tendillas_min": 362,
    "andar_tendillas_km": 27.11,
-   "coche_ronda_min": 18.0
+   "coche_ronda_min": 18.0,
+   "coche_autovia_min": 17.8,
+   "coche_via_rapida_min": 17.8
   },
   "Cortijo del Rubio": {
    "tipo": "pedania/urbanizacion",
@@ -1310,7 +1616,9 @@
    "area_ha": null,
    "andar_tendillas_min": 268,
    "andar_tendillas_km": 20.09,
-   "coche_ronda_min": 31.3
+   "coche_ronda_min": 31.3,
+   "coche_autovia_min": 30.1,
+   "coche_via_rapida_min": 30.1
   }
  }
 }

@@ -2,31 +2,30 @@
 title: El Patriarca
 tipo: barrio
 distrito: Norte Sierra
-puesto_piso: 2
-puesto_casa: 9
-nota_piso: 73.1
-nota_casa: 75.1
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 18
+puesto_casa: 19
+nota_piso: 70.8
+nota_casa: 72.8
+generado: 2026-12-03
+pesos: v5
 ---
 
 # El Patriarca
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **73.1** (puesto 2 de 67) |
-| **Casa** (0–115) | **75.1** |
+| **Piso** (0–100) | **70.8** (puesto 18 de 67) |
+| **Casa** (0–115) | **72.8** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 95.5 | Año mediano 2019 · 1513 viviendas en muestra · 13 % unifamiliar |
-| Precio | 20 % | 46.9 | 1897 €/m² · zona idealista: Brillante |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 75.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 50.0 | 54 min andando a Tendillas · 2.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 60.8 | ruido 100 · servicios 35.9 · verde 16.3 |
+| Construcción | 27 % | 95.5 | Año mediano 2019 · 1513 viviendas en muestra · 13 % unifamiliar |
+| Precio | 21 % | 46.9 | 1897 €/m² · zona idealista: Brillante |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 50.0 | 54 min andando a Tendillas · 2.5 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 60.8 | ruido 100 · servicios 35.9 · verde 16.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

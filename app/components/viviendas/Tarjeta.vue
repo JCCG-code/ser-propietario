@@ -1,10 +1,12 @@
 <script setup lang="ts">
 const props = defineProps<{ v: ViviendaValorada, seleccionada?: boolean }>()
-const emit = defineEmits<{ marcar: [marca: Marca | null], selecciona: [si: boolean] }>()
+const emit = defineEmits<{ marcar: [marca: Marca | null], selecciona: [si: boolean], exterior: [si: boolean] }>()
 
 const p = computed(() => props.v.principal)
 const enlace = computed(() => `/viviendas/${props.v.id}`)
 const lugar = computed(() => p.value.barrio ?? p.value.zona_portal ?? 'Zona sin identificar')
+// Enlace a Google Maps con el nombre del barrio (o la zona del portal si no hay barrio)
+const zonaMaps = computed(() => p.value.barrio ?? p.value.zona_portal)
 const todosExtras = computed(() => p.value.marcas.filter(m => MARCA[m]))
 const extras = computed(() => todosExtras.value.slice(0, 4))
 const tipo = computed(() => p.value.obra_nueva ? 'Obra nueva' : p.value.tipo ?? (p.value.categoria === 'casa' ? 'Casa' : 'Piso'))
@@ -14,6 +16,11 @@ const planta = computed(() => {
   return /^\d+$/.test(x) ? `${x}ª planta` : x
 })
 const colorCoste = computed(() => ({ ok: 'success', justo: 'warning', fuera: 'error' } as const)[p.value.nivel ?? 'fuera'])
+// Anuncios distintos que podrían ser esta misma casa (una sugerencia por cada pareja: se cuentan los de enfrente)
+const repetidas = computed(() => {
+  const propia = new Set(props.v.anuncios.map(a => a.clave))
+  return new Set(props.v.duplicados.map(d => (propia.has(d.a) ? d.b : d.a))).size
+})
 const etiquetas = computed(() => props.v.cambios.map(etiquetaCambio).filter((e): e is Etiqueta => !!e))
 // Sin cambios en el último escaneo: diferencia total desde que se vio por primera vez
 const desdeInicio = computed(() => {
@@ -121,11 +128,31 @@ function alterna(m: Marca) {
         :to="enlace"
         class="line-clamp-1 font-medium hover:underline"
       >
-        {{ tipo }} en {{ lugar }}<span
+        {{ tipo }}<span
           v-if="p.calle"
           class="font-normal text-muted"
         > · {{ p.calle }}</span>
       </NuxtLink>
+      <component
+        :is="zonaMaps ? 'a' : 'p'"
+        :href="zonaMaps ? enlaceMaps(zonaMaps) : undefined"
+        :target="zonaMaps ? '_blank' : undefined"
+        rel="noopener"
+        :title="zonaMaps ? `Ver ${zonaMaps} en Google Maps` : undefined"
+        class="-mt-1 flex w-fit max-w-full items-center gap-1 text-sm"
+        :class="[p.barrio ? 'text-toned' : 'text-muted', zonaMaps ? 'hover:text-primary hover:underline' : '']"
+      >
+        <UIcon
+          name="i-lucide-map-pin"
+          class="size-3.5 shrink-0"
+        />
+        <span class="truncate">{{ lugar }}</span>
+        <UIcon
+          v-if="zonaMaps"
+          name="i-lucide-external-link"
+          class="size-3 shrink-0 opacity-60"
+        />
+      </component>
       <p
         v-if="p.promocion"
         class="text-xs text-muted line-clamp-1"
@@ -166,11 +193,25 @@ function alterna(m: Marca) {
       </div>
 
       <UAlert
+        v-if="v.exteriorEstado === 'revisar'"
+        color="info"
+        variant="subtle"
+        icon="i-lucide-cat"
+        title="¿Tiene patio, terraza o azotea?"
+        description="El anuncio no lo dice: mira las fotos."
+        :ui="{ root: 'p-2', title: 'text-xs', description: 'text-xs' }"
+        :actions="[
+          { label: 'Sí', icon: 'i-lucide-check', size: 'xs', color: 'info', variant: 'soft', onClick: () => emit('exterior', true) },
+          { label: 'No', icon: 'i-lucide-x', size: 'xs', color: 'neutral', variant: 'soft', onClick: () => emit('exterior', false) }
+        ]"
+      />
+
+      <UAlert
         v-if="v.duplicados.length"
         color="warning"
         variant="subtle"
         icon="i-lucide-copy"
-        :title="v.duplicados.length > 1 ? `${v.duplicados.length} posibles repetidas` : 'Posible repetida'"
+        :title="repetidas > 1 ? `${repetidas} posibles repetidas` : 'Posible repetida'"
         :ui="{ root: 'p-2', title: 'text-xs' }"
         :actions="[{ label: 'Decidir', to: enlace, size: 'xs', color: 'warning', variant: 'soft' }]"
       />

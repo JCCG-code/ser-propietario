@@ -43,6 +43,13 @@
       "when": 1796299545482,
       "tag": "0005_fancy_amphibian",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796311154631,
+      "tag": "0006_aromatic_master_mold",
+      "breakpoints": true
     }
   ]
 }

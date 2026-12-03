@@ -2,31 +2,30 @@
 title: San Andrés-San Pablo
 tipo: barrio
 distrito: Centro
-puesto_piso: 23
-puesto_casa: 17
-nota_piso: 67.6
-nota_casa: 70.0
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 3
+puesto_casa: 7
+nota_piso: 77.6
+nota_casa: 80.0
+generado: 2026-12-03
+pesos: v5
 ---
 
 # San Andrés-San Pablo
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **67.6** (puesto 23 de 67) |
-| **Casa** (0–115) | **70.0** |
+| **Piso** (0–100) | **77.6** (puesto 3 de 67) |
+| **Casa** (0–115) | **80.0** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 59.7 | Año mediano 1977 · 1701 viviendas en muestra · 16 % unifamiliar |
-| Precio | 20 % | 53.7 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 27.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 97.0 | 10 min andando a Tendillas · 5.6 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 83.3 | ruido 77.5 · servicios 100.0 · verde 67.3 |
+| Construcción | 27 % | 59.7 | Año mediano 1977 · 1701 viviendas en muestra · 16 % unifamiliar |
+| Precio | 21 % | 53.7 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 10 min andando a Tendillas · 4.3 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 83.3 | ruido 77.5 · servicios 100.0 · verde 67.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

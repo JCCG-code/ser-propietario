@@ -49,7 +49,10 @@ const columns: TableColumn<Fila>[] = [
     accessorKey: 'nombre',
     header: cabecera('Zona'),
     cell: ({ row }) => h('div', {}, [
-      h(NuxtLink, { to: `/motor/${row.original.slug}`, class: 'font-medium text-highlighted hover:text-primary' }, () => row.original.nombre),
+      h('div', { class: 'flex items-center gap-1' }, [
+        h(NuxtLink, { to: `/motor/${row.original.slug}`, class: 'font-medium text-highlighted hover:text-primary' }, () => row.original.nombre),
+        h(UButton, { 'to': enlaceMaps(row.original.nombre), 'target': '_blank', 'icon': 'i-lucide-map', 'size': 'xs', 'color': 'neutral', 'variant': 'link', 'class': 'p-0', 'title': 'Ver en Google Maps', 'aria-label': `Ver ${row.original.nombre} en Google Maps` })
+      ]),
       h('p', { class: 'text-xs text-muted' }, row.original.tipo === 'barrio' ? row.original.distrito : 'Pedanía')
     ])
   },
@@ -65,13 +68,12 @@ const columns: TableColumn<Fila>[] = [
     cell: ({ row }) => h('div', { class: 'flex items-center gap-2' }, [sub(row.original.precio), h('span', { class: 'text-xs text-muted tabular-nums' }, `${num(row.original.eur_m2)} €/m²`)])
   },
   { accessorKey: 'seguridad', header: cabecera('Seg.', 'Seguridad'), cell: ({ row }) => sub(row.original.seguridad) },
-  { accessorKey: 'aparcamiento', header: cabecera('Aparc.', 'Aparcamiento / cochera'), cell: ({ row }) => sub(row.original.aparcamiento) },
   {
     accessorKey: 'acceso',
     header: cabecera('Acceso'),
     cell: ({ row }) => h('div', { class: 'flex items-center gap-2' }, [
       sub(row.original.acceso),
-      h('span', { class: 'text-xs text-muted tabular-nums', title: 'Andando a Tendillas · coche a la Ronda Oeste' }, `${row.original.andar_min}′ a pie · ${num(row.original.ronda_min)}′ coche`)
+      h('span', { class: 'text-xs text-muted tabular-nums', title: `Andando a Tendillas · coche a la vía rápida más cercana (${row.original.via})` }, `${row.original.andar_min}′ a pie · ${num(row.original.via_min)}′ coche`)
     ])
   },
   { accessorKey: 'vidaRecalc', header: cabecera('Vida', 'Resto de vida: ruido, servicios, árboles'), cell: ({ row }) => sub(row.original.vidaRecalc) },

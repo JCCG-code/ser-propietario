@@ -24,7 +24,8 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 
 - Ciudad: Córdoba capital. Zona concreta: pendiente (se acotará en el análisis de barrios).
 - Tipología: pisos (incl. bajos con patio, áticos, terrazas) **y casas** — al mismo nivel. Siempre ha vivido en casa.
-- Mínimo **2 dormitorios**. Vive solo con dos gatos → **exterior deseable** (balcón, terraza, patio).
+- Mínimo **2 dormitorios**. Vive solo con dos gatos → **exterior obligatorio**: terraza, azotea, patio o jardín (el balcón no cuenta; 2026-12-03). Casa cuyo anuncio no lo dice → «por revisar»: lo marca él mirando las fotos.
+- Lo que exige en sus filtros (exterior, cochera) **filtra, no puntúa**; y no es cosa del barrio, sino de cada vivienda.
 - **Presupuesto total (compra + impuestos + gastos + reforma): 220.000 €** como objetivo. Hasta **240.000 €** solo para la minoría (~5 %) de casas/pisos que de verdad merezcan la pena; > 240k no.
 - **Tope de reforma: 1.200 €/m²** (cifra de "reforma top" según su tío arquitecto). Por encima → descartar.
 - Estas cifras son **su configuración** (tabla `usuario`, editable en Ajustes), no reglas de la app: cada usuario tendrá las suyas. En el código no hay presupuestos fijos.
@@ -54,7 +55,7 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 
 ## Trabajo futuro (fuera de alcance por ahora)
 
-- ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
+- ~~Ranking de barrios~~ → **terminado (2026-12-02; pesos v5 desde 2026-12-03: sin cochera, acceso con Ronda Oeste + A-4 + A-45)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
 - ~~Rastreo de viviendas por subagentes~~ → sustituido (2026-12-03) por la extensión de Chrome + PostgreSQL. Claude: `/vivienda analiza <clave>` y `/vivienda añade <url>` (`.claude/skills/vivienda/SKILL.md`).
 - v2: más webs (pisos.com, habitaclia, yaencontre, milanuncios, portales de bancos), inicio de sesión y varios usuarios.
 - App: Guía de calidad en lenguaje llano (`content/`), publicar en internet sin ficheros `privado: true`.

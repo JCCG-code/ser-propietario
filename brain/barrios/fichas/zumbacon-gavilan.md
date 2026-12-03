@@ -2,31 +2,30 @@
 title: Zumbacón-Gavilán
 tipo: barrio
 distrito: Levante
-puesto_piso: 24
-puesto_casa: 11
-nota_piso: 67.6
-nota_casa: 73.0
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 21
+puesto_casa: 13
+nota_piso: 70.3
+nota_casa: 75.7
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Zumbacón-Gavilán
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **67.6** (puesto 24 de 67) |
-| **Casa** (0–115) | **73.0** |
+| **Piso** (0–100) | **70.3** (puesto 21 de 67) |
+| **Casa** (0–115) | **75.7** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 60.7 | Año mediano 1961 · 687 viviendas en muestra · 36 % unifamiliar |
-| Precio | 20 % | 43.1 | 1954 €/m² · zona idealista: Valdeolleros - Zumbacón - Camping |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 60.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 83.3 | 25 min andando a Tendillas · 4.5 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 73.1 | ruido 72.5 · servicios 100.0 · verde 27.3 |
+| Construcción | 27 % | 60.7 | Año mediano 1961 · 687 viviendas en muestra · 36 % unifamiliar |
+| Precio | 21 % | 43.1 | 1954 €/m² · zona idealista: Valdeolleros - Zumbacón - Camping |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 83.3 | 25 min andando a Tendillas · 3.5 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 73.1 | ruido 72.5 · servicios 100.0 · verde 27.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

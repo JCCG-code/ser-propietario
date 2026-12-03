@@ -28,8 +28,7 @@ const explica: Record<Criterio, (f: Fila) => string> = {
   construccion: f => `La mitad de las viviendas son de ${f.anio_mediano} o anteriores. ${f.unifamiliar} % son casas.`,
   precio: f => `${num(f.eur_m2)} €/m² de media en la zona de idealista «${f.zona_idealista}».`,
   seguridad: f => f.seguridad < 100 ? 'Está en el mapa oficial de zonas desfavorecidas de la Junta de Andalucía.' : 'No está en el mapa oficial de zonas desfavorecidas.',
-  aparcamiento: f => f.aparcamiento >= 70 ? 'Muchos edificios modernos y casas: es fácil encontrar cochera.' : f.aparcamiento >= 40 ? 'Cochera posible, pero no en todas las viviendas.' : 'Zona antigua o del centro: la cochera es rara y cara.',
-  acceso: f => `${f.andar_min} min andando a las Tendillas y ${num(f.ronda_min, 1)} min en coche hasta la Ronda Oeste.`,
+  acceso: f => `${f.andar_min} min andando a las Tendillas y ${num(f.via_min, 1)} min en coche hasta la vía rápida más cercana (${f.via === 'autovía' ? 'autovía A-4 / A-45' : 'Ronda Oeste'}).`,
   vida: f => `Tranquilidad ${Math.round(f.ruido)}/100 · servicios cerca ${Math.round(f.servicios)}/100 · árboles y parques ${Math.round(f.verde)}/100.`
 }
 </script>
@@ -51,6 +50,16 @@ const explica: Record<Criterio, (f: Fila) => string> = {
           variant="link"
           color="neutral"
           class="px-0"
+        />
+      </template>
+      <template #links>
+        <UButton
+          :to="enlaceMaps(b.nombre)"
+          target="_blank"
+          label="Ver en Google Maps"
+          icon="i-lucide-map"
+          color="neutral"
+          variant="outline"
         />
       </template>
     </UPageHeader>

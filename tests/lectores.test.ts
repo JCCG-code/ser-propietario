@@ -56,12 +56,15 @@ describe.each(['idealista', 'fotocasa'])('%s', (web) => {
     expect(r.precio).toBeGreaterThan(10000)
   })
 
-  it.runIf(web === 'idealista')('lee de la ficha lo que el listado no trae: baños, cochera y extras', () => {
+  it.runIf(web === 'idealista')('lee de la ficha lo que el listado no trae: baños, cochera, extras y coordenadas', () => {
     const m = meta(`${web}-anuncio-vivo`)
-    const r = L[web]!.parseAnuncio!(pagina(`${web}-anuncio-vivo`), { status: m.status, urlFinal: m.urlFinal, id: anuncioId(m.url) }) as { banos: number, garaje: string, marcas: string[] }
+    const r = L[web]!.parseAnuncio!(pagina(`${web}-anuncio-vivo`), { status: m.status, urlFinal: m.urlFinal, id: anuncioId(m.url) }) as { banos: number, garaje: string, marcas: string[], lat: number, lon: number }
     expect(r.banos).toBe(2)
     expect(r.garaje).toBe('no')
     expect(r.marcas).toContain('+terraza')
+    // Centro del mapa de «Ubicación» (aproximada: idealista dibuja un círculo alrededor)
+    expect(r.lat).toBeCloseTo(37.897381, 5)
+    expect(r.lon).toBeCloseTo(-4.781523, 5)
   })
 
   it('reconoce un anuncio retirado', () => {

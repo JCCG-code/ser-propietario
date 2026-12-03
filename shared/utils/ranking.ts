@@ -13,7 +13,6 @@ export interface Barrio {
   construccion: number
   precio: number
   seguridad: number
-  aparcamiento: number
   acceso: number
   vida: number
   ruido: number
@@ -26,7 +25,8 @@ export interface Barrio {
   inund_t500: number
   suelo_rustico: number | null
   andar_min: number
-  ronda_min: number
+  via_min: number // minutos en coche a la vía rápida más cercana
+  via: string // cuál: «Ronda Oeste» o «autovía» (A-4 / A-45)
   anio_mediano: number
   pre1940: number
   p1940_59: number
@@ -37,7 +37,7 @@ export interface Barrio {
   viviendas: number
 }
 
-export type Criterio = 'construccion' | 'precio' | 'seguridad' | 'aparcamiento' | 'acceso' | 'vida'
+export type Criterio = 'construccion' | 'precio' | 'seguridad' | 'acceso' | 'vida'
 export type SubVida = 'ruido' | 'servicios' | 'verde'
 
 export interface Pesos {
@@ -69,8 +69,7 @@ export const CRITERIOS: { key: Criterio, label: string, ayuda: string, icon: str
   { key: 'construccion', label: 'Construcción', icon: 'i-lucide-brick-wall', ayuda: 'De qué época son los edificios del barrio (Catastro). Los recientes suelen estar mejor aislados y construidos.' },
   { key: 'precio', label: 'Precio', icon: 'i-lucide-euro', ayuda: 'Cuánto cuesta el metro cuadrado en la zona (idealista). Más barato = más nota.' },
   { key: 'seguridad', label: 'Seguridad', icon: 'i-lucide-shield', ayuda: 'Si el barrio está en el mapa oficial de zonas desfavorecidas de la Junta.' },
-  { key: 'aparcamiento', label: 'Aparcamiento / cochera', icon: 'i-lucide-car', ayuda: 'Probabilidad de tener cochera o aparcar fácil: edificios modernos y casas suman; el centro histórico resta.' },
-  { key: 'acceso', label: 'Acceso', icon: 'i-lucide-route', ayuda: 'Minutos andando a las Tendillas y en coche hasta la Ronda Oeste (túnel de los Omeyas).' },
+  { key: 'acceso', label: 'Acceso', icon: 'i-lucide-route', ayuda: 'Minutos andando a las Tendillas y en coche hasta la vía rápida más cercana: Ronda Oeste (túnel de los Omeyas) o autovía (A-4, A-45).' },
   { key: 'vida', label: 'Resto de vida', icon: 'i-lucide-trees', ayuda: 'Ruido (bares y avenidas cerca), servicios (súper, farmacia, centro de salud) y árboles.' }
 ]
 
@@ -90,7 +89,8 @@ function normaliza<K extends string>(w: Record<K, number>): Record<K, number> {
 }
 
 export function calcula(barrios: Barrio[], pesos: Pesos, modo: 'piso' | 'casa', base?: Pesos): Fila[] {
-  const wp = normaliza(pesos.principal)
+  // Solo los criterios actuales (pesos guardados antes de v5 pueden traer «aparcamiento», ya retirado)
+  const wp = normaliza(Object.fromEntries(CRITERIOS.map(c => [c.key, pesos.principal[c.key] ?? 0])) as Record<Criterio, number>)
   const wv = normaliza(pesos.vida_resto)
   const orig = barrios.filter(b => modo === 'piso' || b.nota_casa !== null)
   const puestoOrig = new Map((base ? calcula(barrios, base, modo) : []).map(f => [f.nombre, f.puesto]))

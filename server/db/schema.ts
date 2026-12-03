@@ -113,7 +113,8 @@ export const vivienda = pgTable('vivienda', {
   creada: ts('creada').notNull().defaultNow(),
   marca: text('marca'), // favorita | visitada | descartada
   nota: text('nota'),
-  principal: text('principal') // anuncio que da la cara (elegido por el usuario); null = el activo más barato
+  principal: text('principal'), // anuncio que da la cara (elegido por el usuario); null = el activo más barato
+  exterior: boolean('exterior') // terraza/azotea/patio/jardín según el usuario (mirando fotos); null = no lo ha mirado
 })
 
 // Anuncios que el usuario ha eliminado: no los ve, no se revisan ni se sugieren. Se sacan desde Ajustes.

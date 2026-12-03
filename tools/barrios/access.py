@@ -26,6 +26,10 @@ ent=json.load(open(f'{R}/entries.json',encoding='utf-8'))['elements']
 E=[]
 for e in sorted(ent,key=lambda e:e['lat']):
     if all(math.hypot(e['lat']-a,(e['lon']-o)*0.79)>0.004 for a,o in E): E.append((e['lat'],e['lon']))
+# Entradas a las autovías A-4 (Madrid-Sevilla) y A-45 (Málaga): consulta autovia.txt (v5, petición del usuario 2026-12-03)
+A=[]
+for e in sorted(json.load(open(f'{R}/autovia.json',encoding='utf-8'))['elements'],key=lambda e:e['lat']):
+    if all(math.hypot(e['lat']-a,(e['lon']-o)*0.79)>0.004 for a,o in A): A.append((e['lat'],e['lon']))
 TEND=(37.88475,-4.77944)
 names=list(places)
 def table(profile,srcs,dsts):
@@ -39,15 +43,20 @@ def table(profile,srcs,dsts):
 out={}
 for i in range(0,len(names),40):
     chunk=names[i:i+40]; src=[(places[n]['lat'],places[n]['lon']) for n in chunk]
-    f=table('foot',src,[TEND]); c=table('car',src,E)
+    f=table('foot',src,[TEND]); c=table('car',src,E+A)
     for k,n in enumerate(chunk):
         p=places[n]
         p['andar_tendillas_min']=round(f['durations'][k][0]/60) if f['durations'][k][0] is not None else None
         p['andar_tendillas_km']=round(f['distances'][k][0]/1000,2) if f['distances'][k][0] is not None else None
-        ds=[x for x in c['durations'][k] if x is not None]
+        ds=[x for x in c['durations'][k][:len(E)] if x is not None]
+        da=[x for x in c['durations'][k][len(E):] if x is not None]
         p['coche_ronda_min']=round(min(ds)/60,1) if ds else None
+        p['coche_autovia_min']=round(min(da)/60,1) if da else None
+        # Vía rápida = la más cercana de las dos (Ronda Oeste o autovía)
+        vs=[x for x in (p['coche_ronda_min'],p['coche_autovia_min']) if x is not None]
+        p['coche_via_rapida_min']=min(vs) if vs else None
     time.sleep(1)
-json.dump(dict(entradas_ronda=E,lugares=places),open(f'{OUT}/access.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
-print(len(E),'entradas');
+json.dump(dict(entradas_ronda=E,entradas_autovia=A,lugares=places),open(f'{OUT}/access.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+print(len(E),'entradas Ronda Oeste,',len(A),'entradas autovía');
 for n,p in sorted(places.items(),key=lambda x:(x[1]['tipo'],x[1]['andar_tendillas_min'] or 999)):
-    print(f"{p['tipo'][:6]} | {n[:40]:40} | {p['distrito'][:22]:22} | andar {p['andar_tendillas_min']} min {p['andar_tendillas_km']} km | ronda {p['coche_ronda_min']} min | {p['area_ha']} ha")
+    print(f"{p['tipo'][:6]} | {n[:40]:40} | {p['distrito'][:22]:22} | andar {p['andar_tendillas_min']} min {p['andar_tendillas_km']} km | ronda {p['coche_ronda_min']} min | autovía {p['coche_autovia_min']} min | {p['area_ha']} ha")

@@ -84,8 +84,19 @@ export const DESCARTA: Record<string, string> = {
 
 const miles = (n: number) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(n)
 
-export const tieneExterior = (a: Pick<AnuncioApp, 'exterior' | 'marcas' | 'categoria'>) =>
-  a.exterior === 1 || a.marcas.some(m => ['+terraza', '+patio', '+balcon', '+jardin'].includes(m)) || a.categoria === 'casa'
+// Exterior = espacio al aire libre propio para los gatos: terraza, azotea, patio o jardín. NO cuentan el balcón ni el
+// «exterior» de los portales (piso que da a la calle). Decisión del usuario 2026-12-03.
+// - El usuario lo ha marcado a mano mirando las fotos → manda lo suyo.
+// - El anuncio menciona terraza/azotea/patio/jardín → sí.
+// - Casa sin mención → «revisar» (casi todas lo tienen, pero lo confirma el usuario); piso sin mención → no.
+export type Exterior = 'si' | 'no' | 'revisar'
+export const MARCAS_EXTERIOR = ['+terraza', '+azotea', '+patio', '+jardin']
+export function exteriorDe(a: Pick<AnuncioApp, 'marcas' | 'categoria'>, manual?: boolean | null): Exterior {
+  if (manual != null) return manual ? 'si' : 'no'
+  if (a.marcas.some(m => MARCAS_EXTERIOR.includes(m))) return 'si'
+  return a.categoria === 'casa' ? 'revisar' : 'no'
+}
+export const tieneExterior = (a: Pick<AnuncioApp, 'marcas' | 'categoria'>, manual?: boolean | null) => exteriorDe(a, manual) === 'si'
 export const tieneGaraje = (a: Pick<AnuncioApp, 'garaje'>) => a.garaje === 'incluido' || a.garaje === 'mencionado'
 export const esAccesible = (a: Pick<AnuncioApp, 'ascensor' | 'planta' | 'categoria'>) =>
   a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa'
@@ -97,7 +108,7 @@ export interface Evaluacion {
   deshabilitada: boolean // coste con todo por encima de su máximo
 }
 
-export function evalua(a: AnuncioApp, aj: Ajustes): Evaluacion {
+export function evalua(a: AnuncioApp, aj: Ajustes, exteriorManual?: boolean | null): Evaluacion {
   const F = aj.filtros
   const P = aj.presupuesto
   const motivos = a.alarmas.filter(x => DESCARTA[x]).map(x => DESCARTA[x]!)
@@ -108,7 +119,8 @@ export function evalua(a: AnuncioApp, aj: Ajustes): Evaluacion {
   if (F.tipo !== 'ambos' && (F.tipo === 'casa') !== (a.categoria === 'casa')) motivos.push(`Fuera de tus filtros: ${F.tipo === 'casa' ? 'solo casas' : 'solo pisos'}`)
   if (F.m2_min && a.m2 != null && a.m2 < F.m2_min) motivos.push(`Fuera de tus filtros: menos de ${F.m2_min} m²`)
   if (F.banos_min > 1 && a.banos != null && a.banos < F.banos_min) motivos.push(`Fuera de tus filtros: menos de ${F.banos_min} baños`)
-  if (F.exterior && !tieneExterior(a)) motivos.push('Fuera de tus filtros: sin exterior')
+  // «Por revisar» no descarta: espera a que el usuario lo mire
+  if (F.exterior && exteriorDe(a, exteriorManual) === 'no') motivos.push('Fuera de tus filtros: sin terraza, azotea ni patio')
   if (F.ascensor_o_bajo && !esAccesible(a)) motivos.push('Fuera de tus filtros: sin ascensor ni bajo')
   if (F.garaje && !tieneGaraje(a)) motivos.push('Fuera de tus filtros: sin cochera')
   if (F.excluir_reformar && a.estado === 'reformar') motivos.push('Fuera de tus filtros: para reformar')
@@ -137,17 +149,20 @@ export const rango = (filas: Fila[]): Rango => {
 export interface Motor {
   pesos: Pesos
   presupuesto: Ajustes['presupuesto']
+  // Lo que el usuario exige en sus filtros no puntúa: todas las que quedan lo tienen (decisión del usuario 2026-12-03)
+  exige: { garaje: boolean, exterior: boolean }
   piso: Map<string, Fila>
   casa: Map<string, Fila>
   rPiso: Rango
   rCasa: Rango
 }
 
-export function creaMotor(barrios: Barrio[], pesos: Pesos, presupuesto: Ajustes['presupuesto']): Motor {
+export function creaMotor(barrios: Barrio[], pesos: Pesos, presupuesto: Ajustes['presupuesto'], filtros?: Pick<FiltrosEscaneo, 'garaje' | 'exterior'>): Motor {
   const fp = calcula(barrios, pesos, 'piso')
   const fc = calcula(barrios, pesos, 'casa')
   return {
     pesos, presupuesto,
+    exige: { garaje: !!filtros?.garaje, exterior: !!filtros?.exterior },
     piso: new Map(fp.map(f => [f.nombre, f])),
     casa: new Map(fc.map(f => [f.nombre, f])),
     rPiso: rango(fp),
@@ -166,7 +181,7 @@ export interface Notas {
 // La zona se reescala 0-100 dentro de su tipo (peor barrio 0, mejor 100): las notas de barrio van de ~50 a ~77
 // y, sin reescalar, el dinero (0-100) se comería a la zona y siempre ganaría lo barato de las afueras.
 // El dinero se mide contra el presupuesto DEL USUARIO.
-export function puntua(a: AnuncioApp, m: Motor): Notas {
+export function puntua(a: AnuncioApp, m: Motor, exteriorManual?: boolean | null): Notas {
   const p = m.pesos.vivienda
   const nombres = a.barrio ? [a.barrio] : a.barrios_posibles
   const usaCasa = a.categoria === 'casa' && nombres.some(n => m.casa.has(n))
@@ -176,8 +191,10 @@ export function puntua(a: AnuncioApp, m: Motor): Notas {
   const notaZona = posibles.length ? posibles.reduce((s, f) => s + f.nota, 0) / posibles.length : null
   const notaZonaRel = notaZona == null ? null : Math.max(0, Math.min(100, (100 * (notaZona - r.min)) / (r.max - r.min || 1)))
   const d = p.extras_detalle
-  const totalExtras = d.garaje + d.exterior + d.casa + d.accesible || 1
-  const notaExtras = 100 * ((tieneGaraje(a) ? d.garaje : 0) + (tieneExterior(a) ? d.exterior : 0) + (a.categoria === 'casa' ? d.casa : 0) + (esAccesible(a) ? d.accesible : 0)) / totalExtras
+  const wGaraje = m.exige.garaje ? 0 : d.garaje
+  const wExterior = m.exige.exterior ? 0 : d.exterior
+  const totalExtras = wGaraje + wExterior + d.casa + d.accesible || 1
+  const notaExtras = 100 * ((tieneGaraje(a) ? wGaraje : 0) + (tieneExterior(a, exteriorManual) ? wExterior : 0) + (a.categoria === 'casa' ? d.casa : 0) + (esAccesible(a) ? d.accesible : 0)) / totalExtras
   const nd = notaDinero(a.coste.total, m.presupuesto)
   const suma = p.zona + p.dinero + p.extras || 1
   // Sin barrio conocido, la zona cuenta como 50 (neutra)
@@ -187,7 +204,9 @@ export function puntua(a: AnuncioApp, m: Motor): Notas {
 
 export type Valorada = AnuncioApp & Evaluacion & Notas
 
-export const valora = (a: AnuncioApp, aj: Ajustes, m: Motor): Valorada => ({ ...a, ...evalua(a, aj), ...puntua(a, m) })
+// exteriorManual: lo que el usuario marcó a mano en la vivienda (null = no lo ha mirado)
+export const valora = (a: AnuncioApp, aj: Ajustes, m: Motor, exteriorManual?: boolean | null): Valorada =>
+  ({ ...a, ...evalua(a, aj, exteriorManual), ...puntua(a, m, exteriorManual) })
 
 // Respuesta de /api/viviendas: anuncios agrupados en las viviendas del usuario y cambios recientes
 export interface ViviendaApp {
@@ -195,6 +214,7 @@ export interface ViviendaApp {
   marca: 'favorita' | 'visitada' | 'descartada' | null
   nota: string | null
   principal: string | null // anuncio elegido por el usuario para dar la cara; null = el activo más barato
+  exterior: boolean | null // terraza/azotea/patio/jardín marcado a mano por el usuario; null = no lo ha mirado
   anuncios: AnuncioApp[]
 }
 

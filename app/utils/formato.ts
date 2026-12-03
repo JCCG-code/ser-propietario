@@ -19,3 +19,6 @@ export function cuando(iso: string | null | undefined) {
   if (dias < 7) return `hace ${dias} días`
   return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })
 }
+
+// Enlace a Google Maps buscando la zona por su nombre (siempre en Córdoba capital)
+export const enlaceMaps = (zona: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${zona}, Córdoba, España`)}`

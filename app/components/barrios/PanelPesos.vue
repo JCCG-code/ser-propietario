@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const { pesos, modo, personalizado, restablecer } = useBarrios()
+const { pesos, modo } = useBarrios()
 
-const total = computed(() => Object.values(pesos.value.principal).reduce((a, b) => a + b, 0) || 1)
+// Solo los criterios actuales (pesos guardados antes de v5 pueden traer «aparcamiento», ya retirado)
+const total = computed(() => CRITERIOS.reduce((a, c) => a + (pesos.value.principal[c.key] ?? 0), 0) || 1)
 const pct = (k: Criterio) => Math.round(100 * pesos.value.principal[k] / total.value)
 
 function setPrincipal(k: Criterio, v: number | number[] | undefined) {
@@ -34,22 +35,11 @@ const modos = [
     </p>
 
     <div class="space-y-1">
-      <div class="flex items-center justify-between">
-        <h2 class="font-semibold text-highlighted">
-          ¿Qué te importa más?
-        </h2>
-        <UButton
-          v-if="personalizado"
-          label="Restablecer"
-          icon="i-lucide-rotate-ccw"
-          size="xs"
-          color="neutral"
-          variant="ghost"
-          @click="restablecer"
-        />
-      </div>
+      <h2 class="font-semibold text-highlighted">
+        ¿Qué te importa más?
+      </h2>
       <p class="text-sm text-muted">
-        Mueve las barras. El ranking se recalcula al momento y se guarda en este navegador.
+        Mueve las barras. El ranking se recalcula al momento y se guarda en tus ajustes.
       </p>
     </div>
 

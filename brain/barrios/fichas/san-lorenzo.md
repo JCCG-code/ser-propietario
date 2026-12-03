@@ -2,31 +2,30 @@
 title: San Lorenzo
 tipo: barrio
 distrito: Centro
-puesto_piso: 41
-puesto_casa: 22
-nota_piso: 63.8
-nota_casa: 66.2
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 13
+puesto_casa: 15
+nota_piso: 72.7
+nota_casa: 75.1
+generado: 2026-12-03
+pesos: v5
 ---
 
 # San Lorenzo
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **63.8** (puesto 41 de 67) |
-| **Casa** (0–115) | **66.2** |
+| **Piso** (0–100) | **72.7** (puesto 13 de 67) |
+| **Casa** (0–115) | **75.1** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 64.0 | Año mediano 1980 · 2102 viviendas en muestra · 16 % unifamiliar |
-| Precio | 20 % | 37.4 | 2039 €/m² · zona idealista: Casco Histórico - Ollerías - Marrubial |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 28.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 90.3 | 19 min andando a Tendillas · 5.6 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 75.2 | ruido 75.0 · servicios 100.0 · verde 32.3 |
+| Construcción | 27 % | 64.0 | Año mediano 1980 · 2102 viviendas en muestra · 16 % unifamiliar |
+| Precio | 21 % | 37.4 | 2039 €/m² · zona idealista: Casco Histórico - Ollerías - Marrubial |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 93.3 | 19 min andando a Tendillas · 3.0 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 75.2 | ruido 75.0 · servicios 100.0 · verde 32.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

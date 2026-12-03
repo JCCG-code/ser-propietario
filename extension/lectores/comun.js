@@ -26,7 +26,8 @@ globalThis.__comun = {
     reformar: /para\s+reformar|a\s+reformar|necesita\s+reforma|para\s+actualizar|a\s+actualizar/i,
     reformado: /reformad[oa]|reforma\s+integral\s+(reciente|realizada)|a\s+estrenar/i,
     patio: /\bpatio\b/i,
-    terraza: /terraza|azotea\s+privad/i,
+    terraza: /terraza/i,
+    azotea: /azotea(?![^.]{0,30}comunitari)/i, // la comunitaria no es espacio propio
     balcon: /balc[óo]n/i,
     garaje: /cochera|garaje|plaza\s+de\s+aparcamiento|parking/i,
     jardin: /jard[íi]n\s+privad|parcela\s+de\s+\d/i,

@@ -81,16 +81,30 @@ globalThis.__lectores.idealista = {
     return { items: p.items, total: p.total, totalPaginas, fin: (p.total && vistos.size >= p.total) || (totalPaginas && n >= totalPaginas), memo: { vistos: [...vistos] } }
   },
 
-  // Datos de la ficha que el listado no trae: baños (y cochera y extras, más fiables que las líneas de descripción del listado).
-  detalles(d) {
+  // Coordenadas de la ficha: el mapa estático de «Ubicación» lleva center=lat,lon. Con la dirección oculta, idealista
+  // dibuja un círculo (path) de ~240 m alrededor de ese punto: es aproximada, pero basta para saber el barrio.
+  coordenadas(html) {
+    const m = html.match(/maps\/api\/staticmap\?[^"'\s]*?center=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/)
+    if (!m) return {}
+    const lat = Number(m[1])
+    const lon = Number(m[2])
+    // Fuera del entorno de Córdoba no se fía (sería el mapa de otra cosa)
+    if (!(lat > 37.6 && lat < 38.1 && lon > -5.1 && lon < -4.5)) return {}
+    return { lat, lon }
+  },
+
+  // Datos de la ficha que el listado no trae: baños y coordenadas (y cochera y extras, más fiables que las líneas de
+  // descripción del listado).
+  detalles(d, html) {
     const C = globalThis.__comun
+    const coords = this.coordenadas(html)
     const caract = [...d.querySelectorAll('.details-property li, .details-property-feature-one li, .details-property-feature-two li')].map(li => C.texto(li))
-    if (!caract.length) return {}
+    if (!caract.length) return coords
     const todo = caract.join(' · ')
     const banos = Number(todo.match(/(\d+)\s*baños?\b/i)?.[1]) || null
     const garaje = /plaza de garaje incluida/i.test(todo) ? 'incluido' : /plaza de garaje/i.test(todo) ? 'opcional' : 'no'
     const marcas = C.marcas(todo).filter(m => m.startsWith('+') && !['+reformar', '+reformado', '+garaje'].includes(m))
-    return { banos, garaje, marcas }
+    return { banos, garaje, marcas, ...coords }
   },
 
   parseAnuncio(html, { status, urlFinal, id }) {
@@ -103,7 +117,7 @@ globalThis.__lectores.idealista = {
       return { estado: 'retirado', motivo: 'La web dice que el anuncio ya no está' }
     }
     if (urlFinal && id && !urlFinal.includes(`/inmueble/${id}`)) return { estado: 'retirado', motivo: 'El anuncio redirige a otra página' }
-    if (precio) return { estado: 'vivo', precio, ...this.detalles(d) }
+    if (precio) return { estado: 'vivo', precio, ...this.detalles(d, html) }
     if (C.esCaptcha(html)) return { estado: 'desconocido', captcha: true, motivo: 'captcha' }
     return { estado: 'desconocido', motivo: 'Página no reconocida' }
   },

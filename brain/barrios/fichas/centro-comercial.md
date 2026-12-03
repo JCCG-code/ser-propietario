@@ -2,31 +2,30 @@
 title: Centro Comercial
 tipo: barrio
 distrito: Centro
-puesto_piso: 63
+puesto_piso: 52
 puesto_casa: null
-nota_piso: 54.9
+nota_piso: 64.1
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Centro Comercial
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **54.9** (puesto 63 de 67) |
+| **Piso** (0–100) | **64.1** (puesto 52 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 59.2 | Año mediano 1977 · 5148 viviendas en muestra · 1 % unifamiliar |
-| Precio | 20 % | 0 | 2604 €/m² · zona idealista: Centro |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 24.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100.0 | 9 min andando a Tendillas · 4.2 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 64.8 | ruido 25 · servicios 100.0 · verde 92.5 |
+| Construcción | 27 % | 59.2 | Año mediano 1977 · 5148 viviendas en muestra · 1 % unifamiliar |
+| Precio | 21 % | 0 | 2604 €/m² · zona idealista: Centro |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 9 min andando a Tendillas · 4.2 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 64.8 | ruido 25 · servicios 100.0 · verde 92.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

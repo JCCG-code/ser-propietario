@@ -2,31 +2,30 @@
 title: Catedral
 tipo: barrio
 distrito: Centro
-puesto_piso: 52
-puesto_casa: 25
-nota_piso: 59.9
-nota_casa: 64.7
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 30
+puesto_casa: 18
+nota_piso: 68.8
+nota_casa: 73.6
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Catedral
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **59.9** (puesto 52 de 67) |
-| **Casa** (0–115) | **64.7** |
+| **Piso** (0–100) | **68.8** (puesto 30 de 67) |
+| **Casa** (0–115) | **73.6** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 55.0 | Año mediano 1970 · 1065 viviendas en muestra · 32 % unifamiliar |
-| Precio | 20 % | 20.3 | 2296 €/m² · zona idealista: Judería - San Basilio |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 27.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100.0 | 10 min andando a Tendillas · 4.9 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 79.2 | ruido 75.0 · servicios 100.0 · verde 52.2 |
+| Construcción | 27 % | 55.0 | Año mediano 1970 · 1065 viviendas en muestra · 32 % unifamiliar |
+| Precio | 21 % | 20.3 | 2296 €/m² · zona idealista: Judería - San Basilio |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 10 min andando a Tendillas · 4.9 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 79.2 | ruido 75.0 · servicios 100.0 · verde 52.2 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

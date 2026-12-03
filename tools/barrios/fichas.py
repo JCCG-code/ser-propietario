@@ -2,6 +2,9 @@
 import json, sys, re, unicodedata, os
 D, OUT = sys.argv[1], sys.argv[2]
 rows=json.load(open(f'{D}/ranking.json',encoding='utf-8'))
+PW=json.load(open(f'{D}/pesos.json',encoding='utf-8'))
+_S=sum(PW['principal'].values()) or 1
+PC={k:f"{round(100*v/_S)} %" for k,v in PW['principal'].items()}  # peso efectivo (normalizado)
 os.makedirs(OUT,exist_ok=True)
 def slug(s): return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 ERA=[('pre1940','< 1940',.5),('p1940_59','1940–1959',.4),('p1960_79','1960–1979',.45),('p1980_2005','1980–2005',.75),('post2006','≥ 2006',1)]
@@ -15,8 +18,8 @@ puesto_piso: {r['puesto_piso']}
 puesto_casa: {r.get('puesto_casa','null')}
 nota_piso: {r['nota_piso']}
 nota_casa: {r['nota_casa'] if r['nota_casa'] is not None else 'null'}
-generado: 2026-12-02
-pesos: v3
+generado: {PW['fecha']}
+pesos: v{PW['version']}
 ---
 
 # {r['nombre']}
@@ -30,12 +33,11 @@ pesos: v3
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | {r['construccion']} | Año mediano {r['anio_mediano']} · {r['viviendas']} viviendas en muestra · {r['unifamiliar']} % unifamiliar |
-| Precio | 20 % | {r['precio']} | {r['eur_m2']} €/m² · zona idealista: {r['zona_idealista']} |
-| Seguridad | 15 % | {r['seguridad']} | {'Zona desfavorecida (mapa ERACIS)' if r['seguridad']<100 else 'No figura en el mapa de zonas desfavorecidas'} |
-| Aparcamiento / cochera | 15 % | {r['aparcamiento']} | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | {r['acceso']} | {r['andar_min']} min andando a Tendillas · {r['ronda_min']} min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | {r['vida']} | ruido {r['ruido']} · servicios {r['servicios']} · verde {r['verde']} |
+| Construcción | {PC['construccion']} | {r['construccion']} | Año mediano {r['anio_mediano']} · {r['viviendas']} viviendas en muestra · {r['unifamiliar']} % unifamiliar |
+| Precio | {PC['precio']} | {r['precio']} | {r['eur_m2']} €/m² · zona idealista: {r['zona_idealista']} |
+| Seguridad | {PC['seguridad']} | {r['seguridad']} | {'Zona desfavorecida (mapa ERACIS)' if r['seguridad']<100 else 'No figura en el mapa de zonas desfavorecidas'} |
+| Acceso | {PC['acceso']} | {r['acceso']} | {r['andar_min']} min andando a Tendillas · {r['via_min']} min en coche a la vía rápida más cercana ({r['via']}) |
+| Resto de vida | {PC['vida']} | {r['vida']} | ruido {r['ruido']} · servicios {r['servicios']} · verde {r['verde']} |
 | **Riesgo (resta)** | hasta −40 | **−{r['penalizacion']}** | Inundable (SNCZI): {r['inund_t100']} % viviendas en T100 · {r['inund_t500']} % en T500 → riesgo {r['riesgo_inundable']}/100 · Suelo rústico (Catastro): {r['suelo_rustico']} % → riesgo {r['riesgo_suelo_rustico']}/100 |
 
 ## Épocas de construcción (% de viviendas)

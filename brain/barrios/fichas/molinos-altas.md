@@ -2,31 +2,30 @@
 title: Molinos Altas
 tipo: barrio
 distrito: Centro
-puesto_piso: 51
+puesto_piso: 28
 puesto_casa: null
-nota_piso: 60.2
+nota_piso: 69.5
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Molinos Altas
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **60.2** (puesto 51 de 67) |
+| **Piso** (0–100) | **69.5** (puesto 28 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 62.9 | Año mediano 1980 · 789 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 10.7 | 2439 €/m² · zona idealista: El Vial - Ronda de Tejares |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 25.8 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100.0 | 11 min andando a Tendillas · 4.8 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 84.4 | ruido 75.0 · servicios 100.0 · verde 78.2 |
+| Construcción | 27 % | 62.9 | Año mediano 1980 · 789 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 10.7 | 2439 €/m² · zona idealista: El Vial - Ronda de Tejares |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 11 min andando a Tendillas · 4.8 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 84.4 | ruido 75.0 · servicios 100.0 · verde 78.2 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

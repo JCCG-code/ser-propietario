@@ -2,31 +2,30 @@
 title: Huerta del Rey de Vallellano
 tipo: barrio
 distrito: Centro
-puesto_piso: 58
+puesto_piso: 42
 puesto_casa: null
-nota_piso: 56.0
+nota_piso: 66.3
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Huerta del Rey de Vallellano
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **56.0** (puesto 58 de 67) |
+| **Piso** (0–100) | **66.3** (puesto 42 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 48.0 | Año mediano 1967 · 1175 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 20.3 | 2296 €/m² · zona idealista: Judería - San Basilio |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 17.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 100.0 | 13 min andando a Tendillas · 4.3 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 73.6 | ruido 57.5 · servicios 100.0 · verde 63.8 |
+| Construcción | 27 % | 48.0 | Año mediano 1967 · 1175 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 20.3 | 2296 €/m² · zona idealista: Judería - San Basilio |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 13 min andando a Tendillas · 4.3 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 73.6 | ruido 57.5 · servicios 100.0 · verde 63.8 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

@@ -57,7 +57,7 @@ export function ajustesDe(u: FilaUsuario): Ajustes {
 }
 
 export function motorDe(aj: Ajustes): Motor {
-  return creaMotor(ranking as unknown as Barrio[], aj.pesos ?? pesosDeSerie(), aj.presupuesto)
+  return creaMotor(ranking as unknown as Barrio[], aj.pesos ?? pesosDeSerie(), aj.presupuesto, aj.filtros)
 }
 
 export async function actualizaUsuario(id: number, cambios: Partial<typeof tablas.usuario.$inferInsert>) {

@@ -2,31 +2,30 @@
 title: Arruzafilla
 tipo: barrio
 distrito: Norte Centro
-puesto_piso: 21
+puesto_piso: 39
 puesto_casa: null
-nota_piso: 67.7
+nota_piso: 67.6
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Arruzafilla
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **67.7** (puesto 21 de 67) |
+| **Piso** (0–100) | **67.6** (puesto 39 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 86.0 | Año mediano 2002 · 3053 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 20.3 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 70.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 68.3 | 34 min andando a Tendillas · 1.6 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 64.0 | ruido 85.0 · servicios 63.5 · verde 17.5 |
+| Construcción | 27 % | 86.0 | Año mediano 2002 · 3053 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 20.3 | 2295 €/m² · zona idealista: Noreña - Figueroa (distrito) |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 68.3 | 34 min andando a Tendillas · 1.6 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 64.0 | ruido 85.0 · servicios 63.5 · verde 17.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

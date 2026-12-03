@@ -1,0 +1,1 @@
+[out:json][timeout:120];way["ref"~"^A-45?($|;)"]["highway"="motorway"](37.76,-4.98,37.98,-4.62)->.m;node(w.m)->.mn;way(bn.mn)["highway"="motorway_link"]->.l;node(w.l)->.ln;way(bn.ln)["highway"~"^(trunk|primary|secondary|tertiary|residential|unclassified|service)$"]->.x;node(w.x)->.xn;node.ln.xn;out;

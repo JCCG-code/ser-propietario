@@ -2,31 +2,30 @@
 title: El Higuerón
 tipo: pedania/urbanizacion
 distrito: —
-puesto_piso: 56
-puesto_casa: 23
-nota_piso: 59.6
-nota_casa: 66.2
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 64
+puesto_casa: 28
+nota_piso: 55.1
+nota_casa: 61.7
+generado: 2026-12-03
+pesos: v5
 ---
 
 # El Higuerón
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **59.6** (puesto 56 de 67) |
-| **Casa** (0–115) | **66.2** |
+| **Piso** (0–100) | **55.1** (puesto 64 de 67) |
+| **Casa** (0–115) | **61.7** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 70.6 | Año mediano 1995 · 339 viviendas en muestra · 44 % unifamiliar |
-| Precio | 20 % | 95.7 | 1165 €/m² · zona idealista: El Higuerón |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 80.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 36.0 | 111 min andando a Tendillas · 7.8 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 55.4 | ruido 100 · servicios 29.7 · verde 0.0 |
+| Construcción | 27 % | 70.6 | Año mediano 1995 · 339 viviendas en muestra · 44 % unifamiliar |
+| Precio | 21 % | 95.7 | 1165 €/m² · zona idealista: El Higuerón |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 36.0 | 111 min andando a Tendillas · 7.8 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 55.4 | ruido 100 · servicios 29.7 · verde 0.0 |
 | **Riesgo (resta)** | hasta −40 | **−15.2** | Inundable (SNCZI): 7.1 % viviendas en T100 · 7.6 % en T500 → riesgo 9.4/100 · Suelo rústico (Catastro): 22.1 % → riesgo 66.3/100 |
 
 ## Épocas de construcción (% de viviendas)

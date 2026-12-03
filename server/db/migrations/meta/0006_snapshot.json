@@ -1,0 +1,1091 @@
+{
+  "id": "13d2515c-6b73-412f-93d2-9a7e16882be5",
+  "prevId": "af7331a3-2217-4486-b785-774d4acfee1c",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.analisis": {
+      "name": "analisis",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anuncio_clave": {
+          "name": "anuncio_clave",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha": {
+          "name": "fecha",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "datos": {
+          "name": "datos",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "analisis_usuario_id_usuario_id_fk": {
+          "name": "analisis_usuario_id_usuario_id_fk",
+          "tableFrom": "analisis",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "analisis_anuncio_clave_anuncio_clave_fk": {
+          "name": "analisis_anuncio_clave_anuncio_clave_fk",
+          "tableFrom": "analisis",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "anuncio_clave"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "analisis_usuario_anuncio": {
+          "name": "analisis_usuario_anuncio",
+          "nullsNotDistinct": false,
+          "columns": [
+            "usuario_id",
+            "anuncio_clave"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.anuncio": {
+      "name": "anuncio",
+      "schema": "",
+      "columns": {
+        "clave": {
+          "name": "clave",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "fuente": {
+          "name": "fuente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id_portal": {
+          "name": "id_portal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "img": {
+          "name": "img",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "obra_nueva": {
+          "name": "obra_nueva",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "regimen": {
+          "name": "regimen",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "zona_portal": {
+          "name": "zona_portal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "calle": {
+          "name": "calle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lat": {
+          "name": "lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lon": {
+          "name": "lon",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "barrio": {
+          "name": "barrio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "barrios_posibles": {
+          "name": "barrios_posibles",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "barrio_metodo": {
+          "name": "barrio_metodo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "precio": {
+          "name": "precio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "precio_mas_iva": {
+          "name": "precio_mas_iva",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "m2": {
+          "name": "m2",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hab": {
+          "name": "hab",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hab_opciones": {
+          "name": "hab_opciones",
+          "type": "integer[]",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banos": {
+          "name": "banos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "planta": {
+          "name": "planta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exterior": {
+          "name": "exterior",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ascensor": {
+          "name": "ascensor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "garaje": {
+          "name": "garaje",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "conservacion": {
+          "name": "conservacion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marcas": {
+          "name": "marcas",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "alarmas": {
+          "name": "alarmas",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "compra": {
+          "name": "compra",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "impuestos": {
+          "name": "impuestos",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reforma_estimada": {
+          "name": "reforma_estimada",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "promocion": {
+          "name": "promocion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unidad": {
+          "name": "unidad",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "plano": {
+          "name": "plano",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anunciante": {
+          "name": "anunciante",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "imgs": {
+          "name": "imgs",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "huellas": {
+          "name": "huellas",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'activo'"
+        },
+        "primera_vez": {
+          "name": "primera_vez",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "ultima_vez": {
+          "name": "ultima_vez",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "retirado_desde": {
+          "name": "retirado_desde",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ultima_revision": {
+          "name": "ultima_revision",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "dudas": {
+          "name": "dudas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "anuncio_fuente_idx": {
+          "name": "anuncio_fuente_idx",
+          "columns": [
+            {
+              "expression": "fuente",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cambio": {
+      "name": "cambio",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "anuncio_clave": {
+          "name": "anuncio_clave",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "escaneo_id": {
+          "name": "escaneo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha": {
+          "name": "fecha",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "antes": {
+          "name": "antes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "despues": {
+          "name": "despues",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "cambio_anuncio_idx": {
+          "name": "cambio_anuncio_idx",
+          "columns": [
+            {
+              "expression": "anuncio_clave",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "cambio_fecha_idx": {
+          "name": "cambio_fecha_idx",
+          "columns": [
+            {
+              "expression": "fecha",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cambio_anuncio_clave_anuncio_clave_fk": {
+          "name": "cambio_anuncio_clave_anuncio_clave_fk",
+          "tableFrom": "cambio",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "anuncio_clave"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "cambio_escaneo_id_escaneo_id_fk": {
+          "name": "cambio_escaneo_id_escaneo_id_fk",
+          "tableFrom": "cambio",
+          "tableTo": "escaneo",
+          "columnsFrom": [
+            "escaneo_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.duplicado": {
+      "name": "duplicado",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "a": {
+          "name": "a",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "b": {
+          "name": "b",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'misma'"
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pendiente'"
+        },
+        "creado": {
+          "name": "creado",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "duplicado_usuario_id_usuario_id_fk": {
+          "name": "duplicado_usuario_id_usuario_id_fk",
+          "tableFrom": "duplicado",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "duplicado_a_anuncio_clave_fk": {
+          "name": "duplicado_a_anuncio_clave_fk",
+          "tableFrom": "duplicado",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "a"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "duplicado_b_anuncio_clave_fk": {
+          "name": "duplicado_b_anuncio_clave_fk",
+          "tableFrom": "duplicado",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "b"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "duplicado_par": {
+          "name": "duplicado_par",
+          "nullsNotDistinct": false,
+          "columns": [
+            "usuario_id",
+            "a",
+            "b"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.escaneo": {
+      "name": "escaneo",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tanda": {
+          "name": "tanda",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fuente": {
+          "name": "fuente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'en_curso'"
+        },
+        "inicio": {
+          "name": "inicio",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fin": {
+          "name": "fin",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latido": {
+          "name": "latido",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "progreso": {
+          "name": "progreso",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_portal": {
+          "name": "total_portal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paginas": {
+          "name": "paginas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "leidos": {
+          "name": "leidos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completo": {
+          "name": "completo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "errores": {
+          "name": "errores",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "resumen": {
+          "name": "resumen",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "escaneo_tanda_idx": {
+          "name": "escaneo_tanda_idx",
+          "columns": [
+            {
+              "expression": "tanda",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "escaneo_usuario_id_usuario_id_fk": {
+          "name": "escaneo_usuario_id_usuario_id_fk",
+          "tableFrom": "escaneo",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.lista_negra": {
+      "name": "lista_negra",
+      "schema": "",
+      "columns": {
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anuncio_clave": {
+          "name": "anuncio_clave",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha": {
+          "name": "fecha",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "lista_negra_usuario_id_usuario_id_fk": {
+          "name": "lista_negra_usuario_id_usuario_id_fk",
+          "tableFrom": "lista_negra",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "lista_negra_anuncio_clave_anuncio_clave_fk": {
+          "name": "lista_negra_anuncio_clave_anuncio_clave_fk",
+          "tableFrom": "lista_negra",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "anuncio_clave"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "lista_negra_usuario_id_anuncio_clave_pk": {
+          "name": "lista_negra_usuario_id_anuncio_clave_pk",
+          "columns": [
+            "usuario_id",
+            "anuncio_clave"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.usuario": {
+      "name": "usuario",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creado": {
+          "name": "creado",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "presupuesto_ideal": {
+          "name": "presupuesto_ideal",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presupuesto_objetivo": {
+          "name": "presupuesto_objetivo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "presupuesto_maximo": {
+          "name": "presupuesto_maximo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reforma_tope_m2": {
+          "name": "reforma_tope_m2",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "webs": {
+          "name": "webs",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "filtros": {
+          "name": "filtros",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pesos": {
+          "name": "pesos",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vivienda": {
+      "name": "vivienda",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creada": {
+          "name": "creada",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "marca": {
+          "name": "marca",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nota": {
+          "name": "nota",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "principal": {
+          "name": "principal",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "exterior": {
+          "name": "exterior",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "vivienda_usuario_id_usuario_id_fk": {
+          "name": "vivienda_usuario_id_usuario_id_fk",
+          "tableFrom": "vivienda",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.vivienda_anuncio": {
+      "name": "vivienda_anuncio",
+      "schema": "",
+      "columns": {
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "anuncio_clave": {
+          "name": "anuncio_clave",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vivienda_id": {
+          "name": "vivienda_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "vivienda_anuncio_viv_idx": {
+          "name": "vivienda_anuncio_viv_idx",
+          "columns": [
+            {
+              "expression": "vivienda_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "vivienda_anuncio_usuario_id_usuario_id_fk": {
+          "name": "vivienda_anuncio_usuario_id_usuario_id_fk",
+          "tableFrom": "vivienda_anuncio",
+          "tableTo": "usuario",
+          "columnsFrom": [
+            "usuario_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "vivienda_anuncio_anuncio_clave_anuncio_clave_fk": {
+          "name": "vivienda_anuncio_anuncio_clave_anuncio_clave_fk",
+          "tableFrom": "vivienda_anuncio",
+          "tableTo": "anuncio",
+          "columnsFrom": [
+            "anuncio_clave"
+          ],
+          "columnsTo": [
+            "clave"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "vivienda_anuncio_vivienda_id_vivienda_id_fk": {
+          "name": "vivienda_anuncio_vivienda_id_vivienda_id_fk",
+          "tableFrom": "vivienda_anuncio",
+          "tableTo": "vivienda",
+          "columnsFrom": [
+            "vivienda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "vivienda_anuncio_usuario_id_anuncio_clave_pk": {
+          "name": "vivienda_anuncio_usuario_id_anuncio_clave_pk",
+          "columns": [
+            "usuario_id",
+            "anuncio_clave"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

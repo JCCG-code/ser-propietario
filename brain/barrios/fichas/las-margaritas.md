@@ -2,31 +2,30 @@
 title: Las Margaritas
 tipo: barrio
 distrito: Norte Centro
-puesto_piso: 7
-puesto_casa: 15
-nota_piso: 69.7
-nota_casa: 71.3
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 11
+puesto_casa: 14
+nota_piso: 73.5
+nota_casa: 75.1
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Las Margaritas
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **69.7** (puesto 7 de 67) |
-| **Casa** (0–115) | **71.3** |
+| **Piso** (0–100) | **73.5** (puesto 11 de 67) |
+| **Casa** (0–115) | **75.1** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 66.2 | Año mediano 1980 · 3259 viviendas en muestra · 11 % unifamiliar |
-| Precio | 20 % | 40.6 | 1991 €/m² · zona idealista: Huerta de la Reina |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 57.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 88.3 | 22 min andando a Tendillas · 2.4 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 81.6 | ruido 75.0 · servicios 100.0 · verde 64.5 |
+| Construcción | 27 % | 66.2 | Año mediano 1980 · 3259 viviendas en muestra · 11 % unifamiliar |
+| Precio | 21 % | 40.6 | 1991 €/m² · zona idealista: Huerta de la Reina |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 88.3 | 22 min andando a Tendillas · 2.4 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 81.6 | ruido 75.0 · servicios 100.0 · verde 64.5 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

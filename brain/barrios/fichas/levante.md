@@ -2,31 +2,30 @@
 title: Levante
 tipo: barrio
 distrito: Levante
-puesto_piso: 55
+puesto_piso: 51
 puesto_casa: null
-nota_piso: 59.7
+nota_piso: 64.5
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Levante
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **59.7** (puesto 55 de 67) |
+| **Piso** (0–100) | **64.5** (puesto 51 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 52.8 | Año mediano 1976 · 2730 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 48.3 | 1875 €/m² · zona idealista: Levante |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 40.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 58.0 | 36 min andando a Tendillas · 6.4 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 71.0 | ruido 75.0 · servicios 100.0 · verde 11.1 |
+| Construcción | 27 % | 52.8 | Año mediano 1976 · 2730 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 48.3 | 1875 €/m² · zona idealista: Levante |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 65.0 | 36 min andando a Tendillas · 3.1 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 71.0 | ruido 75.0 · servicios 100.0 · verde 11.1 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

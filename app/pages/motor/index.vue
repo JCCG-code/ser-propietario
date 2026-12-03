@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Motor' })
-const { version, fecha } = useBarrios()
+const { version, fecha, personalizado, restablecer } = useBarrios()
 </script>
 
 <template>
@@ -10,6 +10,16 @@ const { version, fecha } = useBarrios()
       description="Nota de cada zona. Al cambiar los pesos se recalculan todas las viviendas."
     >
       <template #links>
+        <UTooltip :text="personalizado ? 'Vuelve a los pesos de serie (todas las barras)' : 'Ya tienes los valores por defecto'">
+          <UButton
+            label="Valores por defecto"
+            icon="i-lucide-rotate-ccw"
+            color="neutral"
+            variant="outline"
+            :disabled="!personalizado"
+            @click="restablecer"
+          />
+        </UTooltip>
         <UBadge
           :label="`Datos v${version} · ${fecha}`"
           color="neutral"

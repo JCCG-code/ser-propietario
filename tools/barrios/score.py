@@ -16,6 +16,8 @@ def compra(P,m2=75):
 # Pesos configurables (la app puede cambiarlos y recalcular con los subíndices guardados)
 W=json.load(open(f'{D}/pesos.json',encoding='utf-8'))
 WP,WV,BON=W['principal'],W['vida_resto'],W['bonus_casa_max']
+_S=sum(WP.values()) or 1
+WP={k:v/_S for k,v in WP.items()}  # normalizados, como shared/utils/ranking.ts
 PEN=W.get('penalizaciones',{})
 RS=json.load(open(f'{D}/riesgo_stats.json',encoding='utf-8')) if os.path.exists(f'{D}/riesgo_stats.json') else {}
 rows=[]
@@ -30,10 +32,9 @@ for n,c in ca.items():
     verde=min(70,70*m['parques_500']/60)+min(30,30*m['arboles_400']/200)
     serv=min(40,5*m['super_800'])+min(30,5*m['farm_800'])+lin(m['d_salud'],500,1500)*.3
     seg=30 if n in ERACIS else 100
-    apar=cl(30+0.4*(c['p1980_2005']+c['post2006'])+0.4*c['unifamiliar'])*(0.5 if a['distrito']=='Distrito Centro' else 1)
     vida=WV['ruido']*ruido+WV['servicios']*serv+WV['verde']*verde
-    acceso=W['acceso']['andar_tendillas']*lin(a['andar_tendillas_min'],15,45)+W['acceso']['coche_ronda']*lin(a['coche_ronda_min'],5,15)
-    sub=dict(construccion=constr,precio=precio,seguridad=seg,aparcamiento=apar,acceso=acceso,vida=vida)
+    acceso=W['acceso']['andar_tendillas']*lin(a['andar_tendillas_min'],15,45)+W['acceso']['coche_via_rapida']*lin(a['coche_via_rapida_min'],5,15)
+    sub=dict(construccion=constr,precio=precio,seguridad=seg,acceso=acceso,vida=vida)
     rs=RS.get(n,{})
     q10,q100,q500=(rs.get('inund_q10') or 0),(rs.get('inund_q100') or 0),(rs.get('inund_q500') or 0)
     r_inund=cl(2*q10+(q100-q10)+0.5*(q500-q100)); r_legal=cl(3*(rs.get('suelo_rustico') or 0))
@@ -43,7 +44,7 @@ for n,c in ca.items():
     rows.append(dict(nombre=n,tipo=a['tipo'],distrito=a['distrito'].replace('Distrito ',''),zona_idealista=z,eur_m2=P,coste_75m2=compra(P),
         nota_piso=round(piso,1),nota_casa=round(casa,1) if casa else None,
         **{k:round(v,1) for k,v in sub.items()},riesgo_inundable=round(r_inund,1),riesgo_suelo_rustico=round(r_legal,1),penalizacion=round(pen,1),inund_t100=q100,inund_t500=q500,suelo_rustico=rs.get('suelo_rustico'),ruido=round(ruido,1),servicios=round(serv,1),verde=round(verde,1),
-        andar_min=a['andar_tendillas_min'],ronda_min=a['coche_ronda_min'],**{k:c[k] for k in ['anio_mediano','pre1940','p1940_59','p1960_79','p1980_2005','post2006','unifamiliar','viviendas']}))
+        andar_min=a['andar_tendillas_min'],via_min=a['coche_via_rapida_min'],via='Ronda Oeste' if a['coche_ronda_min'] is not None and a['coche_ronda_min']<=(a['coche_autovia_min'] if a['coche_autovia_min'] is not None else 999) else 'autovía',**{k:c[k] for k in ['anio_mediano','pre1940','p1940_59','p1960_79','p1980_2005','post2006','unifamiliar','viviendas']}))
 rows.sort(key=lambda r:-r['nota_piso'])
 for i,r in enumerate(rows,1): r['puesto_piso']=i
 for i,r in enumerate(sorted([r for r in rows if r['nota_casa'] is not None],key=lambda r:-r['nota_casa']),1): r['puesto_casa']=i

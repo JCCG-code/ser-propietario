@@ -25,13 +25,19 @@ export function useBarrios() {
       clearTimeout(t)
       t = setTimeout(async () => {
         cargados.value = s
-        await guarda({ pesos: deSerie.value && s === JSON.stringify(deSerie.value) ? null : p })
+        await guarda({ pesos: deSerie.value && estable(p) === estable(deSerie.value) ? null : p })
       }, 600)
     }, { deep: true })
   }
 
   const filas = computed(() => calcula(barrios, pesos.value, modo.value, deSerie.value ?? undefined))
-  const personalizado = computed(() => !!deSerie.value && JSON.stringify(pesos.value) !== JSON.stringify(deSerie.value))
+  // Comparación sin depender del orden de las claves (la base de datos, jsonb, las reordena)
+  const estable = (x: unknown): string => Array.isArray(x)
+    ? `[${x.map(estable).join(',')}]`
+    : x && typeof x === 'object'
+      ? `{${Object.keys(x).sort().map(k => `${k}:${estable((x as Record<string, unknown>)[k])}`).join(',')}}`
+      : JSON.stringify(x)
+  const personalizado = computed(() => !!deSerie.value && estable(pesos.value) !== estable(deSerie.value))
 
   function restablecer() {
     if (deSerie.value) pesos.value = structuredClone(deSerie.value)

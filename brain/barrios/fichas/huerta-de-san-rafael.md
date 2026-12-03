@@ -2,31 +2,30 @@
 title: Huerta de San Rafael
 tipo: barrio
 distrito: Norte Sierra
-puesto_piso: 48
+puesto_piso: 38
 puesto_casa: null
-nota_piso: 61.6
+nota_piso: 67.6
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Huerta de San Rafael
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **61.6** (puesto 48 de 67) |
+| **Piso** (0–100) | **67.6** (puesto 38 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 54.8 | Año mediano 1972 · 2260 viviendas en muestra · 0 % unifamiliar |
-| Precio | 20 % | 30.3 | 2145 €/m² · zona idealista: Santa Rosa - San José |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 39.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 88.3 | 22 min andando a Tendillas · 3.9 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 76.4 | ruido 80.0 · servicios 95.0 · verde 35.8 |
+| Construcción | 27 % | 54.8 | Año mediano 1972 · 2260 viviendas en muestra · 0 % unifamiliar |
+| Precio | 21 % | 30.3 | 2145 €/m² · zona idealista: Santa Rosa - San José |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 88.3 | 22 min andando a Tendillas · 3.9 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 76.4 | ruido 80.0 · servicios 95.0 · verde 35.8 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

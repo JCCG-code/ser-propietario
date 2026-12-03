@@ -2,31 +2,30 @@
 title: Parque Cruz Conde
 tipo: barrio
 distrito: Poniente Sur
-puesto_piso: 65
+puesto_piso: 62
 puesto_casa: null
-nota_piso: 53.3
+nota_piso: 55.7
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Parque Cruz Conde
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **53.3** (puesto 65 de 67) |
+| **Piso** (0–100) | **55.7** (puesto 62 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 56.6 | Año mediano 1976 · 246 viviendas en muestra · 3 % unifamiliar |
-| Precio | 20 % | 27.6 | 2186 €/m² · zona idealista: Vistalegre - Parque Cruz - Universidades |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 40.0 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 53.3 | 43 min andando a Tendillas · 2.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 60.9 | ruido 100 · servicios 30.0 · verde 26.8 |
+| Construcción | 27 % | 56.6 | Año mediano 1976 · 246 viviendas en muestra · 3 % unifamiliar |
+| Precio | 21 % | 27.6 | 2186 €/m² · zona idealista: Vistalegre - Parque Cruz - Universidades |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 53.3 | 43 min andando a Tendillas · 2.1 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 60.9 | ruido 100 · servicios 30.0 · verde 26.8 |
 | **Riesgo (resta)** | hasta −40 | **−1.4** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 2.4 % → riesgo 7.2/100 |
 
 ## Épocas de construcción (% de viviendas)

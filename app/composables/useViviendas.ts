@@ -30,6 +30,8 @@ export interface ViviendaValorada {
   duplicados: Duplicado[] // sugerencias pendientes que la afectan
   porFotos: Duplicado[] // anuncios que se juntaron solos por fotos iguales
   principalElegido: boolean // el usuario eligió qué anuncio da la cara
+  exterior: boolean | null // terraza/azotea/patio/jardín marcado a mano (null = no lo ha mirado)
+  exteriorEstado: Exterior // sí / no / por revisar (casa cuyo anuncio no lo menciona)
   analisis: Analisis | null
 }
 
@@ -52,11 +54,11 @@ export function useViviendas() {
   const viviendas = computed<ViviendaValorada[]>(() => {
     if (!yo.value || !data.value) return []
     const aj: Ajustes = { ...yo.value, pesos: pesos.value }
-    const motor = creaMotor(barrios, pesos.value, aj.presupuesto)
+    const motor = creaMotor(barrios, pesos.value, aj.presupuesto, aj.filtros)
     const cambios = new Map<string, CambioApp[]>()
     for (const c of data.value.cambios) cambios.set(c.clave, [...(cambios.get(c.clave) ?? []), c])
     return data.value.viviendas.map((v) => {
-      const anuncios = v.anuncios.map(a => valora(a, aj, motor))
+      const anuncios = v.anuncios.map(a => valora(a, aj, motor, v.exterior))
       const activos = anuncios.filter(a => a.estado_anuncio === 'activo')
       const orden = (xs: Valorada[]) => [...xs].sort((a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity))
       const elegido = v.principal ? anuncios.find(a => a.clave === v.principal) : undefined
@@ -73,6 +75,9 @@ export function useViviendas() {
         duplicados: data.value!.duplicados.filter(d => d.estado === 'pendiente' && (claves.has(d.a) || claves.has(d.b))),
         porFotos: data.value!.duplicados.filter(d => d.tipo === 'fotos' && d.estado === 'confirmado' && claves.has(d.a) && claves.has(d.b)),
         principalElegido: !!elegido,
+        exterior: v.exterior,
+        // Si algún anuncio de la vivienda lo menciona, vale para todos
+        exteriorEstado: anuncios.some(a => exteriorDe(a, v.exterior) === 'si') ? 'si' as const : exteriorDe(principal, v.exterior),
         analisis: anuncios.map(a => data.value!.analisis[a.clave]).find(Boolean) ?? null
       }
     })
@@ -90,14 +95,14 @@ export function useViviendas() {
   // Estado de unas viviendas (sus anuncios, marca, nota y principal) para poder deshacer
   function estadoDe(ids: number[]) {
     return (data.value?.viviendas ?? []).filter(v => ids.includes(v.id))
-      .map(v => ({ id: v.id, claves: v.anuncios.map(a => a.clave), marca: v.marca, nota: v.nota, principal: v.principal }))
+      .map(v => ({ id: v.id, claves: v.anuncios.map(a => a.clave), marca: v.marca, nota: v.nota, principal: v.principal, exterior: v.exterior }))
   }
   const idDe = (clave: string) => porClave.value.get(clave)?.id
   const restaura = (antes: ReturnType<typeof estadoDe>) => post('/api/viviendas/restaurar', { viviendas: antes })
 
-  async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null }) {
+  async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null, exterior?: boolean | null }) {
     const v = data.value?.viviendas.find(x => x.id === id)
-    const antes = v ? { marca: v.marca, nota: v.nota } : null
+    const antes = v ? { marca: v.marca, nota: v.nota, exterior: v.exterior } : null
     // Al momento: data es superficial (Nuxt 4), hay que sustituirla entera para que se repinte; el servidor confirma
     if (data.value) data.value = { ...data.value, viviendas: data.value.viviendas.map(x => x.id === id ? { ...x, ...cambio } : x) }
     try {
@@ -112,6 +117,13 @@ export function useViviendas() {
         texto,
         deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { marca: antes.marca } }),
         rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { marca: cambio.marca } })
+      })
+    }
+    if (cambio.exterior !== undefined && antes) {
+      hecho({
+        texto: cambio.exterior === true ? 'Marcada: con terraza o patio' : cambio.exterior === false ? 'Marcada: sin terraza ni patio' : 'Exterior por revisar',
+        deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { exterior: antes.exterior } }),
+        rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { exterior: cambio.exterior } })
       })
     }
   }
@@ -156,19 +168,24 @@ export function useViviendas() {
     hecho({ texto: clave ? 'Anuncio principal cambiado' : 'Principal: el más barato', deshacer: poner(antes), rehacer: poner(clave) })
   }
 
-  async function decideDuplicado(d: Duplicado, accion: 'confirmar' | 'rechazar') {
-    const antes = estadoDe([idDe(d.a), idDe(d.b)].filter((x): x is number => x != null))
+  // Una sugerencia o varias del mismo anuncio de enfrente (una por cada anuncio de esta vivienda): se deciden juntas.
+  // Confirmar una basta (al juntar, las demás parejas quedan en la misma vivienda y se resuelven solas).
+  async function decideDuplicado(dd: Duplicado | Duplicado[], accion: 'confirmar' | 'rechazar') {
+    const grupo = Array.isArray(dd) ? dd : [dd]
+    const d = grupo[0]!
+    const antes = estadoDe([...new Set(grupo.flatMap(x => [idDe(x.a), idDe(x.b)]))].filter((x): x is number => x != null))
     let rechazadas: number[] = []
     const hacer = async () => {
       const r = await post(`/api/duplicados/${d.id}`, { accion })
       rechazadas = (r.rechazadas as number[] | undefined) ?? []
+      if (accion === 'rechazar') for (const x of grupo.slice(1)) await post(`/api/duplicados/${x.id}`, { accion })
     }
     await hacer()
     await refresh()
     hecho({
       texto: accion === 'confirmar' ? 'Juntadas: es la misma casa' : 'No es la misma: no se volverá a sugerir',
       deshacer: async () => {
-        for (const id of [d.id, ...rechazadas]) await post(`/api/duplicados/${id}`, { accion: 'pendiente' })
+        for (const id of [...grupo.map(x => x.id), ...rechazadas]) await post(`/api/duplicados/${id}`, { accion: 'pendiente' })
         if (accion === 'confirmar') await restaura(antes)
       },
       rehacer: hacer

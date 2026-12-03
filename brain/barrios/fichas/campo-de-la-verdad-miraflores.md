@@ -2,31 +2,30 @@
 title: Campo de la Verdad-Miraflores
 tipo: barrio
 distrito: Sur
-puesto_piso: 3
+puesto_piso: 5
 puesto_casa: 8
-nota_piso: 73.0
-nota_casa: 76.7
-generado: 2026-12-02
-pesos: v3
+nota_piso: 76.2
+nota_casa: 79.9
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Campo de la Verdad-Miraflores
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **73.0** (puesto 3 de 67) |
-| **Casa** (0–115) | **76.7** |
+| **Piso** (0–100) | **76.2** (puesto 5 de 67) |
+| **Casa** (0–115) | **79.9** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 75.0 | Año mediano 2000 · 337 viviendas en muestra · 25 % unifamiliar |
-| Precio | 20 % | 87.8 | 1283 €/m² · zona idealista: Campo de la Verdad |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 69.2 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 95.0 | 18 min andando a Tendillas · 3.6 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 70.4 | ruido 87.5 · servicios 80.0 · verde 15.0 |
+| Construcción | 27 % | 75.0 | Año mediano 2000 · 337 viviendas en muestra · 25 % unifamiliar |
+| Precio | 21 % | 87.8 | 1283 €/m² · zona idealista: Campo de la Verdad |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 95.0 | 18 min andando a Tendillas · 2.0 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 70.4 | ruido 87.5 · servicios 80.0 · verde 15.0 |
 | **Riesgo (resta)** | hasta −40 | **−10.0** | Inundable (SNCZI): 0 % viviendas en T100 · 100.0 % en T500 → riesgo 50.0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

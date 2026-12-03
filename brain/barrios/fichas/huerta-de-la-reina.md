@@ -2,31 +2,30 @@
 title: Huerta de la Reina
 tipo: barrio
 distrito: Norte Centro
-puesto_piso: 16
+puesto_piso: 10
 puesto_casa: null
-nota_piso: 68.4
+nota_piso: 73.7
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Huerta de la Reina
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **68.4** (puesto 16 de 67) |
+| **Piso** (0–100) | **73.7** (puesto 10 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 61.3 | Año mediano 1977 · 2841 viviendas en muestra · 5 % unifamiliar |
-| Precio | 20 % | 40.6 | 1991 €/m² · zona idealista: Huerta de la Reina |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 50.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 95.0 | 18 min andando a Tendillas · 3.1 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 81.2 | ruido 82.5 · servicios 100.0 · verde 45.3 |
+| Construcción | 27 % | 61.3 | Año mediano 1977 · 2841 viviendas en muestra · 5 % unifamiliar |
+| Precio | 21 % | 40.6 | 1991 €/m² · zona idealista: Huerta de la Reina |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 95.0 | 18 min andando a Tendillas · 3.1 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 81.2 | ruido 82.5 · servicios 100.0 · verde 45.3 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

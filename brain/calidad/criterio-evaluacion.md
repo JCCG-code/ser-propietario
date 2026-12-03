@@ -82,4 +82,6 @@ La época no puntúa; sirve para saber dónde mirar primero.
 | Memorias de obra nueva con «o similar», «Climalit o similar», solo preinstalación de A/A | Pedir U y factor solar de ventanas y contar 2–5k de climatización |
 | Los m² de la ficha de idealista no siempre cuadran con el texto (idealista:113009333: ficha 100 m², texto «dos plantas de 97 m²») | Confirmar los m² en el Catastro; para el tope por m² usar los útiles de la vivienda, sin contar la cochera |
 | «No están incluidos los honorarios de la Agencia» en el texto (2026-12-03) | Preguntar si los paga el comprador; en ese caso sumar ~3 % + IVA al coste total |
+| Anuncio «para derribar» / «oportunidad de inversión» (idealista:108028426, 2026-12-03) | Grupo A 🔴 por declaración del vendedor. Comparar reformar (800–1.200 €/m²) con derribar y construir (1.300–1.800 €/m², `07-costes-reforma.md`): con el precio de un solar en ciudad, casi nunca cabe en 240k |
+| Las coordenadas de idealista son aproximadas (en la consulta al Catastro salen parcelas de varias calles a < 25 m) | No dar por buena una ref. catastral sacada solo de las coordenadas: pedir la dirección |
 | Casas de 1990–2005 «para entrar a vivir» con certificado G y sin calefacción | Estructura 🟢, pero contar ventanas + climatización + azotea (~20–40k) como reforma necesaria |

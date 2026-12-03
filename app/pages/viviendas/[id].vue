@@ -13,6 +13,35 @@ watch(v, (x) => {
   }
 }, { immediate: true })
 const p = computed(() => v.value?.principal)
+// Plano del piso (obra nueva: lo da obranuevaencordoba), sea cual sea el anuncio que lo trae
+const plano = computed(() => v.value?.anuncios.find(a => a.plano)?.plano ?? null)
+// Terraza/azotea/patio/jardín: lo que diga el anuncio o lo que marque el usuario mirando las fotos
+const itemsExterior = computed(() => {
+  const segun = v.value && v.value.anuncios.some(a => exteriorDe(a) === 'si') ? 'Sí (lo dice el anuncio)' : v.value?.principal.categoria === 'casa' ? 'Por revisar' : 'No (el anuncio no lo dice)'
+  return [
+    { label: segun, value: 'auto' },
+    { label: 'Sí, lo he visto', value: 'si' },
+    { label: 'No tiene', value: 'no' }
+  ]
+})
+// Con muchos anuncios (la misma casa en 17 agencias), se ven los primeros y el resto con «Ver los n»
+const MAX_ANUNCIOS = 4
+const todosAnuncios = ref(false)
+const anunciosVisibles = computed(() => {
+  // El principal, siempre el primero
+  const xs = [...(v.value?.anuncios ?? [])].sort((x, y) => Number(y.clave === p.value?.clave) - Number(x.clave === p.value?.clave))
+  return todosAnuncios.value ? xs : xs.slice(0, MAX_ANUNCIOS)
+})
+// Anuncios que se juntaron solos por fotos iguales → cuántas fotos (para el icono de cada anuncio)
+const porFotos = computed(() => {
+  const m = new Map<string, string>()
+  for (const d of v.value?.porFotos ?? []) {
+    const n = d.motivo.match(/^\d+ fotos? iguale?s?/)?.[0] ?? 'fotos iguales'
+    m.set(d.a, n)
+    m.set(d.b, n)
+  }
+  return m
+})
 useSeoMeta({ title: () => p.value?.titulo ?? 'Vivienda' })
 
 const nota = ref('')
@@ -30,7 +59,15 @@ const conOtra = (d: Duplicado) => {
   const ov = porClave.value.get(otra)
   return { ...d, otra: ov?.anuncios.find(a => a.clave === otra), otraVivienda: ov }
 }
-const dudas = computed(() => (v.value?.duplicados ?? []).map(conOtra))
+// Una pregunta por cada anuncio de enfrente (mismo enlace = mismo anuncio), aunque encaje con varios de esta vivienda
+const dudas = computed(() => {
+  const grupos = new Map<string, ReturnType<typeof conOtra>[]>()
+  for (const d of (v.value?.duplicados ?? []).map(conOtra)) {
+    const k = d.otra?.url ?? d.otra?.clave ?? String(d.id)
+    grupos.set(k, [...(grupos.get(k) ?? []), d])
+  }
+  return [...grupos.values()].map(g => ({ ...g[0]!, grupo: g }))
+})
 const preguntaDe = (d: ReturnType<typeof conOtra>) => {
   const web = NOMBRE_WEB[d.otra?.fuente ?? ''] ?? 'otra web'
   return d.otra?.unidad ? `¿Es este piso de la promoción (${d.otra.unidad}, en ${web})?` : `¿Es la misma casa que este anuncio de ${web}?`
@@ -146,8 +183,8 @@ const hermanos = computed(() => {
           icon="i-lucide-copy"
           :title="preguntaDe(d)"
           :actions="[
-            { label: 'Sí, es la misma', color: 'warning', icon: 'i-lucide-merge', onClick: () => decideDuplicado(d, 'confirmar') },
-            { label: 'No, son distintas', color: 'neutral', variant: 'outline', onClick: () => decideDuplicado(d, 'rechazar') }
+            { label: 'Sí, es la misma', color: 'warning', icon: 'i-lucide-merge', onClick: () => decideDuplicado(d.grupo, 'confirmar') },
+            { label: 'No, son distintas', color: 'neutral', variant: 'outline', onClick: () => decideDuplicado(d.grupo, 'rechazar') }
           ]"
         >
           <template #description>
@@ -159,6 +196,7 @@ const hermanos = computed(() => {
               <ULink :to="`/viviendas/${d.otraVivienda?.id}`">
                 {{ d.otra.titulo }} · {{ d.otra.precio ? euros(d.otra.precio) : '' }}
               </ULink>
+              · {{ d.otra.anunciante ?? 'particular o sin agencia' }} (nº {{ d.otra.id }})
               ·
               <ULink
                 v-if="d.otra.url"
@@ -173,17 +211,21 @@ const hermanos = computed(() => {
       </div>
 
       <UAlert
-        v-if="v.porFotos.length"
+        v-if="v.exteriorEstado === 'revisar'"
         class="mt-6"
         color="info"
         variant="subtle"
-        icon="i-lucide-images"
-        title="Juntadas solas: sus anuncios tienen las mismas fotos"
-        :description="`${v.porFotos.map(d => d.motivo).join(' · ')}. Si no es la misma casa, sepáralos con el menú ⋯ de cada anuncio.`"
+        icon="i-lucide-cat"
+        title="¿Tiene patio, terraza o azotea?"
+        description="El anuncio no lo dice. Mira las fotos en la web y márcalo: si no tiene, pasará a Descartadas."
+        :actions="[
+          { label: 'Sí tiene', icon: 'i-lucide-check', color: 'info', variant: 'soft', onClick: () => marcar(v!.id, { exterior: true }) },
+          { label: 'No tiene', icon: 'i-lucide-x', color: 'neutral', variant: 'soft', onClick: () => marcar(v!.id, { exterior: false }) }
+        ]"
       />
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr]">
-        <div class="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--ui-header-height)+var(--barra-escaneo,0px)+1rem)] lg:max-h-[calc(100vh-var(--ui-header-height)-var(--barra-escaneo,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:pe-1">
+        <div class="flex flex-col gap-4">
           <div class="aspect-[16/10] rounded-lg overflow-hidden bg-muted">
             <img
               v-if="p.img && !fallo"
@@ -194,6 +236,16 @@ const hermanos = computed(() => {
               @error="fallo = true"
             >
           </div>
+          <UButton
+            v-if="plano"
+            :to="plano"
+            target="_blank"
+            icon="i-lucide-scan-line"
+            label="Ver plano"
+            color="neutral"
+            variant="outline"
+            class="self-start"
+          />
 
           <UCard>
             <template #header>
@@ -203,7 +255,7 @@ const hermanos = computed(() => {
             </template>
             <ul class="space-y-3 text-sm">
               <li
-                v-for="a in v.anuncios"
+                v-for="a in anunciosVisibles"
                 :key="a.clave"
               >
                 <div class="flex items-center gap-2">
@@ -217,6 +269,16 @@ const hermanos = computed(() => {
                   >
                     Principal
                   </UBadge>
+                  <UTooltip
+                    v-if="porFotos.has(a.clave)"
+                    :text="`Juntado solo: tiene las mismas fotos que otro anuncio de esta lista (${porFotos.get(a.clave)}). Si no es esta casa, sepáralo con ⋯`"
+                  >
+                    <UIcon
+                      name="i-lucide-images"
+                      class="size-4 text-muted"
+                      aria-label="Juntado por fotos iguales"
+                    />
+                  </UTooltip>
                   <UBadge
                     v-if="a.estado_anuncio === 'retirado'"
                     color="neutral"
@@ -296,6 +358,16 @@ const hermanos = computed(() => {
                 </ul>
               </li>
             </ul>
+            <UButton
+              v-if="v.anuncios.length > MAX_ANUNCIOS"
+              class="mt-3"
+              :label="todosAnuncios ? 'Ver menos' : `Ver los ${v.anuncios.length} anuncios`"
+              :icon="todosAnuncios ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+              size="sm"
+              color="neutral"
+              variant="link"
+              @click="todosAnuncios = !todosAnuncios"
+            />
           </UCard>
 
           <UCard>
@@ -326,6 +398,18 @@ const hermanos = computed(() => {
               <dt class="text-muted">
                 Cochera
               </dt><dd>{{ p.garaje === 'incluido' ? 'Incluida' : p.garaje === 'mencionado' ? 'Se menciona' : p.garaje === 'opcional' ? 'Opcional' : 'No' }}</dd>
+              <dt class="text-muted">
+                Terraza o patio
+              </dt><dd>
+                <USelect
+                  :model-value="v.exterior == null ? 'auto' : v.exterior ? 'si' : 'no'"
+                  :items="itemsExterior"
+                  size="xs"
+                  class="w-44"
+                  aria-label="Terraza, azotea o patio"
+                  @update:model-value="x => marcar(v!.id, { exterior: x === 'auto' ? null : x === 'si' })"
+                />
+              </dd>
             </dl>
             <div
               v-if="p.marcas.some(m => MARCA[m])"

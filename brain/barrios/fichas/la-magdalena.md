@@ -2,31 +2,30 @@
 title: La Magdalena
 tipo: barrio
 distrito: Centro
-puesto_piso: 13
-puesto_casa: 13
-nota_piso: 69.0
-nota_casa: 71.5
-generado: 2026-12-02
-pesos: v3
+puesto_piso: 1
+puesto_casa: 1
+nota_piso: 79.4
+nota_casa: 82.0
+generado: 2026-12-03
+pesos: v5
 ---
 
 # La Magdalena
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **69.0** (puesto 13 de 67) |
-| **Casa** (0–115) | **71.5** |
+| **Piso** (0–100) | **79.4** (puesto 1 de 67) |
+| **Casa** (0–115) | **82.0** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 64.8 | Año mediano 1980 · 658 viviendas en muestra · 17 % unifamiliar |
-| Precio | 20 % | 53.7 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 28.4 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 93.5 | 15 min andando a Tendillas · 6.3 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 87.7 | ruido 85.0 · servicios 100.0 · verde 72.1 |
+| Construcción | 27 % | 64.8 | Año mediano 1980 · 658 viviendas en muestra · 17 % unifamiliar |
+| Precio | 21 % | 53.7 | 1795 €/m² · zona idealista: Casco Histórico - Corredera - Ribera |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 100.0 | 15 min andando a Tendillas · 2.5 min en coche a la vía rápida más cercana (autovía) |
+| Resto de vida | 11 % | 87.7 | ruido 85.0 · servicios 100.0 · verde 72.1 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)

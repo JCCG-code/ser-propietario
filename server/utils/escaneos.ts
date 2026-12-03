@@ -10,7 +10,7 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
-import { costeCompra, type FilaAnuncio, type ItemLeido } from './normaliza'
+import { barrioPorCoordenadas, costeCompra, type FilaAnuncio, type ItemLeido } from './normaliza'
 
 type Escaneo = typeof tablas.escaneo.$inferSelect
 type Resumen = Record<string, number>
@@ -41,6 +41,15 @@ async function visto(e: Escaneo, viejo: FilaAnuncio & { clave: string }, nuevo: 
     // Datos frescos del listado (sin tocar la fecha de alta ni el estado)
     const { clave: _c, primeraVez: _p, estado: _e, retiradoDesde: _r, ...resto } = nuevo.fila
     Object.assign(cambios, resto)
+    // Lo que se leyó abriendo la ficha (idealista: baños, ubicación, cochera, extras) no viene en el listado:
+    // no se borra al refrescar con el listado.
+    if (resto.banos == null && viejo.banos != null) cambios.banos = viejo.banos
+    if (resto.garaje == null && viejo.garaje != null) cambios.garaje = viejo.garaje
+    const extrasFicha = (viejo.marcas ?? []).filter(m => m.startsWith('+') && !(resto.marcas ?? []).includes(m))
+    if (extrasFicha.length) cambios.marcas = [...(resto.marcas ?? []), ...extrasFicha]
+    if (resto.lat == null && viejo.lat != null) {
+      Object.assign(cambios, { lat: viejo.lat, lon: viejo.lon, barrio: viejo.barrio, barriosPosibles: viejo.barriosPosibles, barrioMetodo: viejo.barrioMetodo })
+    }
     // Fotos distintas: hay que volver a calcular sus huellas
     if (JSON.stringify(resto.imgs ?? []) !== JSON.stringify(viejo.imgs ?? [])) cambios.huellas = null
   }
@@ -123,21 +132,25 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
   // Fotos pendientes de huella, y guardados de esta web que no han salido en el listado (para abrirlos uno a uno).
   // Si el listado no se leyó entero (error o corte), no se abre nada: faltar en él no significaría nada.
   const negra = (await db.select().from(tablas.listaNegra).where(eq(tablas.listaNegra.usuarioId, e.usuarioId))).map(x => x.anuncioClave)
-  // Se abren también las que no tienen baños (idealista no los da en el listado) y no las que ya están fuera de los
-  // filtros del usuario (descartadas: no hace falta seguirlas). Si el listado no se leyó entero, solo las sin baños.
+  // Se abren también las que no tienen baños o no tienen barrio exacto ni coordenadas (idealista no da ni lo uno ni lo
+  // otro en el listado; la ficha sí) y no las que ya están fuera de los filtros del usuario (descartadas: no hace falta
+  // seguirlas). Si el listado no se leyó entero, solo esas que falta completar.
   const [u] = await db.select().from(tablas.usuario).where(eq(tablas.usuario.id, e.usuarioId))
   const aj = ajustesDe(u!)
   const motor = motorDe(aj)
   const activas = await db.select().from(tablas.anuncio).where(and(eq(tablas.anuncio.fuente, e.fuente), eq(tablas.anuncio.estado, 'activo')))
   const objetivos = activas
-    .filter(a => !negra.includes(a.clave) && (a.banos == null || (meta.completo && !filas.has(a.clave))))
-    .filter(a => a.banos == null || !valora(aApp(a, []), aj, motor).motivos.some(m => m.startsWith('Fuera de tus filtros')))
+    .filter(a => !negra.includes(a.clave) && (incompleta(a) || (meta.completo && !filas.has(a.clave))))
+    .filter(a => incompleta(a) || !valora(aApp(a, []), aj, motor).motivos.some(m => m.startsWith('Fuera de tus filtros')))
     .map(a => ({ clave: a.clave, id: a.idPortal, url: a.url, precio: a.precio }))
   return { ...r, huellas: await sinHuellas(e.fuente), objetivos }
 }
 
-// Al abrir la ficha, el lector puede traer datos que el listado no da (idealista: baños, cochera, extras).
-export interface ResultadoRevision { clave: string, estado: 'vivo' | 'retirado' | 'desconocido', precio?: number | null, motivo?: string, banos?: number | null, garaje?: string | null, marcas?: string[] }
+// Le falta algo que solo da la ficha: baños, o ubicación cuando la zona del portal no basta para saber el barrio
+const incompleta = (a: { banos: number | null, barrio: string | null, lat: number | null }) => a.banos == null || (a.barrio == null && a.lat == null)
+
+// Al abrir la ficha, el lector puede traer datos que el listado no da (idealista: baños, ubicación, cochera, extras).
+export interface ResultadoRevision { clave: string, estado: 'vivo' | 'retirado' | 'desconocido', precio?: number | null, motivo?: string, banos?: number | null, garaje?: string | null, marcas?: string[], lat?: number | null, lon?: number | null }
 
 export async function procesaRevision(e: Escaneo, resultados: ResultadoRevision[]) {
   const db = useDb()
@@ -158,6 +171,13 @@ export async function procesaRevision(e: Escaneo, resultados: ResultadoRevision[
       if (x.garaje && x.garaje !== g.garaje) ficha.garaje = x.garaje === 'no' ? null : x.garaje
       const extra = (x.marcas ?? []).filter(m => m.startsWith('+') && !g.marcas.includes(m))
       if (extra.length) ficha.marcas = [...g.marcas, ...extra]
+      // Ubicación de la ficha (en idealista, aproximada ±250 m): da el barrio exacto si cae dentro de uno.
+      // Si cae fuera de todos, se queda el barrio (o los posibles) que dio la zona del portal.
+      if (typeof x.lat === 'number' && typeof x.lon === 'number' && (x.lat !== g.lat || x.lon !== g.lon)) {
+        Object.assign(ficha, { lat: x.lat, lon: x.lon })
+        const b = barrioPorCoordenadas(x.lat, x.lon)
+        if (b.barrio) Object.assign(ficha, { barrio: b.barrio, barriosPosibles: [b.barrio], barrioMetodo: `${b.metodo} de la ficha` })
+      }
       if (Object.keys(ficha).length) {
         await db.update(tablas.anuncio).set(ficha).where(eq(tablas.anuncio.clave, g.clave))
         suma(r, 'fichas_completadas')
@@ -229,7 +249,8 @@ function mismaPromocion(piso: Fila, fila: Fila) {
 // · Entre webs: mismo barrio (o barrios posibles en común), mismos dormitorios, mismos m² redondeados
 //   (1 m² de diferencia ya es otra vivienda: decisión del usuario 2026-12-03) y precio ±1 %.
 // · Piso de obra nueva frente a su fila en la tabla de una promoción de obranuevaencordoba: misma promoción,
-//   mismos dormitorios, precio ±1 % y los m² más parecidos (las webs dan unas veces construidos y otras útiles).
+//   mismos dormitorios, precio ±1 % (si alguna fila tiene el precio exacto, solo esas) y los m² más parecidos (las
+//   webs dan unas veces construidos y otras útiles). Se busca en las dos direcciones: piso nuevo y fila nueva.
 //   Si dos filas encajan casi igual (menos de 1 m² de diferencia), se sugieren las dos y elige el usuario.
 // · Dentro de la misma web (anunciantes que publican el mismo piso dos veces con datos distintos): mismo precio
 //   exacto, mismos dormitorios, a menos de 500 m y m² dentro de ±10 % (no en obra nueva). O vuelto a publicar (uno retirado).
@@ -245,15 +266,30 @@ export async function buscaDuplicados(usuarioId: number, nuevas: string[]) {
     pares.push({ a, b, motivo })
   }
   const filas = todos.filter(t => t.unidad)
+  // Obra nueva: las filas de su promoción que mejor encajan con un piso de otra web
+  const filasDe = (piso: Fila) => {
+    if (!piso.precio || piso.unidad) return []
+    const dif = (f: Fila) => (f.m2 && piso.m2 ? Math.abs(f.m2 - piso.m2) : 0)
+    const difPrecio = (f: Fila) => Math.abs(f.precio! - piso.precio!)
+    const ok = filas.filter(f => f.fuente !== piso.fuente && !negra.has(f.clave) && f.hab === piso.hab && f.precio && cerca(f.precio, piso.precio!, 0.01) && mismaPromocion(piso, f))
+    if (!ok.length) return []
+    // Manda el precio (si hay filas con el precio exacto, solo esas) y luego los m² más parecidos
+    const minPrecio = Math.min(...ok.map(difPrecio))
+    const mejores = ok.filter(f => difPrecio(f) === minPrecio).sort((a, b) => dif(a) - dif(b))
+    return mejores.filter(f => dif(f) - dif(mejores[0]!) < 1)
+  }
+  const parObra = (piso: Fila, f: Fila, varias: boolean) =>
+    par(piso, f, `Piso ${f.unidad} de la promoción ${f.promocion ?? ''}: ${f.hab} dorm.${f.m2 ? ` · ${Math.round(f.m2)} m²` : ''} · ${eur(f.precio!)}${varias ? ' (encajan varios pisos: elige el tuyo)' : ''}`)
   for (const x of todos.filter(t => set.has(t.clave) && !negra.has(t.clave))) {
-    // Obra nueva: piso de otra web frente a las filas de su promoción
-    const [piso, candidatas] = x.unidad ? [null, []] : [x, filas.filter(f => f.fuente !== x.fuente && !negra.has(f.clave))]
-    if (piso?.precio) {
-      const dif = (f: Fila) => (f.m2 && piso.m2 ? Math.abs(f.m2 - piso.m2) : 0)
-      const ok = candidatas.filter(f => f.hab === piso.hab && f.precio && cerca(f.precio, piso.precio!, 0.01) && mismaPromocion(piso, f))
-        .sort((a, b) => dif(a) - dif(b))
-      for (const f of ok.filter(f => dif(f) - dif(ok[0]!) < 1)) {
-        par(piso, f, `Piso ${f.unidad} de la promoción ${f.promocion ?? ''}: ${f.hab} dorm.${f.m2 ? ` · ${Math.round(f.m2)} m²` : ''} · ${eur(f.precio!)}${ok.filter(g => dif(g) - dif(ok[0]!) < 1).length > 1 ? ' (encajan varios pisos: elige el tuyo)' : ''}`)
+    // Obra nueva, en las dos direcciones: piso nuevo frente a las filas de su promoción, y fila nueva frente a los
+    // pisos ya guardados de otras webs (si la promoción llegó después que el piso, también se empareja)
+    if (!x.unidad) {
+      const ok = filasDe(x)
+      for (const f of ok) parObra(x, f, ok.length > 1)
+    } else {
+      for (const piso of todos.filter(t => !t.unidad && t.obraNueva && t.fuente !== x.fuente && !negra.has(t.clave))) {
+        const ok = filasDe(piso)
+        if (ok.some(f => f.clave === x.clave)) parObra(piso, x, ok.length > 1)
       }
     }
     for (const y of todos) {
@@ -276,7 +312,9 @@ export async function buscaDuplicados(usuarioId: number, nuevas: string[]) {
       }
     }
   }
-  if (pares.length) await db.insert(tablas.duplicado).values(pares.map(p => ({ usuarioId, ...p }))).onConflictDoNothing()
+  // Una pareja puede salir dos veces (piso y fila nuevos en la misma tanda): una sola sugerencia
+  const unicos = [...new Map(pares.map(p => [`${p.a}|${p.b}`, p])).values()]
+  if (unicos.length) await db.insert(tablas.duplicado).values(unicos.map(p => ({ usuarioId, ...p }))).onConflictDoNothing()
 }
 
 // --- Fotos iguales ---
@@ -326,7 +364,7 @@ export async function procesaHuellas(e: Escaneo, huellas: { clave: string, huell
       const juntadas = await juntaViviendas(u.id, a, b)
       if (!juntadas) continue
       await db.insert(tablas.duplicado).values({ usuarioId: u.id, a, b, tipo: 'fotos', estado: 'confirmado', motivo: `${n} ${n === 1 ? 'foto igual' : 'fotos iguales'}` })
-        .onConflictDoUpdate({ target: [tablas.duplicado.usuarioId, tablas.duplicado.a, tablas.duplicado.b], set: { tipo: 'fotos', estado: 'confirmado' } })
+        .onConflictDoUpdate({ target: [tablas.duplicado.usuarioId, tablas.duplicado.a, tablas.duplicado.b], set: { tipo: 'fotos', estado: 'confirmado', motivo: sql`excluded.motivo` } })
       if (u.id === e.usuarioId) suma(r, 'juntadas_por_fotos')
     }
   }

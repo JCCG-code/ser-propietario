@@ -2,31 +2,30 @@
 title: Ciudad Jardín
 tipo: barrio
 distrito: Poniente Sur
-puesto_piso: 43
+puesto_piso: 24
 puesto_casa: null
-nota_piso: 62.7
+nota_piso: 69.8
 nota_casa: null
-generado: 2026-12-02
-pesos: v3
+generado: 2026-12-03
+pesos: v5
 ---
 
 # Ciudad Jardín
 
 | Nota | Valor |
 |---|---|
-| **Piso** (0–100) | **62.7** (puesto 43 de 67) |
+| **Piso** (0–100) | **69.8** (puesto 24 de 67) |
 | **Casa** (0–115) | **n/a (< 10 % unifamiliar)** |
 
 ## Componentes
 
 | Criterio | Peso | Nota | Datos |
 |---|---|---|---|
-| Construcción | 25 % | 50.1 | Año mediano 1967 · 10073 viviendas en muestra · 1 % unifamiliar |
-| Precio | 20 % | 42.7 | 1960 €/m² · zona idealista: Ciudad Jardín |
-| Seguridad | 15 % | 100 | No figura en el mapa de zonas desfavorecidas |
-| Aparcamiento / cochera | 15 % | 37.6 | Estimación por barrio (edificios post‑1980 y casas); la cochera se comprueba en cada anuncio |
-| Acceso | 15 % | 96.7 | 17 min andando a Tendillas · 3.0 min en coche a la Ronda Oeste |
-| Resto de vida | 10 % | 64.9 | ruido 40.0 · servicios 100.0 · verde 59.6 |
+| Construcción | 27 % | 50.1 | Año mediano 1967 · 10073 viviendas en muestra · 1 % unifamiliar |
+| Precio | 21 % | 42.7 | 1960 €/m² · zona idealista: Ciudad Jardín |
+| Seguridad | 16 % | 100 | No figura en el mapa de zonas desfavorecidas |
+| Acceso | 25 % | 96.7 | 17 min andando a Tendillas · 3.0 min en coche a la vía rápida más cercana (Ronda Oeste) |
+| Resto de vida | 11 % | 64.9 | ruido 40.0 · servicios 100.0 · verde 59.6 |
 | **Riesgo (resta)** | hasta −40 | **−0.0** | Inundable (SNCZI): 0 % viviendas en T100 · 0 % en T500 → riesgo 0/100 · Suelo rústico (Catastro): 0.0 % → riesgo 0/100 |
 
 ## Épocas de construcción (% de viviendas)
