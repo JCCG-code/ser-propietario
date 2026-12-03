@@ -9,8 +9,10 @@ watch(status, (s) => {
 }, { immediate: true })
 const { yo } = useYo()
 
-type Vista = 'candidatas' | 'favoritas' | 'todas' | 'descartadas'
-const vista = useState<Vista>('viv-vista', () => 'candidatas')
+// Una lista con todas las viviendas (menos las descartadas, que tienen su pestaña) y las que te interesan.
+// Lo demás lo deciden los filtros de la lista (no confundir con los filtros de búsqueda de Ajustes, que deciden qué se guarda).
+type Vista = 'todas' | 'favoritas' | 'descartadas'
+const vista = useState<Vista>('viv-vista-2', () => 'todas')
 const tipo = useState<'todas' | 'piso' | 'casa'>('viv-tipo', () => 'todas')
 const presupuesto = useState<'todo' | 'ok' | 'justo'>('viv-presu', () => 'todo')
 // Criterios de orden: valor de cada vivienda y sentido por defecto. Sin dato → siempre al final.
@@ -54,9 +56,8 @@ const soloDuplicados = useState('viv-duplicados', () => false)
 const seleccion = ref(new Set<number>())
 
 const vistas = computed(() => [
-  { label: 'Candidatas', value: 'candidatas', icon: 'i-lucide-sparkles' },
-  { label: 'Me interesan', value: 'favoritas', icon: 'i-lucide-heart' },
   { label: 'Todas', value: 'todas', icon: 'i-lucide-list' },
+  { label: 'Me interesan', value: 'favoritas', icon: 'i-lucide-heart' },
   { label: 'Descartadas', value: 'descartadas', icon: 'i-lucide-circle-x' }
 ])
 
@@ -68,7 +69,7 @@ const filtradas = computed(() => {
     if (soloDuplicados.value) return v.duplicados.length > 0
     const p = v.principal
     const fuera = p.triaje === 'descartada' || v.retirada || v.marca === 'descartada'
-    if (vista.value === 'candidatas' && fuera) return false
+    if (vista.value === 'todas' && fuera) return false
     if (vista.value === 'favoritas' && v.marca !== 'favorita' && v.marca !== 'visitada') return false
     if (vista.value === 'descartadas' && !fuera) return false
     if (tipo.value !== 'todas' && p.categoria !== tipo.value) return false

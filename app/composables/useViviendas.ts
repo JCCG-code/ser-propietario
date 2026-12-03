@@ -98,8 +98,14 @@ export function useViviendas() {
   async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null }) {
     const v = data.value?.viviendas.find(x => x.id === id)
     const antes = v ? { marca: v.marca, nota: v.nota } : null
-    if (v) Object.assign(v, cambio) // al momento; el servidor confirma
-    await $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: cambio })
+    // Al momento: data es superficial (Nuxt 4), hay que sustituirla entera para que se repinte; el servidor confirma
+    if (data.value) data.value = { ...data.value, viviendas: data.value.viviendas.map(x => x.id === id ? { ...x, ...cambio } : x) }
+    try {
+      await $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: cambio })
+    } catch (e) {
+      await refresh() // falló: volver a lo que diga el servidor
+      throw e
+    }
     if (cambio.marca !== undefined && antes) {
       const texto = cambio.marca ? `Marcada: ${({ favorita: 'me interesa', visitada: 'visitada', descartada: 'descartada' } as const)[cambio.marca]}` : 'Marca quitada'
       hecho({

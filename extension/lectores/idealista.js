@@ -14,7 +14,12 @@ globalThis.__lectores.idealista = {
     const dorms = ['de-un-dormitorio', 'de-dos-dormitorios', 'de-tres-dormitorios', 'de-cuatro-cinco-habitaciones-o-mas'].slice(d - 1).join(',')
     // Superficie mínima: idealista admite cualquier cifra en la URL (comprobado 2026-12-03 con 75)
     const m2 = f.m2_min > 0 ? `metros-cuadrados-mas-de_${f.m2_min},` : ''
-    return `/venta-viviendas/cordoba-cordoba/con-precio-hasta_${f.precio_max_portal},${m2}${dorms}/`
+    // Baños mínimos y cochera (comprobado 2026-12-03: 1.303 → 820 con 2 baños, → 208 con garaje). El filtro «garaje»
+    // de idealista incluye el opcional, así que no deja fuera nada que el servidor aceptaría.
+    const b = Math.min(3, Math.max(1, f.banos_min ?? 1))
+    const banos = b > 1 ? ',' + ['un-bano', 'dos-banos', 'tres-banos-o-mas'].slice(b - 1).join(',') : ''
+    const garaje = f.garaje ? ',garaje' : ''
+    return `/venta-viviendas/cordoba-cordoba/con-precio-hasta_${f.precio_max_portal},${m2}${dorms}${banos}${garaje}/`
   },
   inicio(f) {
     return this.origen + this.ruta(f)

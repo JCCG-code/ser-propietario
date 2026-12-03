@@ -146,7 +146,7 @@ onMounted(() => setTimeout(detecta, 400))
             Qué buscar
           </h2>
           <p class="text-sm text-muted">
-            El precio y los dormitorios van en la búsqueda de cada web. El resto lo aplica la app: decide qué nuevas se guardan y cuáles ves como candidatas.
+            Filtros de búsqueda: deciden qué viviendas se guardan al escanear (precio, superficie, dormitorios y baños van en la búsqueda de cada web; el resto lo aplica la app). Las guardadas que dejen de cumplirlos pasan a «Descartadas». Para filtrar lo que ves, usa los filtros de la lista.
             Si un anuncio no trae el dato (p. ej. baños en idealista), no se descarta por él.
           </p>
         </template>

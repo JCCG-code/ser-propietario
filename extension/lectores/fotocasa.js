@@ -8,7 +8,8 @@ globalThis.__lectores.fotocasa = {
 
   ruta: '/es/comprar/viviendas/cordoba-capital/todas-las-zonas/l',
   query(f) {
-    return `maxPrice=${f.precio_max_portal}&minRooms=${f.hab_min}${f.m2_min ? `&minSurface=${f.m2_min}` : ''}`
+    // minBathrooms comprobado 2026-12-03 (1.557 → 1.006 con 2). La cochera no va en la URL: la filtra el servidor.
+    return `maxPrice=${f.precio_max_portal}&minRooms=${f.hab_min}${f.m2_min ? `&minSurface=${f.m2_min}` : ''}${f.banos_min > 1 ? `&minBathrooms=${f.banos_min}` : ''}`
   },
   inicio(f) {
     return `${this.origen}${this.ruta}?${this.query(f)}`
