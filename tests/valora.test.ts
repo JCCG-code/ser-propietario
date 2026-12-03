@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import ranking from '../data/processed/barrios/ranking.json'
 import pesos from '../data/processed/barrios/pesos.json'
 import type { Barrio, Pesos } from '../shared/utils/ranking'
-import { creaMotor, evalua, exteriorDe, puntua, type Ajustes, type AnuncioApp } from '../shared/utils/valora'
+import { creaMotor, esAccesible, evalua, exteriorDe, puntua, type Ajustes, type AnuncioApp } from '../shared/utils/valora'
 
 const aj = (o: Partial<Ajustes> = {}): Ajustes => ({
   nombre: 'x',
@@ -11,6 +11,8 @@ const aj = (o: Partial<Ajustes> = {}): Ajustes => ({
   webs: [],
   filtros: { precio_max_portal: 225000, hab_min: 2, tipo: 'ambos', m2_min: 0, banos_min: 1, exterior: false, ascensor_o_bajo: false, garaje: false, excluir_reformar: false },
   pesos: null,
+  escaneo_diario: null,
+  correo: null,
   ...o
 })
 
@@ -33,6 +35,13 @@ describe('valora (para cada usuario)', () => {
     const conFiltro = aj({ filtros: { ...aj().filtros, exterior: true } })
     expect(evalua(anuncio({ marcas: ['+balcon'] }), conFiltro).triaje).toBe('descartada')
     expect(evalua(anuncio({ categoria: 'casa' }), conFiltro).triaje).toBe('candidata') // por revisar no descarta
+  })
+
+  it('accesible: ascensor, bajo o casa; obra nueva sin dato de ascensor cuenta como accesible (CTE)', () => {
+    expect(esAccesible(anuncio({ ascensor: null }))).toBe(false)
+    expect(esAccesible(anuncio({ ascensor: null, obra_nueva: true }))).toBe(true)
+    expect(esAccesible(anuncio({ ascensor: 0, obra_nueva: true }))).toBe(false) // si la web dice que no, manda la web
+    expect(esAccesible(anuncio({ ascensor: null, planta: 'Bajo' }))).toBe(true)
   })
 
   it('lo que exiges en tus filtros (cochera, exterior) no suma nota: todas lo tienen', () => {

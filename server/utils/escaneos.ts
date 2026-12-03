@@ -384,7 +384,10 @@ export async function cierraEscaneo(e: Escaneo, estado: string, errores: string[
     .where(and(eq(tablas.escaneo.id, e.id), eq(tablas.escaneo.estado, 'en_curso')))
   const [abiertos] = await db.select({ n: sql<number>`count(*)::int` }).from(tablas.escaneo)
     .where(and(eq(tablas.escaneo.tanda, e.tanda), eq(tablas.escaneo.estado, 'en_curso')))
-  if (!abiertos?.n) void guardaCopia(e.tanda)
+  if (!abiertos?.n) {
+    void guardaCopia(e.tanda)
+    void avisaTanda(e.tanda)
+  }
 }
 
 // Escaneos sin latido desde hace más de 2 minutos: la extensión se cerró o se perdió.
@@ -393,7 +396,10 @@ export async function marcaInterrumpidos() {
   const viejos = await db.update(tablas.escaneo).set({ estado: 'interrumpido', fin: new Date() })
     .where(and(eq(tablas.escaneo.estado, 'en_curso'), sql`${tablas.escaneo.latido} < now() - interval '2 minutes'`))
     .returning({ tanda: tablas.escaneo.tanda })
-  for (const t of new Set(viejos.map(v => v.tanda))) void guardaCopia(t)
+  for (const t of new Set(viejos.map(v => v.tanda))) {
+    void guardaCopia(t)
+    void avisaTanda(t)
+  }
 }
 
 // Al acabar una tanda: volcado de la base de datos a data/viviendas/db.sql y commit de ese fichero solo.

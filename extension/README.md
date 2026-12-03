@@ -56,3 +56,15 @@ await fixture('idealista', 'anuncio-retirado', 'https://www.idealista.com/inmueb
 ```
 
 Se guardan en `lectores/__fixtures__/<web>-<nombre>.html` (+ `.json` con la URL y el estado HTTP).
+
+## Escaneo diario (1.6.0)
+
+- Ajustes → «Escaneo diario»: hora y correo (tabla `usuario`: `escaneo_diario`, `correo`).
+- La extensión (`chrome.alarms`, cada 15 min) pregunta a `GET /api/escaneo-diario`; si ya pasó la hora y hoy no hay
+  escaneo `auto`, lo lanza en una **ventana minimizada** sin enseñar nada (un captcha no se muestra: se salta esa web).
+  La dirección de la app la guarda al hablar con ella (`storage.local.app`, por defecto `http://localhost:3001`).
+- Al cerrarse la tanda, el servidor (`server/utils/correo.ts`) manda el resumen **solo si hay algo** (nuevas, bajadas,
+  retiradas marcadas, problemas), una vez por tanda (`escaneo.avisado`). SMTP en `.env` (ver `.env.example`).
+- Vista previa sin enviar: `/api/dev/correo?tanda=<uuid>`.
+- Arranque al iniciar sesión: `scripts/registra-arranque.ps1` (tarea de Windows → `scripts/arranque.ps1`: Docker, app
+  en 3001 y Chrome sin ventana). Quitar: `scripts/registra-arranque.ps1 -Quitar`.

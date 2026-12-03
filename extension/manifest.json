@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ser propietario — escáner",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "description": "Lee anuncios de vivienda de las webs que elijas en la app «Ser propietario» y se los envía. Solo actúa cuando pulsas «Escanear» en la app.",
   "minimum_chrome_version": "120",
   "background": {
@@ -13,7 +13,8 @@
   "permissions": [
     "scripting",
     "tabs",
-    "storage"
+    "storage",
+    "alarms"
   ],
   "host_permissions": [
     "https://www.idealista.com/*",

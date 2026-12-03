@@ -97,6 +97,11 @@ describe('obranuevaencordoba', () => {
       expect(p.promocion).toBeTruthy()
     }
     expect(pisos.filter(p => p.plano).length / pisos.length).toBeGreaterThan(0.8)
+    // Planta, del nombre del piso («ESC1.PRIMERO B» → 1ª planta, «ESC5.ATICO C» → Ático)
+    const planta = (u: string) => (pisos.find(p => p.unidad === u) as { planta?: string } | undefined)?.planta
+    expect(planta('ESC1.PRIMERO B')).toBe('1ª planta')
+    expect(planta('ESC2.SEGUNDO A')).toBe('2ª planta')
+    expect(planta('ESC5.ATICO C')).toBe('Ático')
     expect(pisos[0]!.telefono).toMatch(/^\+?\d{9,}$/)
     // Revisar: el piso sigue vivo mientras su fila esté en la tabla
     const r = L.obranuevaencordoba!.parseAnuncio!(pagina('obranuevaencordoba-ficha'), { status: 200, url: m.url, id: pisos[0]!.id }) as { estado: string, precio: number }

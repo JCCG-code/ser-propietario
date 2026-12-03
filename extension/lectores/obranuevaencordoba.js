@@ -113,12 +113,25 @@ globalThis.__lectores.obranuevaencordoba = {
         garaje: garajeFicha ? 'incluido' : null
       }]
     }
+    // Planta, del nombre del piso: «ESC1. 2º C» → «2ª planta», «BAJO A» → «Bajo»; «ESC1.PRIMERO B» → «1ª planta»
+    const ORD = { primero: 1, segundo: 2, tercero: 3, cuarto: 4, quinto: 5, sexto: 6, septimo: 7, octavo: 8 }
+    const plantaDe = (nombre) => {
+      const s = nombre.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+      if (/\bbajo\b/.test(s)) return 'Bajo'
+      if (/atico/.test(s)) return 'Ático'
+      const n = s.match(/(?:^|[\s.])(\d{1,2})\s*[ºª°o]/)?.[1] ?? ORD[s.match(/primero|segundo|tercero|cuarto|quinto|sexto|septimo|octavo/)?.[0]]
+      return n ? `${n}ª planta` : null
+    }
+    // Ascensor: solo si la descripción lo dice (la lista de «Características» de la web es una plantilla y no sirve)
+    const ascensor = /sin ascensor/i.test(cuerpo) ? 0 : /ascensor/i.test(cuerpo) ? 1 : null
     const pieza = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     return unidades.filter(u => u.precio).map(u => ({
       ...comun,
       id: `${slug}/${pieza(u.nombre)}`,
       titulo: `${titulo} · ${u.nombre}`,
       unidad: u.nombre,
+      planta: plantaDe(u.nombre),
+      ascensor,
       plano: u.plano,
       precio: u.precio,
       precio_mas_iva: u.mas_iva,

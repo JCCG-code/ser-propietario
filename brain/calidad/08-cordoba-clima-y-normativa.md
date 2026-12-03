@@ -43,3 +43,8 @@ actualizado: 2026-12-02
 - **Certificado de eficiencia energética** (obligatorio en venta).
 - **Actas de la comunidad** de los últimos años: derramas, problemas de estructura, cubierta, bajantes.
 - **GMU Córdoba**: protección, licencias, expedientes.
+
+## 5. Accesibilidad en obra nueva
+
+- **CTE DB-SUA 9, apartado 1.1.2**: un edificio de uso residencial vivienda en el que haya que salvar **más de dos plantas** desde una entrada accesible hasta alguna vivienda debe tener **ascensor accesible** [F, CTE DB-SUA, de memoria: contrastar con el texto vigente].
+- Consecuencia en la app (`esAccesible`, `shared/utils/valora.ts`): un piso de obra nueva sin dato de ascensor cuenta como accesible; si la web dice «sin ascensor», manda la web. En edificios nuevos de solo bajo + 2 plantas el ascensor no es obligatorio: preguntarlo [E].

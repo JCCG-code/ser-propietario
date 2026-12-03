@@ -24,6 +24,8 @@ export interface Ajustes {
   webs: string[]
   filtros: FiltrosEscaneo
   pesos: Pesos | null // null = los de serie (pesos.json)
+  escaneo_diario: string | null // «HH:MM»: la extensión escanea sola cada día; null = no
+  correo: string | null // a dónde mandar el resumen del escaneo diario (solo si hay novedades)
 }
 
 // Lo que la app necesita de un anuncio (sale de la tabla anuncio; ver server/utils/viviendas.ts)
@@ -98,8 +100,10 @@ export function exteriorDe(a: Pick<AnuncioApp, 'marcas' | 'categoria'>, manual?:
 }
 export const tieneExterior = (a: Pick<AnuncioApp, 'marcas' | 'categoria'>, manual?: boolean | null) => exteriorDe(a, manual) === 'si'
 export const tieneGaraje = (a: Pick<AnuncioApp, 'garaje'>) => a.garaje === 'incluido' || a.garaje === 'mencionado'
-export const esAccesible = (a: Pick<AnuncioApp, 'ascensor' | 'planta' | 'categoria'>) =>
-  a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa'
+// Obra nueva sin dato de ascensor: se da por accesible. El CTE (DB-SUA 9.1.1) obliga a poner ascensor en los edificios
+// de viviendas nuevos donde haya que subir más de dos plantas, y en la práctica las promociones en bloque lo llevan.
+export const esAccesible = (a: Pick<AnuncioApp, 'ascensor' | 'planta' | 'categoria' | 'obra_nueva'>) =>
+  a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa' || (a.obra_nueva && a.ascensor == null)
 
 export interface Evaluacion {
   motivos: string[] // por qué se descarta (alarmas, no vivienda, filtros del usuario)

@@ -52,7 +52,9 @@ export function ajustesDe(u: FilaUsuario): Ajustes {
     reforma_tope_m2: u.reformaTopeM2,
     webs: u.webs,
     filtros: u.filtros,
-    pesos: (u.pesos as Pesos | null) ?? null
+    pesos: (u.pesos as Pesos | null) ?? null,
+    escaneo_diario: u.escaneoDiario,
+    correo: u.correo
   }
 }
 
