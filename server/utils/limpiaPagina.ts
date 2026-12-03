@@ -16,4 +16,6 @@ export function limpiaPagina(html: string) {
     .replace(/(\b(?:userName|user_name|firstName|lastName|fullName|email|userEmail|phone|phoneNumber)"?\s*:\s*)(["'])(?:(?!\2)[^\\]|\\.)*\2/gi, '$1$2$2')
     // cualquier dirección de email que quede (las de la propia web no importan para los tests)
     .replace(EMAIL, 'usuario@ejemplo.invalid')
+    // claves de API de Google de la propia web (mapas): no son nuestras, pero el escáner de secretos de GitHub avisa
+    .replace(/AIza[\w-]{35}/g, 'AIza_CLAVE_TACHADA')
 }
