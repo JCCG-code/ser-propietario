@@ -472,14 +472,14 @@ COPY public.cambio (id, anuncio_clave, escaneo_id, fecha, tipo, antes, despues) 
 --
 
 COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado) FROM stdin;
-1	1	fotocasa:190956687	idealista:112610892	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	pendiente	2026-12-03 12:20:29.778581+01
-2	1	fotocasa:190956687	idealista:112607562	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	pendiente	2026-12-03 12:20:29.778581+01
-3	1	fotocasa:190956331	idealista:112610892	Parque Azahara · 2 dorm. · 82 y 82 m² · 186000 y 186000 €	pendiente	2026-12-03 12:20:29.778581+01
-4	1	fotocasa:190956331	idealista:112607562	Parque Azahara · 2 dorm. · 82 y 83 m² · 186000 y 186000 €	pendiente	2026-12-03 12:20:29.778581+01
-5	1	idealista:112610892	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	pendiente	2026-12-03 12:21:05.649921+01
-6	1	idealista:112607562	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	pendiente	2026-12-03 12:21:05.649921+01
-7	1	fotocasa:190956687	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	pendiente	2026-12-03 12:21:05.649921+01
-8	1	fotocasa:190956331	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	pendiente	2026-12-03 12:21:05.649921+01
+1	1	fotocasa:190956687	idealista:112610892	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01
+2	1	fotocasa:190956687	idealista:112607562	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01
+7	1	fotocasa:190956687	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:21:05.649921+01
+3	1	fotocasa:190956331	idealista:112610892	Parque Azahara · 2 dorm. · 82 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01
+4	1	fotocasa:190956331	idealista:112607562	Parque Azahara · 2 dorm. · 82 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01
+8	1	fotocasa:190956331	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:21:05.649921+01
+5	1	idealista:112610892	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:21:05.649921+01
+6	1	idealista:112607562	obranuevaencordoba:residencial-alameda-de-azahara	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:21:05.649921+01
 \.
 
 
@@ -489,6 +489,7 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado) FROM stdin;
 
 COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, latido, progreso, total_portal, paginas, leidos, completo, errores, resumen) FROM stdin;
 3	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	obranuevaencordoba	ok	2026-12-03 12:20:29.819633+01	2026-12-03 12:21:05.654+01	2026-12-03 12:21:05.638+01	{"nota": "7 anuncios leídos", "hecho": 8, "total": 8}	7	8	7	t	{}	{"leidos": 7, "nuevas": 3, "descartadas": 1, "fuera_de_filtros": 3, "quedan_sin_guardar": 0}
+4	d5fec3fd-8e0b-406e-bcfd-d3513d1f96d2	1	nuevas	idealista	detenido	2026-12-03 12:26:52.90418+01	2026-12-03 12:27:01.594+01	2026-12-03 12:27:00.806+01	{"nota": "60 anuncios leídos", "hecho": 2, "total": 63}	\N	\N	\N	\N	{}	\N
 1	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	idealista	ok	2026-12-03 12:10:49.698351+01	2026-12-03 12:15:11.237+01	2026-12-03 12:15:11.219+01	{"nota": "1470 anuncios leídos", "hecho": 49, "total": 63}	1885	49	1470	f	{"HTTP 504 en la página 50"}	{"leidos": 1470, "nuevas": 10, "descartadas": 3, "fuera_de_filtros": 1441, "quedan_sin_guardar": 16}
 2	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	fotocasa	ok	2026-12-03 12:15:11.278237+01	2026-12-03 12:20:29.786+01	2026-12-03 12:20:29.764+01	{"nota": "2159 anuncios leídos", "hecho": 72, "total": 72}	2221	72	2159	t	{}	{"leidos": 2159, "nuevas": 10, "descartadas": 75, "fuera_de_filtros": 1967, "quedan_sin_guardar": 107}
 \.
@@ -597,7 +598,7 @@ SELECT pg_catalog.setval('public.duplicado_id_seq', 8, true);
 -- Name: escaneo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.escaneo_id_seq', 3, true);
+SELECT pg_catalog.setval('public.escaneo_id_seq', 4, true);
 
 
 --
