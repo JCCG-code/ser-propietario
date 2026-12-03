@@ -5,8 +5,8 @@ useHead({
   htmlAttrs: { lang: 'es' }
 })
 
+// El título de la pestaña (con el avance del escaneo) lo pone BarraEscaneo
 useSeoMeta({
-  titleTemplate: t => (t ? `${t} · Ser propietario` : 'Ser propietario'),
   description: 'Búsqueda de vivienda en Córdoba: viviendas analizadas con su veredicto.'
 })
 
@@ -41,7 +41,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 const route = useRoute()
 const enlaces = computed(() => [
   { label: 'Viviendas', to: '/', icon: 'i-lucide-house', active: route.path === '/' || route.path.startsWith('/viviendas') },
-  { label: 'Guía de calidad', to: '/calidad', icon: 'i-lucide-hammer' },
+  { label: 'Motor', to: '/motor', icon: 'i-lucide-settings-2' },
+  { label: 'Guía de calidad', to: '/calidad', icon: 'i-lucide-hammer', badge: { label: 'Pronto', color: 'neutral' as const, variant: 'subtle' as const, size: 'sm' as const } },
   { label: 'Ajustes', to: '/ajustes', icon: 'i-lucide-sliders-horizontal' }
 ])
 </script>
@@ -56,27 +57,19 @@ const enlaces = computed(() => [
       <UNavigationMenu :items="enlaces" />
 
       <template #right>
-        <UTooltip text="Motor: cómo se puntúan los barrios">
-          <UButton
-            to="/motor"
-            icon="i-lucide-settings-2"
-            label="Motor"
-            color="neutral"
-            :variant="route.path.startsWith('/motor') ? 'soft' : 'ghost'"
-            class="hidden sm:inline-flex"
-          />
-        </UTooltip>
         <UColorModeButton />
       </template>
 
       <template #body>
         <UNavigationMenu
-          :items="[...enlaces, { label: 'Motor (barrios)', to: '/motor', icon: 'i-lucide-settings-2' }]"
+          :items="enlaces"
           orientation="vertical"
           class="-mx-2.5"
         />
       </template>
     </UHeader>
+
+    <BarraEscaneo />
 
     <UMain>
       <NuxtPage />

@@ -77,13 +77,9 @@ const hermanos = computed(() => {
 
 <template>
   <UContainer class="py-8">
-    <UButton
-      to="/"
-      icon="i-lucide-arrow-left"
-      label="Viviendas"
-      color="neutral"
-      variant="link"
-      class="-ml-2.5 mb-2"
+    <UBreadcrumb
+      :items="[{ label: 'Viviendas', to: '/', icon: 'i-lucide-house' }, { label: p?.titulo ?? 'Vivienda' }]"
+      class="mb-2"
     />
 
     <UEmpty
@@ -96,6 +92,17 @@ const hermanos = computed(() => {
     <template v-else-if="v && p">
       <UPageHeader :title="p.titulo">
         <template #links>
+          <UFieldGroup>
+            <UButton
+              v-for="e in (['favorita', 'visitada', 'descartada'] as const)"
+              :key="e"
+              :icon="{ favorita: 'i-lucide-heart', visitada: 'i-lucide-footprints', descartada: 'i-lucide-thumbs-down' }[e]"
+              :label="{ favorita: 'Me interesa', visitada: 'Visitada', descartada: 'Descartar' }[e]"
+              :color="v.marca === e ? ({ favorita: 'error', visitada: 'primary', descartada: 'warning' } as const)[e] : 'neutral'"
+              :variant="v.marca === e ? 'solid' : 'outline'"
+              @click="marcar(v.id, { marca: v.marca === e ? null : e })"
+            />
+          </UFieldGroup>
           <UButton
             label="Juntar con otra…"
             icon="i-lucide-merge"
@@ -176,7 +183,7 @@ const hermanos = computed(() => {
       />
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr]">
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--ui-header-height)+var(--barra-escaneo,0px)+1rem)] lg:max-h-[calc(100vh-var(--ui-header-height)-var(--barra-escaneo,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:pe-1">
           <div class="aspect-[16/10] rounded-lg overflow-hidden bg-muted">
             <img
               v-if="p.img && !fallo"
@@ -336,20 +343,14 @@ const hermanos = computed(() => {
           </UCard>
 
           <UCard>
-            <div class="flex gap-1 mb-2">
-              <UButton
-                v-for="e in (['favorita', 'visitada', 'descartada'] as const)"
-                :key="e"
-                size="sm"
-                :label="{ favorita: 'Me interesa', visitada: 'Visitada', descartada: 'Descartada' }[e]"
-                :variant="v.marca === e ? 'solid' : 'outline'"
-                color="neutral"
-                @click="marcar(v.id, { marca: v.marca === e ? null : e })"
-              />
-            </div>
+            <template #header>
+              <h3 class="font-semibold">
+                Mis notas
+              </h3>
+            </template>
             <UTextarea
               v-model="nota"
-              placeholder="Mis notas"
+              placeholder="Lo que quieras recordar de esta vivienda…"
               autoresize
               class="w-full"
               @blur="nota !== (v.nota ?? '') && marcar(v.id, { nota: nota || null })"

@@ -81,6 +81,18 @@ globalThis.__lectores.idealista = {
     return { items: p.items, total: p.total, totalPaginas, fin: (p.total && vistos.size >= p.total) || (totalPaginas && n >= totalPaginas), memo: { vistos: [...vistos] } }
   },
 
+  // Datos de la ficha que el listado no trae: baños (y cochera y extras, más fiables que las líneas de descripción del listado).
+  detalles(d) {
+    const C = globalThis.__comun
+    const caract = [...d.querySelectorAll('.details-property li, .details-property-feature-one li, .details-property-feature-two li')].map(li => C.texto(li))
+    if (!caract.length) return {}
+    const todo = caract.join(' · ')
+    const banos = Number(todo.match(/(\d+)\s*baños?\b/i)?.[1]) || null
+    const garaje = /plaza de garaje incluida/i.test(todo) ? 'incluido' : /plaza de garaje/i.test(todo) ? 'opcional' : 'no'
+    const marcas = C.marcas(todo).filter(m => m.startsWith('+') && !['+reformar', '+reformado', '+garaje'].includes(m))
+    return { banos, garaje, marcas }
+  },
+
   parseAnuncio(html, { status, urlFinal, id }) {
     const C = globalThis.__comun
     if (status === 404 || status === 410) return { estado: 'retirado', motivo: `HTTP ${status}` }
@@ -91,7 +103,7 @@ globalThis.__lectores.idealista = {
       return { estado: 'retirado', motivo: 'La web dice que el anuncio ya no está' }
     }
     if (urlFinal && id && !urlFinal.includes(`/inmueble/${id}`)) return { estado: 'retirado', motivo: 'El anuncio redirige a otra página' }
-    if (precio) return { estado: 'vivo', precio }
+    if (precio) return { estado: 'vivo', precio, ...this.detalles(d) }
     if (C.esCaptcha(html)) return { estado: 'desconocido', captcha: true, motivo: 'captcha' }
     return { estado: 'desconocido', motivo: 'Página no reconocida' }
   },

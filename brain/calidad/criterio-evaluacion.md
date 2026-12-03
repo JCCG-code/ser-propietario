@@ -80,3 +80,6 @@ La época no puntúa; sirve para saber dónde mirar primero.
 | El ITP salta de 3,5 % a 7 % en 150.000 €: una casa a 149.900 € ahorra ~5.000 € frente a una a 151.000 € | Fijarse en precios justo por encima de 150k: puede compensar negociar por debajo |
 | La cochera ofrecida aparte en el centro histórico cuesta ~35.000 € + ITP | En el casco, sumarla al coste total si se quiere cochera |
 | Memorias de obra nueva con «o similar», «Climalit o similar», solo preinstalación de A/A | Pedir U y factor solar de ventanas y contar 2–5k de climatización |
+| Los m² de la ficha de idealista no siempre cuadran con el texto (idealista:113009333: ficha 100 m², texto «dos plantas de 97 m²») | Confirmar los m² en el Catastro; para el tope por m² usar los útiles de la vivienda, sin contar la cochera |
+| «No están incluidos los honorarios de la Agencia» en el texto (2026-12-03) | Preguntar si los paga el comprador; en ese caso sumar ~3 % + IVA al coste total |
+| Casas de 1990–2005 «para entrar a vivir» con certificado G y sin calefacción | Estructura 🟢, pero contar ventanas + climatización + azotea (~20–40k) como reforma necesaria |

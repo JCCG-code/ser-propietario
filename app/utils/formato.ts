@@ -7,3 +7,15 @@ export function colorNota(v: number): 'success' | 'warning' | 'error' {
 
 // Clases literales para que Tailwind las genere (no vale `text-${color}`).
 export const TEXTO_COLOR = { success: 'text-success', warning: 'text-warning', error: 'text-error', info: 'text-info', neutral: 'text-muted' } as const
+
+// «hoy 13:27», «ayer 9:05», «hace 3 días», «12 nov»: fechas cercanas como las diría una persona
+export function cuando(iso: string | null | undefined) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  const hora = d.toLocaleTimeString('es-ES', { hour: 'numeric', minute: '2-digit' })
+  const dias = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5)
+  if (dias === 0) return `hoy ${hora}`
+  if (dias === 1) return `ayer ${hora}`
+  if (dias < 7) return `hace ${dias} días`
+  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' })
+}

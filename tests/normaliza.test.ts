@@ -44,3 +44,13 @@ describe('limpiaPagina (privacidad de las páginas de prueba)', async () => {
     expect(JSON.parse(r.match(/<script>(.*)<\/script>/)![1]!).t).toBe('a\ninfo@x.es')
   })
 })
+
+describe('títulos legibles (fotocasa da el tipo en inglés)', async () => {
+  const { tituloLegible, tipoLegible } = await import('../shared/utils/titulos')
+  it('traduce tipo y título, y usa el barrio de la app', () => {
+    expect(tipoLegible('House_Chalet')).toBe('Casa o chalet')
+    expect(tituloLegible({ titulo: 'Flat en Poniente-Norte - Miralbaida - Parque Azahara', tipo: 'Flat', barrio: 'Parque Azahara' })).toBe('Piso en Parque Azahara')
+    expect(tituloLegible({ titulo: 'Piso en calle Mayor, Centro', tipo: 'Piso', barrio: 'Centro' })).toBe('Piso en calle Mayor, Centro')
+    expect(tituloLegible({ titulo: null, tipo: 'Flat', barrio: 'Centro' })).toBe('Piso en Centro')
+  })
+})

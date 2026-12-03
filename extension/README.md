@@ -43,7 +43,7 @@ globalThis.__lectores.<id> = {
 
 `app → puente.js → sw.js` → por cada web activa del usuario:
 `POST /api/escaneos` → pestaña → `pagina(1..n)` (con `PATCH /api/escaneos/:id` de progreso; si responde `detenido`, para) →
-`POST …/listado` (guarda las nuevas, actualiza las guardadas que salen; responde qué fotos huellar y qué guardados no salieron) → huella dHash de esas fotos → `POST …/huellas` → si el listado se leyó entero, `anuncio()` de cada guardado que no salió → `POST …/revision` → `POST …/fin`.
+`POST …/listado` (guarda las nuevas, actualiza las guardadas que salen; responde qué fotos huellar y qué guardados no salieron) → huella dHash de esas fotos → `POST …/huellas` → `anuncio()` de cada guardado sin baños (idealista no los da en el listado: se leen de la ficha, con cochera y extras) y, si el listado se leyó entero, de cada guardado que no salió (salvo los ya fuera de los filtros del usuario) → `POST …/revision` → `POST …/fin`.
 
 ## Guardar páginas de prueba
 

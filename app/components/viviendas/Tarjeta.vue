@@ -5,7 +5,14 @@ const emit = defineEmits<{ marcar: [marca: Marca | null], selecciona: [si: boole
 const p = computed(() => props.v.principal)
 const enlace = computed(() => `/viviendas/${props.v.id}`)
 const lugar = computed(() => p.value.barrio ?? p.value.zona_portal ?? 'Zona sin identificar')
-const extras = computed(() => p.value.marcas.filter(m => MARCA[m]).slice(0, 4))
+const todosExtras = computed(() => p.value.marcas.filter(m => MARCA[m]))
+const extras = computed(() => todosExtras.value.slice(0, 4))
+const tipo = computed(() => p.value.obra_nueva ? 'Obra nueva' : p.value.tipo ?? (p.value.categoria === 'casa' ? 'Casa' : 'Piso'))
+const planta = computed(() => {
+  const x = p.value.planta
+  if (!x || p.value.categoria === 'casa') return null
+  return /^\d+$/.test(x) ? `${x}ª planta` : x
+})
 const colorCoste = computed(() => ({ ok: 'success', justo: 'warning', fuera: 'error' } as const)[p.value.nivel ?? 'fuera'])
 const etiquetas = computed(() => props.v.cambios.map(etiquetaCambio).filter((e): e is Etiqueta => !!e))
 // Sin cambios en el último escaneo: diferencia total desde que se vio por primera vez
@@ -102,27 +109,21 @@ function alterna(m: Marca) {
 
     <div class="p-3 flex-1 flex flex-col gap-2">
       <div class="flex items-baseline justify-between gap-2">
-        <span class="text-lg font-semibold">{{ p.precio ? euros(p.precio) : 'Sin precio' }}</span>
-        <div class="flex flex-wrap justify-end gap-1">
-          <UBadge
-            v-for="a in v.anuncios"
+        <span class="text-xl font-semibold tabular-nums">{{ p.precio ? euros(p.precio) : 'Sin precio' }}</span>
+        <span class="truncate text-xs text-muted">
+          <template
+            v-for="(a, i) in v.anuncios"
             :key="a.clave"
-            :color="a.estado_anuncio === 'retirado' ? 'neutral' : 'primary'"
-            variant="subtle"
-            size="sm"
-            :class="{ 'line-through': a.estado_anuncio === 'retirado' }"
-          >
-            {{ NOMBRE_WEB[a.fuente] ?? a.fuente }}{{ v.anuncios.length > 1 && a.precio ? ` ${num(a.precio / 1000)}k` : '' }}
-          </UBadge>
-        </div>
+          ><span v-if="i"> · </span><span :class="{ 'line-through': a.estado_anuncio === 'retirado' }">{{ NOMBRE_WEB[a.fuente] ?? a.fuente }}</span></template>
+        </span>
       </div>
       <NuxtLink
         :to="enlace"
-        class="text-sm text-toned line-clamp-1 hover:underline"
+        class="line-clamp-1 font-medium hover:underline"
       >
-        {{ lugar }}<span
+        {{ tipo }} en {{ lugar }}<span
           v-if="p.calle"
-          class="text-muted"
+          class="font-normal text-muted"
         > · {{ p.calle }}</span>
       </NuxtLink>
       <p
@@ -134,11 +135,12 @@ function alterna(m: Marca) {
           class="align-middle"
         /> {{ p.promocion }}<span v-if="p.unidad"> · {{ p.unidad }}</span>
       </p>
-      <div class="text-sm text-muted flex flex-wrap gap-x-3">
+      <div class="flex flex-wrap gap-x-3 text-sm text-muted">
         <span v-if="p.m2">{{ num(p.m2) }} m²</span>
         <span v-if="p.hab">{{ p.hab }} dorm.</span>
-        <span>{{ p.categoria === 'casa' ? 'Casa' : p.obra_nueva ? 'Obra nueva' : 'Piso' }}</span>
-        <span v-if="!p.obra_nueva">{{ ESTADO[p.estado] }}</span>
+        <span v-if="p.banos">{{ p.banos }} {{ p.banos === 1 ? 'baño' : 'baños' }}</span>
+        <span v-if="planta">{{ planta }}</span>
+        <span v-if="!p.obra_nueva && p.estado !== 'desconocido'">{{ ESTADO[p.estado] }}</span>
       </div>
 
       <div
@@ -154,6 +156,13 @@ function alterna(m: Marca) {
           variant="subtle"
           size="sm"
         />
+        <UBadge
+          v-if="todosExtras.length > extras.length"
+          :label="`+${todosExtras.length - extras.length}`"
+          color="neutral"
+          variant="subtle"
+          size="sm"
+        />
       </div>
 
       <UAlert
@@ -161,12 +170,15 @@ function alterna(m: Marca) {
         color="warning"
         variant="subtle"
         icon="i-lucide-copy"
-        :title="v.duplicados.length > 1 ? `${v.duplicados.length} posibles duplicados` : 'Posible misma casa en otro anuncio'"
+        :title="v.duplicados.length > 1 ? `${v.duplicados.length} posibles repetidas` : 'Posible repetida'"
         :ui="{ root: 'p-2', title: 'text-xs' }"
         :actions="[{ label: 'Decidir', to: enlace, size: 'xs', color: 'warning', variant: 'soft' }]"
       />
 
-      <div class="mt-auto pt-1 grid grid-cols-3 gap-1 text-center text-xs">
+      <div
+        class="mt-auto grid gap-1 pt-1 text-center text-xs"
+        :class="v.analisis ? 'grid-cols-3' : 'grid-cols-2'"
+      >
         <div class="rounded bg-elevated p-1">
           <div class="text-muted">
             Zona
@@ -180,7 +192,7 @@ function alterna(m: Marca) {
         </div>
         <div class="rounded bg-elevated p-1">
           <div class="text-muted">
-            Con todo
+            Coste total
           </div>
           <div
             :class="TEXTO_COLOR[colorCoste]"
@@ -189,15 +201,18 @@ function alterna(m: Marca) {
             {{ p.coste.total ? `${num(p.coste.total / 1000)}k` : '?' }}
           </div>
         </div>
-        <div class="rounded bg-elevated p-1">
+        <div
+          v-if="v.analisis"
+          class="rounded bg-elevated p-1"
+        >
           <div class="text-muted">
             Calidad
           </div>
           <div
-            :class="v.analisis ? TEXTO_COLOR[COLOR_VEREDICTO[v.analisis.veredicto]] : 'text-dimmed'"
+            :class="TEXTO_COLOR[COLOR_VEREDICTO[v.analisis.veredicto]]"
             class="font-semibold"
           >
-            {{ v.analisis ? TEXTO_VEREDICTO[v.analisis.veredicto] : 'Sin analizar' }}
+            {{ TEXTO_VEREDICTO[v.analisis.veredicto] }}
           </div>
         </div>
       </div>
@@ -226,7 +241,7 @@ function alterna(m: Marca) {
             icon="i-lucide-heart"
             size="sm"
             :color="v.marca === 'favorita' ? 'error' : 'neutral'"
-            :variant="v.marca === 'favorita' ? 'soft' : 'ghost'"
+            :variant="v.marca === 'favorita' ? 'solid' : 'ghost'"
             aria-label="Me interesa"
             @click="alterna('favorita')"
           />
@@ -236,7 +251,7 @@ function alterna(m: Marca) {
             icon="i-lucide-footprints"
             size="sm"
             :color="v.marca === 'visitada' ? 'primary' : 'neutral'"
-            :variant="v.marca === 'visitada' ? 'soft' : 'ghost'"
+            :variant="v.marca === 'visitada' ? 'solid' : 'ghost'"
             aria-label="Visitada"
             @click="alterna('visitada')"
           />
@@ -246,7 +261,7 @@ function alterna(m: Marca) {
             icon="i-lucide-thumbs-down"
             size="sm"
             :color="v.marca === 'descartada' ? 'warning' : 'neutral'"
-            :variant="v.marca === 'descartada' ? 'soft' : 'ghost'"
+            :variant="v.marca === 'descartada' ? 'solid' : 'ghost'"
             aria-label="Descartar"
             @click="alterna('descartada')"
           />
@@ -256,16 +271,18 @@ function alterna(m: Marca) {
             :a="p"
             compacto
           />
-          <UButton
-            v-if="p.url"
-            :to="p.url"
-            target="_blank"
-            icon="i-lucide-external-link"
-            size="sm"
-            color="neutral"
-            variant="ghost"
-            label="Anuncio"
-          />
+          <UTooltip :text="`Abrir el anuncio en ${NOMBRE_WEB[p.fuente] ?? p.fuente}`">
+            <UButton
+              v-if="p.url"
+              :to="p.url"
+              target="_blank"
+              icon="i-lucide-external-link"
+              size="sm"
+              color="neutral"
+              variant="ghost"
+              label="Anuncio"
+            />
+          </UTooltip>
         </div>
       </div>
     </template>

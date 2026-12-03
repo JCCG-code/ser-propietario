@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ser propietario — escáner",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Lee anuncios de vivienda de las webs que elijas en la app «Ser propietario» y se los envía. Solo actúa cuando pulsas «Escanear» en la app.",
   "minimum_chrome_version": "120",
   "background": {

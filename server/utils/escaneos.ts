@@ -123,14 +123,21 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
   // Fotos pendientes de huella, y guardados de esta web que no han salido en el listado (para abrirlos uno a uno).
   // Si el listado no se leyó entero (error o corte), no se abre nada: faltar en él no significaría nada.
   const negra = (await db.select().from(tablas.listaNegra).where(eq(tablas.listaNegra.usuarioId, e.usuarioId))).map(x => x.anuncioClave)
-  const objetivos = meta.completo
-    ? (await db.select({ clave: tablas.anuncio.clave, id: tablas.anuncio.idPortal, url: tablas.anuncio.url, precio: tablas.anuncio.precio }).from(tablas.anuncio)
-        .where(and(eq(tablas.anuncio.fuente, e.fuente), eq(tablas.anuncio.estado, 'activo')))).filter(a => !filas.has(a.clave) && !negra.includes(a.clave))
-    : []
+  // Se abren también las que no tienen baños (idealista no los da en el listado) y no las que ya están fuera de los
+  // filtros del usuario (descartadas: no hace falta seguirlas). Si el listado no se leyó entero, solo las sin baños.
+  const [u] = await db.select().from(tablas.usuario).where(eq(tablas.usuario.id, e.usuarioId))
+  const aj = ajustesDe(u!)
+  const motor = motorDe(aj)
+  const activas = await db.select().from(tablas.anuncio).where(and(eq(tablas.anuncio.fuente, e.fuente), eq(tablas.anuncio.estado, 'activo')))
+  const objetivos = activas
+    .filter(a => !negra.includes(a.clave) && (a.banos == null || (meta.completo && !filas.has(a.clave))))
+    .filter(a => a.banos == null || !valora(aApp(a, []), aj, motor).motivos.some(m => m.startsWith('Fuera de tus filtros')))
+    .map(a => ({ clave: a.clave, id: a.idPortal, url: a.url, precio: a.precio }))
   return { ...r, huellas: await sinHuellas(e.fuente), objetivos }
 }
 
-export interface ResultadoRevision { clave: string, estado: 'vivo' | 'retirado' | 'desconocido', precio?: number | null, motivo?: string }
+// Al abrir la ficha, el lector puede traer datos que el listado no da (idealista: baños, cochera, extras).
+export interface ResultadoRevision { clave: string, estado: 'vivo' | 'retirado' | 'desconocido', precio?: number | null, motivo?: string, banos?: number | null, garaje?: string | null, marcas?: string[] }
 
 export async function procesaRevision(e: Escaneo, resultados: ResultadoRevision[]) {
   const db = useDb()
@@ -146,6 +153,15 @@ export async function procesaRevision(e: Escaneo, resultados: ResultadoRevision[
     if (x.estado === 'vivo') {
       await visto(e, g, { precio: x.precio ?? null }, r, true)
       suma(r, 'vivas')
+      const ficha: Partial<typeof tablas.anuncio.$inferInsert> = {}
+      if (x.banos != null && x.banos !== g.banos) ficha.banos = x.banos
+      if (x.garaje && x.garaje !== g.garaje) ficha.garaje = x.garaje === 'no' ? null : x.garaje
+      const extra = (x.marcas ?? []).filter(m => m.startsWith('+') && !g.marcas.includes(m))
+      if (extra.length) ficha.marcas = [...g.marcas, ...extra]
+      if (Object.keys(ficha).length) {
+        await db.update(tablas.anuncio).set(ficha).where(eq(tablas.anuncio.clave, g.clave))
+        suma(r, 'fichas_completadas')
+      }
     } else if (x.estado === 'retirado') {
       if (g.estado !== 'retirado') {
         await db.update(tablas.anuncio).set({ estado: 'retirado', retiradoDesde: ahora, ultimaRevision: ahora, dudas: 0 }).where(eq(tablas.anuncio.clave, g.clave))

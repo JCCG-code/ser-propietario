@@ -46,10 +46,7 @@ onMounted(() => setTimeout(detecta, 400))
 
 <template>
   <UContainer class="py-8 max-w-3xl">
-    <UPageHeader
-      title="Ajustes"
-      description="Tu presupuesto, qué webs escanear y qué buscar en ellas. Se guardan en la base de datos."
-    >
+    <UPageHeader title="Ajustes">
       <template #links>
         <UButton
           label="Guardar"
@@ -71,8 +68,7 @@ onMounted(() => setTimeout(detecta, 400))
             Presupuesto
           </h2>
           <p class="text-sm text-muted">
-            Con todo: compra + impuestos + gastos + reforma. La nota «dinero» va de 100 (hasta el ideal) a 60 (en el objetivo) y a 0 (en el máximo).
-            Por encima del máximo, la vivienda queda deshabilitada.
+            Coste total: compra, impuestos, gastos y reforma. Por encima del máximo, la vivienda se descarta.
           </p>
         </template>
         <div class="grid gap-4 sm:grid-cols-3">
@@ -143,7 +139,7 @@ onMounted(() => setTimeout(detecta, 400))
       <UCard>
         <template #header>
           <h2 class="font-semibold">
-            Qué buscar
+            Filtros de búsqueda
           </h2>
           <p class="text-sm text-muted">
             Filtros de búsqueda: deciden qué viviendas se guardan al escanear (precio, superficie, dormitorios y baños van en la búsqueda de cada web; el resto lo aplica la app). Las guardadas que dejen de cumplirlos pasan a «Descartadas». Para filtrar lo que ves, usa los filtros de la lista.

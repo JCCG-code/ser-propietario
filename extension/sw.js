@@ -205,9 +205,9 @@ async function corre(t) {
           await envia()
           throw captcha()
         }
-        lote.push({ clave: o.clave, estado: r.estado, precio: r.precio ?? null, motivo: r.motivo })
+        lote.push({ clave: o.clave, estado: r.estado, precio: r.precio ?? null, motivo: r.motivo, banos: r.banos, garaje: r.garaje, marcas: r.marcas })
         if (lote.length >= 10) await envia()
-        await latido(i + 1, pendientes.length, `Comprobando los que no salen en el listado: ${i + 1} de ${pendientes.length}`)
+        await latido(i + 1, pendientes.length, `Abriendo fichas (siguen publicadas, baños…): ${i + 1} de ${pendientes.length}`)
       }
       await envia()
 
