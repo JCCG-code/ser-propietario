@@ -239,7 +239,9 @@ CREATE TABLE public.escaneo (
     leidos integer,
     completo boolean,
     errores text[] DEFAULT '{}'::text[] NOT NULL,
-    resumen jsonb
+    resumen jsonb,
+    auto boolean DEFAULT false NOT NULL,
+    avisado timestamp with time zone
 );
 
 
@@ -288,7 +290,9 @@ CREATE TABLE public.usuario (
     reforma_tope_m2 integer NOT NULL,
     webs text[] DEFAULT '{}'::text[] NOT NULL,
     filtros jsonb NOT NULL,
-    pesos jsonb
+    pesos jsonb,
+    escaneo_diario text,
+    correo text
 );
 
 
@@ -322,7 +326,8 @@ CREATE TABLE public.vivienda (
     creada timestamp with time zone DEFAULT now() NOT NULL,
     marca text,
     nota text,
-    principal text
+    principal text,
+    exterior boolean
 );
 
 
@@ -417,6 +422,8 @@ COPY drizzle.__drizzle_migrations (id, hash, created_at) FROM stdin;
 4	1e8f7e861e380c8139d5161d54f6a15a7f75316dda7133d8a3d9bb5a29908e26	1796297897921
 5	90a4ac265dd1c026dfb2286b732b096483239399e9a5da7461146d93b3d26c6a	1796299544311
 6	4afa9afdd138294c1c2e8bf991175da978259b6d1590f528ce903c5eea6a9c4d	1796299545482
+7	cf339b511b811eb6e1abc6fbc23a12cc0d675ee53ba2e709d7da45d96efca6fc	1796311154631
+8	8c5f81300a92a55a0c57f41fa0fb96927c7f28744e77369f8c66d8da17b22c5e	1796314532816
 \.
 
 
@@ -426,6 +433,7 @@ COPY drizzle.__drizzle_migrations (id, hash, created_at) FROM stdin;
 
 COPY public.analisis (id, usuario_id, anuncio_clave, fecha, datos) FROM stdin;
 1	1	idealista:113009333	2026-12-03 14:21:37.146042+01	{"clave": "idealista:113009333", "fecha": "2026-12-03", "a_favor": ["Precio muy bajo: 139.900 € para una casa de dos plantas con cochera, patio, azotea y dos trasteros.", "Por debajo de 150.000 €: ITP al 3,5 %.", "Estructura de 2000, mejor que la de tu casa de referencia (1987).", "Exterior propio por partida doble (patio y azotea), ideal para los gatos.", "Cochera grande que también sirve de taller o almacén.", "Barrio en el puesto 8 de 67 para casas; a 18 minutos andando de las Tendillas."], "reforma": {"partidas": [{"max": 11000, "min": 6000, "partida": "Ventanas de aluminio con RPT o PVC con doble vidrio de control solar (~15 m² de huecos)"}, {"max": 6000, "min": 3000, "partida": "Bomba de calor: 3–4 splits inverter (salón y dormitorios)"}, {"max": 14500, "min": 7000, "partida": "Reimpermeabilizar y aislar la azotea (peor caso, ~97 m²)"}, {"max": 4500, "min": 2500, "partida": "Revisión eléctrica + certificado (CIE) y pintura completa"}, {"max": 5400, "min": 2800, "partida": "Imprevistos (15 %)"}], "total_max": 41400, "total_min": 21300}, "resumen": "Adosado de dos plantas (unos 97 m² cada una): abajo cochera grande, aseo y trastero; arriba 3 dormitorios, salón, cocina con salida a patio y baño, más azotea con otro trastero. La estructura es de una época sin riesgo de aluminosis y la casa está cuidada, pero la envolvente es la de origen: certificado energético G, ventanas de aluminio probablemente sin rotura de puente térmico y sin calefacción. Incluso con ventanas nuevas, climatización y aislamiento de la azotea, el total queda unos 40.000–55.000 € por debajo de tus 220.000 €. Antes de seguir, comprueba si pagas tú los honorarios de la agencia y cuántos m² tiene en el Catastro.", "titular": "Casa del año 2000 con cochera, patio y azotea, para entrar a vivir: muy por debajo del presupuesto, pero fría en invierno y calurosa en verano (certificado G, sin calefacción).", "elementos": [{"nota": "🟢", "grupo": "A", "porque": "Construida en 2000 según el anuncio: hormigón armado y viguetas de después de 1977, sin riesgo de aluminosis. Falta confirmar el año en el Catastro.", "elemento": "Cimentación y estructura"}, {"nota": "🟢", "grupo": "A", "porque": "En las fotos no se ven flechas ni grietas; los techos de la planta baja están rectos.", "elemento": "Forjados"}, {"nota": "🟡", "grupo": "B", "porque": "Certificado energético G (el peor). Ladrillo de la NBE-CT-79 con poco aislamiento. Sin calefacción.", "elemento": "Fachada y aislamiento"}, {"nota": "❓", "grupo": "B", "porque": "Azotea transitable con baldosa de barro; no se sabe si alguna vez se ha reimpermeabilizado o aislado. Ahí entra casi todo el calor del verano a los dormitorios.", "elemento": "Cubierta (azotea)"}, {"nota": "❓", "grupo": "B", "porque": "En la cochera, una pared tiene manchas y parches de yeso. Puede ser solo un arreglo o humedad por capilaridad: mirarlo en la visita.", "elemento": "Humedades"}, {"nota": "🟡", "grupo": "C", "porque": "Aluminio blanco y oscuro de origen, con persianas y rejas; por la época y el certificado G, casi seguro sin RPT y con vidrio simple o doble básico.", "elemento": "Ventanas"}, {"nota": "🟢", "grupo": "C", "porque": "Tiene persianas en dormitorios y salón, y el patio está alicatado y cerrado (fresco).", "elemento": "Protección solar"}, {"nota": "🟢", "grupo": "D", "porque": "Del año 2000: toma de tierra, diferencial y cobre o multicapa. Basta una revisión.", "elemento": "Electricidad y fontanería"}, {"nota": "🟡", "grupo": "D", "porque": "No tiene calefacción y no se ven aparatos de aire acondicionado: hay que poner bomba de calor por estancias.", "elemento": "Climatización"}, {"nota": "🟢", "grupo": "E", "porque": "Mármol y terrazo en buen estado; baño y cocina del año 2000, anticuados pero funcionales («para entrar a vivir»). Cambiarlos es opcional.", "elemento": "Suelos, baños y cocina"}], "en_contra": ["Certificado G y sin calefacción: sin ventanas nuevas y sin aislar la azotea, la planta de arriba será muy calurosa en verano.", "La vivienda propiamente dicha está en una sola planta (~85–90 m² útiles); la planta baja es cochera.", "Las escaleras entre la cochera, la vivienda y la azotea pueden ser un problema más adelante.", "Zona inundable en el periodo de 500 años (riesgo bajo, pero puede encarecer el seguro).", "Baño y cocina anticuados: no hay que cambiarlos, pero si quieres reformarlos suma 10.000–25.000 €."], "preguntas": ["¿Los honorarios de la agencia los paga el comprador? El anuncio dice que no están incluidos en el precio; si es así, son unos 4.000–5.000 € más.", "Referencia catastral y nota simple: año, m² construidos (el anuncio dice 100 m² pero describe dos plantas de 97 m²) y que la azotea, el trastero de arriba y la cochera estén declarados.", "Certificado energético completo (consumo y qué recomienda mejorar).", "¿Cuándo se impermeabilizó la azotea por última vez? ¿Ha habido goteras?", "Las manchas de la pared de la cochera: ¿humedad o un arreglo?", "¿De qué material son las ventanas? ¿Tienen doble vidrio?", "Dirección exacta: la zona es inundable en el periodo de 500 años; comprobar que la calle no esté en la de 100 años."], "veredicto": "amarillo", "coste_total": {"max": 188200, "min": 168100}}
+2	1	idealista:108028426	2026-12-03 16:38:34.930652+01	{"clave": "idealista:108028426", "fecha": "2026-12-03", "a_favor": ["Exterior doble: patio y azotea amplia.", "Cochera y trastero.", "Valdeolleros es un barrio con todos los servicios."], "reforma": {"partidas": [{"max": 132000, "min": 88000, "partida": "Opción reforma integral (~110 m² útiles × 800–1.200 €/m², sin contar refuerzo de estructura)"}, {"max": 8000, "min": 3000, "partida": "Retirada de fibrocemento y nueva cubierta (incluida arriba solo en parte)"}], "total_max": 140000, "total_min": 91000}, "resumen": "Casa de 1950 en Valdeolleros con 135 m² construidos en dos plantas, patio, azotea, cochera y trastero. El vendedor la anuncia como para derribar y la vende como oportunidad de inversión. Con 165.000 € de precio y el ITP al 7 %, solo te quedan unos 41.000 € para obra: unos 380 €/m², muy por debajo de lo que costaría una reforma integral de una casa de 1950 (800–1.200 €/m²) o una casa nueva (1.300–1.800 €/m²). Por cualquier camino el total supera los 240.000 €.", "titular": "El propio anuncio dice que la casa es «para derribar»: es un solar con casa vieja, y rehacerla o reformarla se sale de tu presupuesto.", "elementos": [{"nota": "🔴", "grupo": "A", "porque": "El vendedor dice «para derribar». Es de 1950 (autarquía: hormigones pobres y calidad muy variable). Sin un informe técnico que diga lo contrario, cuenta como descarte.", "elemento": "Estructura y cimentación"}, {"nota": "❓", "grupo": "A", "porque": "No se ven en las fotos. De 1950 pueden ser mixtos o de madera.", "elemento": "Forjados"}, {"nota": "🔴", "grupo": "B", "porque": "El patio y algunas estancias de la azotea están cubiertos con chapa ondulada gris; de antes de 2002, probablemente fibrocemento (amianto). Habría que retirarla con una empresa autorizada.", "elemento": "Cubiertas"}, {"nota": "🔴", "grupo": "B", "porque": "Pintura levantada y manchas en la parte baja de las paredes de los dormitorios: típico de humedad por capilaridad.", "elemento": "Humedades"}, {"nota": "🟡", "grupo": "B", "porque": "Muros de 1950 sin aislamiento. El certificado energético es E.", "elemento": "Fachada y aislamiento"}, {"nota": "🟡", "grupo": "C", "porque": "Aluminio antiguo con vidrio simple y rejas.", "elemento": "Ventanas"}, {"nota": "🟡", "grupo": "D", "porque": "Antiguas. Tiene un split de aire acondicionado, pero la electricidad y la fontanería habría que rehacerlas.", "elemento": "Instalaciones"}, {"nota": "🟡", "grupo": "E", "porque": "Cocina y baño antiguos aunque usables; zócalos de azulejo en patio y pasillo.", "elemento": "Acabados"}], "en_contra": ["El propio vendedor dice que es para derribar.", "Es de 1950 y probablemente tiene amianto en las cubiertas de chapa y humedad en las paredes.", "Por encima de 150.000 € el ITP sube al 7 %: unos 11.550 € de impuestos.", "Reformarla o rehacerla pasa de los 240.000 € en cualquier caso.", "Solo 2 dormitorios y 1 baño en 135 m²."], "preguntas": ["¿Por qué la anuncian como «para derribar»? ¿Hay algún informe técnico o una orden municipal?", "Dirección y referencia catastral exactas (la ubicación del anuncio es aproximada).", "¿Los honorarios de la agencia los paga el comprador? El anuncio dice que no están incluidos."], "veredicto": "rojo", "coste_total": {"max": 318550, "min": 269550}}
 \.
 
 
@@ -435,13 +443,13 @@ COPY public.analisis (id, usuario_id, anuncio_clave, fecha, datos) FROM stdin;
 
 COPY public.anuncio (clave, fuente, id_portal, url, img, titulo, tipo, categoria, obra_nueva, regimen, zona_portal, calle, lat, lon, barrio, barrios_posibles, barrio_metodo, precio, precio_mas_iva, m2, hab, hab_opciones, banos, planta, exterior, ascensor, garaje, conservacion, marcas, alarmas, compra, impuestos, reforma_estimada, estado, primera_vez, ultima_vez, retirado_desde, ultima_revision, dudas, promocion, unidad, plano, telefono, anunciante, imgs, huellas) FROM stdin;
 obranuevaencordoba:residencial-alameda-de-azahara/esc2-primero-e	obranuevaencordoba	residencial-alameda-de-azahara/esc2-primero-e	https://obranuevaencordoba.es/promocion/residencial-alameda-de-azahara/	https://obranuevaencordoba.es/wp-content/uploads/2026/08/Alameda-de-Azahara-01.jpg	Residencial Alameda de Azahara · ESC2.PRIMERO E	Obra nueva	piso	t	Libre	\N	\N	37.88070520050766	-4.819720746905743	Parque Azahara	{"Parque Azahara"}	coordenadas	186000	t	81.3	2	\N	2	\N	\N	\N	incluido	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	208832	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.59+01	\N	2026-12-03 15:50:41.59+01	0	Residencial Alameda de Azahara	ESC2.PRIMERO E	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Alameda-de-Azahara-P2_1-E.jpg	957496868	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/08/Alameda-de-Azahara-01.jpg}	\N
-idealista:113100958	idealista	113100958	https://www.idealista.com/inmueble/113100958/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/bd/e7/1493060825.jpg	Piso en Agrupacion Cordoba, Valdeolleros - Zumbacón - Camping, Córdoba	Piso	piso	f	\N	Valdeolleros - Zumbacón - Camping	Agrupacion Cordoba	37.895931	-4.7689265	Zumbacón-Gavilán	{Zumbacón-Gavilán}	coordenadas de la ficha	170000	\N	77	2	\N	1	1ª planta exterior con ascensor	1	1	incluido	reformado	{+reformado,+garaje}	{}	183900	ITP 7,0 %	0	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:47:21.159+01	\N	2026-12-03 15:47:21.159+01	0	\N	\N	\N	\N	Carlos Lucena Asesoramiento Inmobiliario	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/bd/e7/1493060825.jpg}	{7724ad78d9722939}
+idealista:113172566	idealista	113172566	https://www.idealista.com/inmueble/113172566/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/47/93/36/1495525316.jpg	Piso en Calle de Damasco, Ciudad Jardín, Córdoba	Piso	piso	f	\N	Ciudad Jardín	Calle de Damasco	\N	\N	Ciudad Jardín	{"Ciudad Jardín"}	zona del anuncio	163000	\N	80	3	\N	1	7ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje}	{}	176410	ITP 7,0 %	12000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.446+01	\N	2026-12-03 17:17:43.446+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/47/93/36/1495525316.jpg}	{0117171733b3a3a5}
 idealista:109636454	idealista	109636454	https://www.idealista.com/inmueble/109636454/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/c0/3e/01/1380853540.jpg	Piso en Fuensanta - Arcángel - Santuario, Córdoba	Piso	piso	f	\N	Fuensanta - Arcángel - Santuario	\N	37.879335	-4.7684395	Arcángel	{Arcángel}	coordenadas de la ficha	155000	\N	80	3	\N	2	\N	\N	\N	\N	desconocido	{+terraza,+garaje,+balcon}	{}	167850	ITP 7,0 %	12000	activo	2026-12-03 13:30:01.753486+01	2026-12-03 15:47:21.163+01	\N	2026-12-03 15:47:21.163+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/c0/3e/01/1380853540.jpg}	{0f0c189e9c1f1e99}
+idealista:113100958	idealista	113100958	https://www.idealista.com/inmueble/113100958/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/bd/e7/1493060825.jpg	Piso en Agrupacion Cordoba, Valdeolleros - Zumbacón - Camping, Córdoba	Piso	piso	f	\N	Valdeolleros - Zumbacón - Camping	Agrupacion Cordoba	37.895931	-4.7689265	Zumbacón-Gavilán	{Zumbacón-Gavilán}	coordenadas de la ficha	170000	\N	77	2	\N	1	1ª planta exterior con ascensor	1	1	mencionado	reformado	{+reformado,+garaje}	{}	183900	ITP 7,0 %	0	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.439+01	\N	2026-12-03 17:17:43.439+01	0	\N	\N	\N	\N	Carlos Lucena Asesoramiento Inmobiliario	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/bd/e7/1493060825.jpg}	{7724ad78d9722939}
 idealista:111168185	idealista	111168185	https://www.idealista.com/inmueble/111168185/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/b6/99/4b/1433910521.jpg	Piso en Naranjo - Mirabueno, Córdoba	Piso	piso	f	\N	Naranjo - Mirabueno	\N	\N	\N	El Naranjo	{"El Naranjo"}	zona del anuncio	135000	\N	100	2	\N	1	Bajo exterior sin ascensor	1	0	opcional	reformado	{+reformado,+patio,+garaje,+terraza,+trastero}	{}	141725	ITP 3,5 %	0	activo	2026-12-03 13:30:01.753486+01	2026-12-03 14:11:08.949+01	\N	2026-12-03 14:11:08.949+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/b6/99/4b/1433910521.jpg}	{1f1f37373737333d}
 idealista:108577186	idealista	108577186	https://www.idealista.com/inmueble/108577186/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/63/ab/88/1348944457.jpg	Piso en Pasaje Solidaridad, Fuensanta - Arcángel - Santuario, Córdoba	Piso	piso	f	\N	Fuensanta - Arcángel - Santuario	Pasaje Solidaridad	37.8793895	-4.760979	Arcángel	{Arcángel}	coordenadas de la ficha	144000	\N	148	4	\N	2	5ª planta exterior sin ascensor	1	0	\N	desconocido	{+terraza,+garaje,+trastero}	{}	151040	ITP 3,5 %	22200	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:47:21.153+01	\N	2026-12-03 15:47:21.153+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/63/ab/88/1348944457.jpg}	{7d34373706171157}
-idealista:113172566	idealista	113172566	https://www.idealista.com/inmueble/113172566/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/47/93/36/1495525316.jpg	Piso en Calle de Damasco, Ciudad Jardín, Córdoba	Piso	piso	f	\N	Ciudad Jardín	Calle de Damasco	\N	\N	Ciudad Jardín	{"Ciudad Jardín"}	zona del anuncio	163000	\N	80	3	\N	1	7ª planta exterior con ascensor	1	1	opcional	desconocido	{+garaje}	{}	176410	ITP 7,0 %	12000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 14:11:08.957+01	\N	2026-12-03 14:11:08.957+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/47/93/36/1495525316.jpg}	{0117171733b3a3a5}
-idealista:112642336	idealista	112642336	https://www.idealista.com/inmueble/112642336/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg	Casa o chalet independiente en Campo de la Verdad, Córdoba	Casa o chalet independiente	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	140000	\N	196	3	\N	3	\N	\N	\N	mencionado	reformado	{+reformado,+garaje,+jardin}	{}	146900	ITP 3,5 %	0	activo	2026-12-03 13:30:01.753486+01	2026-12-03 15:46:37.102+01	\N	2026-12-03 15:46:37.102+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg}	{55114165e58d4e47}
-idealista:109936524	idealista	109936524	https://www.idealista.com/inmueble/109936524/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg	Casa o chalet independiente en Villarrubia, Córdoba	Casa o chalet independiente	casa	f	\N	Villarrubia	\N	\N	\N	Villarubia	{Villarubia}	zona del anuncio	160000	\N	300	5	\N	2	\N	\N	\N	mencionado	reformado	{+reformado,+garaje,+jardin,+trastero}	{}	173200	ITP 7,0 %	0	activo	2026-12-03 13:30:01.753486+01	2026-12-03 15:46:37.106+01	\N	2026-12-03 15:46:37.106+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg}	{169e1babab828383}
+idealista:109936524	idealista	109936524	https://www.idealista.com/inmueble/109936524/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg	Casa o chalet independiente en Villarrubia, Córdoba	Casa o chalet independiente	casa	f	\N	Villarrubia	\N	\N	\N	Villarubia	{Villarubia}	zona del anuncio	160000	\N	300	5	\N	2	\N	\N	\N	mencionado	reformado	{+reformado,+azotea,+garaje,+jardin,+trastero}	{}	173200	ITP 7,0 %	0	activo	2026-12-03 13:30:01.753486+01	2026-12-03 17:17:43.453+01	\N	2026-12-03 17:17:43.453+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/68/81/f1/1390245100.jpg}	{169e1babab828383}
+idealista:112642336	idealista	112642336	https://www.idealista.com/inmueble/112642336/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg	Casa o chalet independiente en Campo de la Verdad, Córdoba	Casa o chalet independiente	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	140000	\N	196	3	\N	3	\N	\N	\N	mencionado	reformado	{+reformado,+garaje,+jardin}	{}	146900	ITP 3,5 %	0	activo	2026-12-03 13:30:01.753486+01	2026-12-03 17:17:43.449+01	\N	2026-12-03 17:17:43.449+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/94/ff/c9/1476962959.jpg}	{55114165e58d4e47}
 fotocasa:190956687	fotocasa	190956687	https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/cordoba-capital/20788798/190956687	https://static.fotocasa.es/images/ads/95694be8-53fe-4e9e-884b-ad7d8d7da9ef?rule=web_412x257	Flat en Avenida de Mirasierra, 2, Poniente-Norte - Miralbaida - Parque Azahara	Flat	piso	t	\N	Avenida de Mirasierra, 2, Poniente-Norte - Miralbaida - Parque Azahara	\N	37.8815353	-4.8145552	Parque Azahara	{"Parque Azahara"}	coordenadas	186000	\N	83	2	\N	2	\N	\N	1	mencionado	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	208832	IVA 10 % + AJD	0	activo	2026-12-03 12:20:29.755273+01	2026-12-03 15:50:00.746+01	\N	2026-12-03 15:50:00.746+01	0	RESIDENCIAL ALAMEDA DE AZAHARA	\N	\N	\N	Residencial Alameda De Azahara	{https://static.fotocasa.es/images/ads/95694be8-53fe-4e9e-884b-ad7d8d7da9ef?rule=web_412x257,https://static.fotocasa.es/images/ads/8e53b8b2-188b-47bc-b9f7-a272320b5866?rule=web_412x257,https://static.fotocasa.es/images/ads/5456a785-2ff6-4f47-b263-b823d496c845?rule=web_412x257,https://static.fotocasa.es/images/ads/37621bad-52e6-400b-a3b7-2285e2454f35?rule=web_412x257,https://static.fotocasa.es/images/ads/36edccfe-e502-46a6-a478-9b3a67940c2f?rule=web_412x257}	\N
 obranuevaencordoba:edificio-conecta/esc1-2-c	obranuevaencordoba	edificio-conecta/esc1-2-c	https://obranuevaencordoba.es/promocion/edificio-conecta/	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Edificio-Conecta-01.jpg	Edificio Conecta · ESC1. 2º C	Obra nueva	piso	t	VPO	\N	\N	37.87914088381128	-4.819447661428849	Parque Azahara	{"Parque Azahara"}	coordenadas	213900	t	104.9	3	\N	2	\N	\N	\N	incluido	nueva	{vpo,cooperativa,+terraza,+garaje,+piscina,+trastero}	{vpo,cooperativa}	239857	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.599+01	\N	2026-12-03 15:50:41.599+01	0	Edificio Conecta	ESC1. 2º C	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Conecta_ESC01-2-C.jpg	957111190	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/09/Edificio-Conecta-01.jpg}	\N
 obranuevaencordoba:edificio-conecta/esc2-3-b	obranuevaencordoba	edificio-conecta/esc2-3-b	https://obranuevaencordoba.es/promocion/edificio-conecta/	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Edificio-Conecta-01.jpg	Edificio Conecta · ESC2. 3º B	Obra nueva	piso	t	VPO	\N	\N	37.87914088381128	-4.819447661428849	Parque Azahara	{"Parque Azahara"}	coordenadas	183600	t	84.55	2	\N	2	\N	\N	\N	incluido	nueva	{vpo,cooperativa,+terraza,+garaje,+piscina,+trastero}	{vpo,cooperativa}	206163	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.602+01	\N	2026-12-03 15:50:41.602+01	0	Edificio Conecta	ESC2. 3º B	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Conecta_ESC02-3-B.jpg	957111190	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/09/Edificio-Conecta-01.jpg}	\N
@@ -455,29 +463,29 @@ obranuevaencordoba:insur-avora/p4-2f	obranuevaencordoba	insur-avora/p4-2f	https:
 obranuevaencordoba:insur-avora/p3-2d	obranuevaencordoba	insur-avora/p3-2d	https://obranuevaencordoba.es/promocion/insur-avora/	https://obranuevaencordoba.es/wp-content/uploads/2026/10/261123-Insur-Avora-destacada.jpg	Insur Avora · P3 2D	Obra nueva	piso	t	Libre	\N	\N	37.879390044125095	-4.820562457669757	Parque Azahara	{"Parque Azahara"}	coordenadas	202000	t	89.56	2	\N	2	\N	\N	\N	incluido	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	226624	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.612+01	\N	2026-12-03 15:50:41.612+01	0	Insur Avora	P3 2D	https://obranuevaencordoba.es/wp-content/uploads/2026/12/Insur-Avora-P3-2D.jpg	957796246	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/10/261123-Insur-Avora-destacada.jpg}	\N
 fotocasa:191282779	fotocasa	191282779	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza-trastero/191282779/d	https://static.fotocasa.es/images/ads/2d0c3824-e4bc-4f27-a276-8a3f39794e53?rule=web_412x257	Flat en El Brillante -El Naranjo - El Tablero	Flat	piso	f	\N	El Brillante -El Naranjo - El Tablero	\N	37.910146372154465	-4.777578446893621	El Naranjo	{"El Naranjo"}	coordenadas	212000	\N	115	3	\N	2	\N	\N	\N	incluido	buena	{+terraza,+garaje,+trastero}	{}	228840	ITP 7,0 %	9200	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.749+01	\N	2026-12-03 15:50:00.749+01	0	\N	\N	\N	\N	INMOBILIARIA CALIFAL	{https://static.fotocasa.es/images/ads/2d0c3824-e4bc-4f27-a276-8a3f39794e53?rule=web_412x257,https://static.fotocasa.es/images/ads/f9327601-cdf2-4089-bc79-e66cabee7ba9?rule=web_412x257,https://static.fotocasa.es/images/ads/ddec4480-0426-4ff1-8500-fabc9fc10a2f?rule=web_412x257,https://static.fotocasa.es/images/ads/baf01a65-0b7e-43ca-aa30-82bd35a0a09a?rule=web_412x257,https://static.fotocasa.es/images/ads/63851bdf-bb13-4c38-ae0a-3f548c66e95d?rule=web_412x257}	{71816c6e646e7475,2c2628287c494f23,001c2f2307070600,1c1c845458581e9e,001515373939a104}
 obranuevaencordoba:insur-avora/p4-1f	obranuevaencordoba	insur-avora/p4-1f	https://obranuevaencordoba.es/promocion/insur-avora/	https://obranuevaencordoba.es/wp-content/uploads/2026/10/261123-Insur-Avora-destacada.jpg	Insur Avora · P4 1F	Obra nueva	piso	t	Libre	\N	\N	37.879390044125095	-4.820562457669757	Parque Azahara	{"Parque Azahara"}	coordenadas	199000	t	90.66	2	\N	2	\N	\N	\N	incluido	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	223288	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.604+01	\N	2026-12-03 15:50:41.604+01	0	Insur Avora	P4 1F	https://obranuevaencordoba.es/wp-content/uploads/2026/12/Insur-Avora-P4-1F.jpg	957796246	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/10/261123-Insur-Avora-destacada.jpg}	\N
-idealista:109381856	idealista	109381856	https://www.idealista.com/inmueble/109381856/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg	Casa o chalet en Campo de la Verdad, Córdoba	Casa o chalet	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	140000	\N	196	3	\N	2	\N	\N	\N	mencionado	desconocido	{+garaje}	{}	146900	ITP 3,5 %	29400	activo	2026-12-03 13:30:01.753486+01	2026-12-03 15:46:37.11+01	\N	2026-12-03 15:46:37.11+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg}	{03c646f68612a0c1}
-idealista:113009333	idealista	113009333	https://www.idealista.com/inmueble/113009333/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg	Chalet adosado en Campo de la Verdad, Córdoba	Chalet adosado	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	139900	\N	100	3	\N	2	\N	\N	\N	mencionado	desconocido	{+patio,+garaje,+trastero,+terraza}	{}	146797	ITP 3,5 %	15000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:46:37.113+01	\N	2026-12-03 15:46:37.113+01	0	\N	\N	\N	\N	Interiorismo Stylo 10 S.L.U.	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg}	{1f1b9b9b9b9a9a9e}
-idealista:108551041	idealista	108551041	https://www.idealista.com/inmueble/108551041/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/62/b5/3a/1348213036.jpg	Chalet pareado en Calle 7, Las Quemadas - Las Quemadillas, Córdoba	Chalet pareado	casa	f	\N	Las Quemadas - Las Quemadillas	Calle 7	37.895323	-4.7034405	\N	{}	sin barrio	183000	\N	275	5	\N	4	\N	\N	\N	incluido	desconocido	{+patio,+garaje,+piscina,+terraza,+balcon,+jardin,+trastero}	{}	197810	ITP 7,0 %	41250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:47:21.167+01	\N	2026-12-03 15:47:21.167+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/62/b5/3a/1348213036.jpg}	{389c363e076767e7}
 fotocasa:189662059	fotocasa	189662059	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-jardin-terraza-trastero-ascensor/189662059/d	https://static.fotocasa.es/images/ads/9fb569c5-cd5c-4fd2-b2bf-b9272b7e8896?rule=web_412x257	Flat en Poniente-Norte - Miralbaida - Parque Azahara	Flat	piso	f	\N	Poniente-Norte - Miralbaida - Parque Azahara	\N	37.88572585215531	-4.816876546208672	Parque Azahara	{"Parque Azahara"}	coordenadas fuera de barrio	138500	\N	130	3	\N	2	\N	\N	1	incluido	reformar	{+terraza,+garaje,+trastero,+jardin}	{}	145348	ITP 3,5 %	84500	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.765+01	\N	2026-12-03 15:50:00.765+01	0	\N	\N	\N	\N	Vavel	{https://static.fotocasa.es/images/ads/9fb569c5-cd5c-4fd2-b2bf-b9272b7e8896?rule=web_412x257,https://static.fotocasa.es/images/ads/3acf6252-79c3-4b4c-8c1b-879676524ca9?rule=web_412x257,https://static.fotocasa.es/images/ads/a8975348-be00-4bbc-a7b5-2b3d339bde00?rule=web_412x257,https://static.fotocasa.es/images/ads/80ca6421-c40c-4393-8d38-b20dac6a29d5?rule=web_412x257,https://static.fotocasa.es/images/ads/539b81f8-2821-4545-96ac-aef6f8756c1b?rule=web_412x257}	{f8fb0d8404b4065c,7c3c3c38181c1c24,c1c1c1c3e3d163c6,d951cfdba7a6a6a7,2507878787870717}
+idealista:109381856	idealista	109381856	https://www.idealista.com/inmueble/109381856/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg	Casa o chalet en Campo de la Verdad, Córdoba	Casa o chalet	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	140000	\N	196	3	\N	2	\N	\N	\N	mencionado	desconocido	{+azotea,+garaje}	{}	146900	ITP 3,5 %	29400	activo	2026-12-03 13:30:01.753486+01	2026-12-03 17:17:43.457+01	\N	2026-12-03 17:17:43.457+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a9/39/56/1372955955.jpg}	{03c646f68612a0c1}
+idealista:113009333	idealista	113009333	https://www.idealista.com/inmueble/113009333/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg	Chalet adosado en Campo de la Verdad, Córdoba	Chalet adosado	casa	f	\N	Campo de la Verdad	\N	\N	\N	Campo de la Verdad-Miraflores	{"Campo de la Verdad-Miraflores"}	zona del anuncio	139900	\N	100	3	\N	2	\N	\N	\N	mencionado	desconocido	{+patio,+azotea,+garaje,+trastero,+terraza}	{}	146797	ITP 3,5 %	15000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.46+01	\N	2026-12-03 17:17:43.46+01	0	\N	\N	\N	\N	Interiorismo Stylo 10 S.L.U.	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a2/ca/cd/1489762081.jpg}	{1f1b9b9b9b9a9a9e}
 fotocasa:191542612	fotocasa	191542612	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza/191542612/d	https://static.fotocasa.es/images/ads/93d3a131-85fc-4d98-a405-d1437a32e97e?rule=web_412x257	House_Chalet en Santa Cruz	House_Chalet	casa	f	\N	Santa Cruz	\N	37.73248407758183	-4.634571206612487	\N	{}	coordenadas fuera de barrio	165000	\N	233	7	\N	5	\N	\N	\N	incluido	buena	{+terraza,+garaje}	{}	178550	ITP 7,0 %	18640	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.768+01	\N	2026-12-03 15:50:00.768+01	0	\N	\N	\N	\N	Metro Cuadrado en Córdoba inmobiliaria	{https://static.fotocasa.es/images/ads/93d3a131-85fc-4d98-a405-d1437a32e97e?rule=web_412x257,https://static.fotocasa.es/images/ads/ba697d77-9296-42f0-9bbd-f49b1e35253c?rule=web_412x257,https://static.fotocasa.es/images/ads/1187635b-3f5d-4a02-9a23-0864dae4e9f5?rule=web_412x257,https://static.fotocasa.es/images/ads/c58d165f-00ca-4992-aa25-595687426a44?rule=web_412x257,https://static.fotocasa.es/images/ads/25ab1526-3228-4da5-a6c8-a00c49d58d8f?rule=web_412x257}	{59694968646f6f27,0983d23b50c88223,3e3c2e342e29393d,999a938bcb265e9b,7e7d8cecdcfbf9fe}
-idealista:108028426	idealista	108028426	https://www.idealista.com/inmueble/108028426/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg	Casa o chalet en Calle Valdeolleros, Valdeolleros - Zumbacón - Camping, Córdoba	Casa o chalet	casa	f	\N	Valdeolleros - Zumbacón - Camping	Calle Valdeolleros	37.8979325	-4.7752485	Valdeolleros	{Valdeolleros}	coordenadas de la ficha	165000	\N	135	2	\N	1	\N	\N	\N	incluido	desconocido	{+garaje,+trastero}	{}	178550	ITP 7,0 %	20250	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:47:21.176+01	\N	2026-12-03 15:47:21.176+01	0	\N	\N	\N	\N	Inmobiliaria Séneca	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg}	{0e8d9991898cc8c0}
+idealista:108551041	idealista	108551041	https://www.idealista.com/inmueble/108551041/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/62/b5/3a/1348213036.jpg	Chalet pareado en Calle 7, Las Quemadas - Las Quemadillas, Córdoba	Chalet pareado	casa	f	\N	Las Quemadas - Las Quemadillas	Calle 7	37.895323	-4.7034405	\N	{}	sin barrio	183000	\N	275	5	\N	4	\N	\N	\N	mencionado	desconocido	{+patio,+garaje,+piscina,+terraza,+balcon,+jardin,+trastero}	{}	197810	ITP 7,0 %	41250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.463+01	\N	2026-12-03 17:17:43.463+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/62/b5/3a/1348213036.jpg}	{389c363e076767e7}
+idealista:108842841	idealista	108842841	https://www.idealista.com/inmueble/108842841/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg	Casa o chalet en El Higuerón, Córdoba	Casa o chalet	casa	f	\N	El Higuerón	\N	\N	\N	El Higuerón	{"El Higuerón"}	zona del anuncio	105000	\N	84	3	\N	1	\N	\N	\N	mencionado	desconocido	{+garaje,+terraza,+trastero}	{}	110675	ITP 3,5 %	12600	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.47+01	\N	2026-12-03 17:17:43.47+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg}	{3051900c2c2e367f}
 fotocasa:191233939	fotocasa	191233939	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/amueblado/191233939/d	https://static.fotocasa.es/images/ads/af6954eb-bd84-4300-beea-a1579cd5a35e?rule=web_412x257	Flat en Sta. Marina - San Andrés - San Pablo - San Lorenzo	Flat	piso	f	\N	Sta. Marina - San Andrés - San Pablo - San Lorenzo	\N	37.886590991031	-4.7732949911255	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas	180000	\N	127	3	\N	2	\N	\N	\N	mencionado	buena	{+balcon,+garaje,+trastero}	{}	194600	ITP 7,0 %	10160	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.77+01	\N	2026-12-03 15:50:00.77+01	0	\N	\N	\N	\N	LAMSA INMOBILIARIA	{https://static.fotocasa.es/images/ads/af6954eb-bd84-4300-beea-a1579cd5a35e?rule=web_412x257,https://static.fotocasa.es/images/ads/a89f26a2-2b6e-4a5f-aece-c885316254c5?rule=web_412x257,https://static.fotocasa.es/images/ads/1a9cc2d5-a3f4-4c6a-9849-304691059b2b?rule=web_412x257,https://static.fotocasa.es/images/ads/b6b94d63-cb42-4520-a6ca-8249f41db69c?rule=web_412x257,https://static.fotocasa.es/images/ads/e0b1d490-24b7-4b99-bfd9-30f0f36555ec?rule=web_412x257}	{0e17133333c38307,cc4c4c4cc203313f,beaeb6fbcb63cbc3,9f9d9dfd5c4e6c2c,0c1c3d1535367727}
 idealista:112971840	idealista	112971840	https://www.idealista.com/inmueble/112971840/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a1/ed/a4/1496518112.jpg	Piso en Plaza del Conde de Gavia, 7, Casco Histórico - Corredera - Ribera, Córdoba	Piso	piso	f	\N	Casco Histórico - Corredera - Ribera	Plaza del Conde de Gavia, 7	37.883263	-4.7693125	Ribera	{Ribera}	coordenadas de la ficha	178900	\N	83	3	\N	1	\N	\N	\N	\N	desconocido	{+patio,+garaje,+trastero}	{}	193423	ITP 7,0 %	12450	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:47:21.172+01	\N	2026-12-03 15:47:21.172+01	0	\N	\N	\N	\N	INMOBILIARIA DOMUS	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/a1/ed/a4/1496518112.jpg}	{4b446a4a7c723b31}
-idealista:108842841	idealista	108842841	https://www.idealista.com/inmueble/108842841/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg	Casa o chalet en El Higuerón, Córdoba	Casa o chalet	casa	f	\N	El Higuerón	\N	\N	\N	El Higuerón	{"El Higuerón"}	zona del anuncio	105000	\N	84	3	\N	1	\N	\N	\N	incluido	desconocido	{+garaje,+terraza,+trastero}	{}	110675	ITP 3,5 %	12600	activo	2026-12-03 12:15:11.211586+01	2026-12-03 14:11:51.983+01	\N	2026-12-03 14:11:51.983+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/e5/04/25/1356729435.jpg}	{3051900c2c2e367f}
 idealista:110677758	idealista	110677758	https://www.idealista.com/inmueble/110677758/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/76/e8/57/1412102097.jpg	Piso en La Viñuela, Córdoba	Piso	piso	f	\N	La Viñuela	\N	\N	\N	Viñuela-Rescatado	{Viñuela-Rescatado}	zona del anuncio	153500	\N	100	3	\N	1	1ª planta exterior sin ascensor	1	0	\N	reformado	{+reformado,+garaje,+trastero}	{}	166245	ITP 7,0 %	0	activo	2026-12-03 12:15:11.211586+01	2026-12-03 14:11:51.995+01	\N	2026-12-03 14:11:51.995+01	0	\N	\N	\N	\N	Casabank	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/76/e8/57/1412102097.jpg}	{7c7c1c6a2e3624ad}
-idealista:112848010	idealista	112848010	https://www.idealista.com/inmueble/112848010/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/35/f2/7f/1484207852.jpg	Piso en Poeta Blanco Criado, 10, La Viñuela, Córdoba	Piso	piso	f	\N	La Viñuela	Poeta Blanco Criado, 10	\N	\N	Viñuela-Rescatado	{Viñuela-Rescatado}	zona del anuncio	200000	\N	75	2	\N	1	1ª planta exterior con ascensor	1	1	incluido	desconocido	{+garaje,+trastero,+terraza}	{}	216000	ITP 7,0 %	11250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 14:11:52.007+01	\N	2026-12-03 14:11:52.007+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/35/f2/7f/1484207852.jpg}	{979f9787abeb6991}
+idealista:108028426	idealista	108028426	https://www.idealista.com/inmueble/108028426/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg	Casa o chalet en Calle Valdeolleros, Valdeolleros - Zumbacón - Camping, Córdoba	Casa o chalet	casa	f	\N	Valdeolleros - Zumbacón - Camping	Calle Valdeolleros	37.8979325	-4.7752485	Valdeolleros	{Valdeolleros}	coordenadas de la ficha	165000	\N	135	2	\N	1	\N	\N	\N	mencionado	desconocido	{+garaje,+trastero}	{}	178550	ITP 7,0 %	20250	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.466+01	\N	2026-12-03 17:17:43.466+01	0	\N	\N	\N	\N	Inmobiliaria Séneca	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/30/12/cf/1331645376.jpg}	{0e8d9991898cc8c0}
+idealista:113212139	idealista	113212139	https://www.idealista.com/inmueble/113212139/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fa/44/77/1496950770.jpg	Piso en Cercadilla - Medina Azahara, Córdoba	Piso	piso	f	\N	Cercadilla - Medina Azahara	\N	\N	\N	Cercadilla-Medina Azahara	{"Cercadilla-Medina Azahara"}	zona del anuncio	199000	\N	103	3	\N	2	\N	\N	\N	mencionado	desconocido	{+terraza,+garaje,+trastero}	{}	214930	ITP 7,0 %	15450	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.479+01	\N	2026-12-03 17:17:43.479+01	0	\N	\N	\N	\N	Sócialcasa Inmobiliaria	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fa/44/77/1496950770.jpg}	{0f1f1b5f5f69e163}
 idealista:102342391	idealista	102342391	https://www.idealista.com/inmueble/102342391/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/c7/e6/8b/1152497850.jpg	Casa o chalet independiente en Cerro Muriano, Córdoba	Casa o chalet independiente	casa	f	\N	Cerro Muriano	\N	37.9973915	-4.7670705	\N	{}	sin barrio	199000	\N	110	2	\N	1	\N	\N	\N	\N	reformado	{+reformado,+garaje,+piscina}	{}	214930	ITP 7,0 %	0	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:47:21.181+01	\N	2026-12-03 15:47:21.181+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/c7/e6/8b/1152497850.jpg}	{f26669f1f17f7b3b}
-idealista:112798316	idealista	112798316	https://www.idealista.com/inmueble/112798316/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg	Casa o chalet independiente en El Higuerón, Córdoba	Casa o chalet independiente	casa	f	\N	El Higuerón	\N	\N	\N	El Higuerón	{"El Higuerón"}	zona del anuncio	130000	\N	75	2	\N	2	\N	\N	\N	mencionado	desconocido	{+garaje,+piscina,+jardin,+trastero}	{}	136550	ITP 3,5 %	11250	activo	2026-12-03 13:58:35.177984+01	2026-12-03 15:46:37.119+01	\N	2026-12-03 15:46:37.119+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg}	{84940f8989a08990}
-idealista:113212139	idealista	113212139	https://www.idealista.com/inmueble/113212139/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fa/44/77/1496950770.jpg	Piso en Cercadilla - Medina Azahara, Córdoba	Piso	piso	f	\N	Cercadilla - Medina Azahara	\N	\N	\N	Cercadilla-Medina Azahara	{"Cercadilla-Medina Azahara"}	zona del anuncio	199000	\N	103	3	\N	2	\N	\N	\N	mencionado	desconocido	{+terraza,+garaje,+trastero}	{}	214930	ITP 7,0 %	15450	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:46:37.125+01	\N	2026-12-03 15:46:37.125+01	0	\N	\N	\N	\N	Sócialcasa Inmobiliaria	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fa/44/77/1496950770.jpg}	{0f1f1b5f5f69e163}
-idealista:112596062	idealista	112596062	https://www.idealista.com/inmueble/112596062/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f9/e0/a6/1480989970.jpg	Piso en Calle Pelagio, Fuensanta - Arcángel - Santuario, Córdoba	Piso	piso	f	\N	Fuensanta - Arcángel - Santuario	Calle Pelagio	37.881324	-4.766189	Arcángel	{Arcángel}	coordenadas de la ficha	163000	\N	78	3	\N	1	1ª planta exterior sin ascensor	1	0	opcional	reformado	{+reformado,+garaje,+trastero,+balcon}	{}	176410	ITP 7,0 %	0	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:47:21.185+01	\N	2026-12-03 15:47:21.185+01	0	\N	\N	\N	\N	Inmobiliaria Séneca	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f9/e0/a6/1480989970.jpg}	{0e0e0c5cde8e7e36}
-idealista:112735209	idealista	112735209	https://www.idealista.com/inmueble/112735209/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/02/2e/87/1496564609.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.886521	-4.772356	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	opcional	desconocido	{+garaje,+trastero}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:47:21.189+01	\N	2026-12-03 15:47:21.189+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/02/2e/87/1496564609.jpg}	{6baaa36b694d6423}
+idealista:112596062	idealista	112596062	https://www.idealista.com/inmueble/112596062/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f9/e0/a6/1480989970.jpg	Piso en Calle Pelagio, Fuensanta - Arcángel - Santuario, Córdoba	Piso	piso	f	\N	Fuensanta - Arcángel - Santuario	Calle Pelagio	37.881324	-4.766189	Arcángel	{Arcángel}	coordenadas de la ficha	163000	\N	78	3	\N	1	1ª planta exterior sin ascensor	1	0	mencionado	reformado	{+reformado,+garaje,+trastero,+balcon}	{}	176410	ITP 7,0 %	0	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.482+01	\N	2026-12-03 17:17:43.482+01	0	\N	\N	\N	\N	Inmobiliaria Séneca	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f9/e0/a6/1480989970.jpg}	{0e0e0c5cde8e7e36}
+idealista:112735209	idealista	112735209	https://www.idealista.com/inmueble/112735209/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/02/2e/87/1496564609.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.886521	-4.772356	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	mencionado	desconocido	{+garaje,+trastero}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.485+01	\N	2026-12-03 17:17:43.485+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/02/2e/87/1496564609.jpg}	{6baaa36b694d6423}
+idealista:112848010	idealista	112848010	https://www.idealista.com/inmueble/112848010/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/35/f2/7f/1484207852.jpg	Piso en Poeta Blanco Criado, 10, La Viñuela, Córdoba	Piso	piso	f	\N	La Viñuela	Poeta Blanco Criado, 10	\N	\N	Viñuela-Rescatado	{Viñuela-Rescatado}	zona del anuncio	200000	\N	75	2	\N	1	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje,+trastero,+terraza}	{}	216000	ITP 7,0 %	11250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.473+01	\N	2026-12-03 17:17:43.473+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/35/f2/7f/1484207852.jpg}	{979f9787abeb6991}
+idealista:112798316	idealista	112798316	https://www.idealista.com/inmueble/112798316/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg	Casa o chalet independiente en El Higuerón, Córdoba	Casa o chalet independiente	casa	f	\N	El Higuerón	\N	\N	\N	El Higuerón	{"El Higuerón"}	zona del anuncio	130000	\N	75	2	\N	2	\N	\N	\N	mencionado	desconocido	{+garaje,+piscina,+jardin,+trastero}	{}	136550	ITP 3,5 %	11250	activo	2026-12-03 13:58:35.177984+01	2026-12-03 17:17:43.477+01	\N	2026-12-03 17:17:43.477+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/9c/6f/18/1482468390.jpg}	{84940f8989a08990}
 fotocasa:190425885	fotocasa	190425885	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-calefaccion-parking-terraza/190425885/d	https://static.fotocasa.es/images/ads/249c3cd7-6144-4cf9-844a-045bccb9bf66?rule=web_412x257	Flat en Huerta de la Reina - Trassierra	Flat	piso	f	\N	Huerta de la Reina - Trassierra	\N	37.89527087800837	-4.784585454873431	Huerta de la Reina	{"Huerta de la Reina"}	coordenadas	199000	\N	120	3	\N	2	\N	\N	\N	incluido	buena	{+terraza,+garaje}	{}	214930	ITP 7,0 %	9600	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.773+01	\N	2026-12-03 15:50:00.773+01	0	\N	\N	\N	\N	INMOVIDA	{https://static.fotocasa.es/images/ads/249c3cd7-6144-4cf9-844a-045bccb9bf66?rule=web_412x257,https://static.fotocasa.es/images/ads/c658d0cd-2211-4fac-8f40-61609bc31683?rule=web_412x257,https://static.fotocasa.es/images/ads/3b182028-2643-469a-a09f-c3c2411fbb68?rule=web_412x257,https://static.fotocasa.es/images/ads/cd3d0eb3-9148-4eb6-a003-1ad2a1fb25ba?rule=web_412x257,https://static.fotocasa.es/images/ads/2cbd95e3-df7b-43ce-97f2-4c44c9e55337?rule=web_412x257}	{cc8c840607074d62,480888880c5c1e8d,4c485859584848d8,f8f8d8c8e8e8e859,3e9e86ce7478f8fe}
 fotocasa:191375947	fotocasa	191375947	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza-trastero/191375947/d	https://static.fotocasa.es/images/ads/1252d286-a441-449b-b521-942111dbbcb2?rule=web_412x257	Flat en El Brillante -El Naranjo - El Tablero	Flat	piso	f	\N	El Brillante -El Naranjo - El Tablero	\N	37.909512116483846	-4.77844351353509	El Naranjo	{"El Naranjo"}	coordenadas	212000	\N	115	3	\N	2	\N	\N	\N	incluido	buena	{+terraza,+garaje,+trastero}	{}	228840	ITP 7,0 %	9200	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.781+01	\N	2026-12-03 15:50:00.781+01	0	\N	\N	\N	\N	BLUE INMOBILIARIA	{https://static.fotocasa.es/images/ads/1252d286-a441-449b-b521-942111dbbcb2?rule=web_412x257,https://static.fotocasa.es/images/ads/d465f8f5-efd8-4295-b31f-44b72b70b1dc?rule=web_412x257,https://static.fotocasa.es/images/ads/8185ee8c-f925-4a06-9dd1-91a298f6e8a3?rule=web_412x257,https://static.fotocasa.es/images/ads/8236f638-2da3-4f3a-bb84-e6cc7d348aea?rule=web_412x257,https://static.fotocasa.es/images/ads/4dd7314f-ce79-4373-a019-eb1efe58d709?rule=web_412x257}	{e33e6c68660d39f9,71816c6e646e7475,2c2628287c494f23,001c2f2307070600,1c1c845458581e9e}
+idealista:111254445	idealista	111254445	https://www.idealista.com/inmueble/111254445/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/71/5c/65/1432066754.jpg	Casa o chalet independiente en Avenida las Quemadas, 10, Las Quemadas - Las Quemadillas, Córdoba	Casa o chalet independiente	casa	f	\N	Las Quemadas - Las Quemadillas	Avenida las Quemadas, 10	37.9001848	-4.7102354	\N	{}	sin barrio	205000	\N	115	3	\N	3	\N	\N	\N	mencionado	desconocido	{+garaje,+piscina,+jardin}	{}	221350	ITP 7,0 %	17250	activo	2026-12-03 13:58:35.177984+01	2026-12-03 17:17:43.488+01	\N	2026-12-03 17:17:43.488+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/71/5c/65/1432066754.jpg}	{3d9df8f879178383}
 fotocasa:191289995	fotocasa	191289995	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza/191289995/d	https://static.fotocasa.es/images/ads/2b4f7a14-2333-4547-8a17-9a33da667119?rule=web_412x257	Flat en Huerta de la Reina - Trassierra	Flat	piso	f	\N	Huerta de la Reina - Trassierra	\N	37.89436837452912	-4.785864543406333	Huerta de la Reina	{"Huerta de la Reina"}	coordenadas	199000	\N	117	3	\N	2	\N	\N	\N	incluido	buena	{+terraza,+garaje}	{}	214930	ITP 7,0 %	9360	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.776+01	\N	2026-12-03 15:50:00.776+01	0	\N	\N	\N	\N	KAPITAL	{https://static.fotocasa.es/images/ads/2b4f7a14-2333-4547-8a17-9a33da667119?rule=web_412x257,https://static.fotocasa.es/images/ads/bb12003e-dc0e-462f-8bb4-91a7d79bbc28?rule=web_412x257,https://static.fotocasa.es/images/ads/602e8cc5-2e36-48ff-9bca-117913817561?rule=web_412x257,https://static.fotocasa.es/images/ads/28511069-a6b4-4445-81ea-0530e3da5913?rule=web_412x257,https://static.fotocasa.es/images/ads/0eda5ed3-945a-41d7-8ddb-bc7d146556fa?rule=web_412x257}	{0b34349e96b21211,1247646445262120,3233165747466526,d0e0e4e5e4c2c38b,3333b3f191910475}
 fotocasa:191559868	fotocasa	191559868	https://www.fotocasa.es/es/comprar/vivienda/obra-nueva/cordoba-capital/20792789/191559868	https://static.fotocasa.es/images/ads/486abd54-d91e-4b1b-9e9d-6deef1801950?rule=web_412x257	Flat en El Higuerón	Flat	piso	t	\N	El Higuerón	\N	37.87956	-4.81995	Parque Azahara	{"Parque Azahara"}	coordenadas	202000	\N	90	2	\N	2	\N	\N	1	mencionado	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	226624	IVA 10 % + AJD	0	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.779+01	\N	2026-12-03 15:50:00.779+01	0	Insur Avora	\N	\N	\N	GRUPO INSUR	{https://static.fotocasa.es/images/ads/486abd54-d91e-4b1b-9e9d-6deef1801950?rule=web_412x257,https://static.fotocasa.es/images/ads/27ea59d2-6ecf-49ea-9e7b-0cfa461c4565?rule=web_412x257,https://static.fotocasa.es/images/ads/1e20db45-5a26-4ef0-9e81-a0ed8d699320?rule=web_412x257,https://static.fotocasa.es/images/ads/0374fdc2-13f1-4f77-9268-f5f44f2573ef?rule=web_412x257,https://static.fotocasa.es/images/ads/940d55f8-6d04-484a-88a3-9a53b71a76f4?rule=web_412x257}	\N
 fotocasa:191549027	fotocasa	191549027	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza/191549027/d	https://static.fotocasa.es/images/ads/014f81c4-244f-433c-819c-9e20462bd1ee?rule=web_412x257	House_Chalet en Santa Cruz	House_Chalet	casa	f	\N	Santa Cruz	\N	37.73442750323728	-4.632469815835023	\N	{}	coordenadas fuera de barrio	165000	\N	233	7	\N	5	\N	\N	\N	incluido	buena	{+terraza,+garaje}	{}	178550	ITP 7,0 %	18640	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.922+01	\N	2026-12-03 15:50:00.922+01	0	\N	\N	\N	\N	TuCasaCórdoba	{https://static.fotocasa.es/images/ads/014f81c4-244f-433c-819c-9e20462bd1ee?rule=web_412x257,https://static.fotocasa.es/images/ads/be41fc07-4085-414a-aaa8-a4e6ca6621dc?rule=web_412x257,https://static.fotocasa.es/images/ads/d0e18e48-7d10-4c43-9f77-411986baa29b?rule=web_412x257,https://static.fotocasa.es/images/ads/c779ffab-02b0-491f-be48-818364183832?rule=web_412x257,https://static.fotocasa.es/images/ads/9658ec52-c1e2-49df-afd5-31cced7da2f3?rule=web_412x257}	{0983d23b50c88223,3e3c2e342e29393d,999a938bcb265e9b,7e7d8cecdcfbf9fe,c464652d355ce5e1}
 obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	obranuevaencordoba	residencial-alameda-de-azahara/esc1-primero-b	https://obranuevaencordoba.es/promocion/residencial-alameda-de-azahara/	https://obranuevaencordoba.es/wp-content/uploads/2026/08/Alameda-de-Azahara-01.jpg	Residencial Alameda de Azahara · ESC1.PRIMERO B	Obra nueva	piso	t	Libre	\N	\N	37.88070520050766	-4.819720746905743	Parque Azahara	{"Parque Azahara"}	coordenadas	186000	t	82.87	2	\N	2	\N	\N	\N	incluido	nueva	{+terraza,+garaje,+piscina,+trastero}	{}	208832	IVA 10 % + AJD	0	activo	2026-12-03 13:34:41.458106+01	2026-12-03 15:50:41.614+01	\N	2026-12-03 15:50:41.614+01	0	Residencial Alameda de Azahara	ESC1.PRIMERO B	https://obranuevaencordoba.es/wp-content/uploads/2026/09/Alameda-de-Azahara-P1_1-B.jpg	957496868	\N	{https://obranuevaencordoba.es/wp-content/uploads/2026/08/Alameda-de-Azahara-01.jpg}	\N
-idealista:111254445	idealista	111254445	https://www.idealista.com/inmueble/111254445/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/71/5c/65/1432066754.jpg	Casa o chalet independiente en Avenida las Quemadas, 10, Las Quemadas - Las Quemadillas, Córdoba	Casa o chalet independiente	casa	f	\N	Las Quemadas - Las Quemadillas	Avenida las Quemadas, 10	37.9001848	-4.7102354	\N	{}	sin barrio	205000	\N	115	3	\N	3	\N	\N	\N	incluido	desconocido	{+garaje,+piscina,+jardin}	{}	221350	ITP 7,0 %	17250	activo	2026-12-03 13:58:35.177984+01	2026-12-03 15:47:21.194+01	\N	2026-12-03 15:47:21.194+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/71/5c/65/1432066754.jpg}	{3d9df8f879178383}
 fotocasa:190342300	fotocasa	190342300	https://www.fotocasa.es/es/comprar/vivienda/cordoba/aire-acondicionado-calefaccion-terraza-trastero-ascensor-amueblado/190342300/d	https://static.fotocasa.es/images/ads/874d58da-5b60-4ba4-a8e5-64747c22e2ea?rule=web_412x257	Flat en Viñuela - Rescatado	Flat	piso	f	\N	Viñuela - Rescatado	\N	37.89036458542547	-4.762597823828368	Viñuela-Rescatado	{Viñuela-Rescatado}	coordenadas	208000	\N	92	3	\N	2	\N	\N	1	mencionado	desconocido	{+terraza,+garaje,+trastero}	{}	224560	ITP 7,0 %	13800	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.786+01	\N	2026-12-03 15:50:00.786+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://static.fotocasa.es/images/ads/874d58da-5b60-4ba4-a8e5-64747c22e2ea?rule=web_412x257,https://static.fotocasa.es/images/ads/259d4317-cde8-496e-ba6b-8a9292b2492f?rule=web_412x257,https://static.fotocasa.es/images/ads/47803ab6-ddfc-4f6e-8e9b-355175fa57b3?rule=web_412x257,https://static.fotocasa.es/images/ads/8a45c318-9e53-41b5-b3e4-ad0d62f2b39b?rule=web_412x257,https://static.fotocasa.es/images/ads/e826105f-28b7-4bfa-a8e7-48b7cadaeba6?rule=web_412x257}	{0767272129e2d9d9,191b210d519da9e5,7f9f1d193db7dfbd,b737971717c7d7c7,464666627afaf2f0}
 fotocasa:191505496	fotocasa	191505496	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-terraza-trastero-ascensor/191505496/d	https://static.fotocasa.es/images/ads/01bd02e2-e49d-4270-8834-b8cba91e934f?rule=web_412x257	Flat en Poniente-Norte - Miralbaida - Parque Azahara	Flat	piso	f	\N	Poniente-Norte - Miralbaida - Parque Azahara	\N	37.8871005753169	-4.813634093283368	Huerta de Santa Isabel Oeste	{"Huerta de Santa Isabel Oeste"}	coordenadas	138500	\N	130	3	\N	2	\N	\N	1	incluido	buena	{+terraza,+garaje,+trastero}	{}	145348	ITP 3,5 %	10400	activo	2026-12-03 12:20:29.755273+01	2026-12-03 15:50:00.789+01	\N	2026-12-03 15:50:00.789+01	0	\N	\N	\N	\N	Vivir Córdoba	{https://static.fotocasa.es/images/ads/01bd02e2-e49d-4270-8834-b8cba91e934f?rule=web_412x257,https://static.fotocasa.es/images/ads/af8afa1c-e29f-4710-a2db-0f81ea00f59d?rule=web_412x257,https://static.fotocasa.es/images/ads/372e739b-2364-44e4-80e2-5059744e510a?rule=web_412x257,https://static.fotocasa.es/images/ads/40d453d6-04cf-4c52-b15a-86a3c25142cd?rule=web_412x257,https://static.fotocasa.es/images/ads/8ab24ed3-9c4a-44c3-bc74-ad8f3138cf87?rule=web_412x257}	{f8fb0d8404b4065c,7c3c3c38181c1c24,c1c1c1c3e3d163c6,d951cfdba7a6a6a7,2507878787870717}
 fotocasa:191302043	fotocasa	191302043	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/amueblado/191302043/d	https://static.fotocasa.es/images/ads/a204fc2d-4e94-4639-bbdc-f21e3c250fcd?rule=web_412x257	Flat en Sta. Marina - San Andrés - San Pablo - San Lorenzo	Flat	piso	f	\N	Sta. Marina - San Andrés - San Pablo - San Lorenzo	\N	37.88649499342079	-4.773472705202523	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas	180000	\N	127	3	\N	2	\N	\N	\N	mencionado	buena	{+balcon,+garaje,+trastero}	{}	194600	ITP 7,0 %	10160	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.784+01	\N	2026-12-03 15:50:00.784+01	0	\N	\N	\N	\N	HABITACOR SERVICIOS INMOBILIARIOS	{https://static.fotocasa.es/images/ads/a204fc2d-4e94-4639-bbdc-f21e3c250fcd?rule=web_412x257,https://static.fotocasa.es/images/ads/d733c106-10f7-48e8-a03e-2e2b5ad66ad0?rule=web_412x257,https://static.fotocasa.es/images/ads/13827998-6ddc-42a7-aad1-b3a584f2e4ff?rule=web_412x257,https://static.fotocasa.es/images/ads/d1f6f5f7-f4fb-48a3-91e0-34d8c2b7ca07?rule=web_412x257,https://static.fotocasa.es/images/ads/a46df1a5-42bc-49b3-a5b4-9469c24cd8cd?rule=web_412x257}	{0e17133333c38307,cc4c4c4cc203313f,2f0b131373930307,17172733e307070f,2119313961414489}
@@ -512,23 +520,23 @@ fotocasa:191233649	fotocasa	191233649	https://www.fotocasa.es/es/comprar/viviend
 fotocasa:189936930	fotocasa	189936930	https://www.fotocasa.es/es/comprar/vivienda/cordoba/aire-acondicionado-terraza-amueblado/189936930/d	https://static.fotocasa.es/images/ads/ab438ce8-be99-4acb-950a-daefc2c2d176?rule=web_412x257	House_Chalet en El Higuerón	House_Chalet	casa	f	\N	El Higuerón	\N	37.86710033428014	-4.862569773712639	El Higuerón	{"El Higuerón"}	coordenadas (pedanía)	215000	\N	190	4	\N	2	\N	\N	\N	mencionado	reformado	{+reformado,+garaje,+trastero,+terraza}	{}	232050	ITP 7,0 %	0	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.863+01	\N	2026-12-03 15:50:00.863+01	0	\N	\N	\N	\N	Casabel inmobiliaria	{https://static.fotocasa.es/images/ads/ab438ce8-be99-4acb-950a-daefc2c2d176?rule=web_412x257,https://static.fotocasa.es/images/ads/00361576-5cbb-4183-a2bf-fb406dd4bc58?rule=web_412x257,https://static.fotocasa.es/images/ads/5ff64b6a-38ce-4cc7-9dcf-1b17b75e0079?rule=web_412x257,https://static.fotocasa.es/images/ads/fcc3a47f-c77c-4586-9db9-e90e8fa51b34?rule=web_412x257,https://static.fotocasa.es/images/ads/ac3bcff7-86f5-4b71-85aa-0f112bc404ec?rule=web_412x257}	{ac9c0727276bc130,161e88c6c6969a99,622363726226e0e2,7c1aaaba1e1e1e2f,9e5e1e5f7fe7e7a1}
 fotocasa:182420365	fotocasa	182420365	https://www.fotocasa.es/es/comprar/vivienda/cordoba/parking-trastero-piscina/182420365/d	https://static.fotocasa.es/images/ads/6fb590b9-be95-473b-b39c-d0e76846cf7d?rule=web_412x257	House_Chalet en El Higuerón	House_Chalet	casa	f	\N	El Higuerón	\N	37.84767645444729	-4.868862146443662	El Higuerón	{"El Higuerón"}	coordenadas fuera de barrio	204000	\N	140	3	\N	3	\N	\N	\N	incluido	buena	{+garaje,+jardin,+piscina,+trastero}	{}	220280	ITP 7,0 %	11200	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.866+01	\N	2026-12-03 15:50:00.866+01	0	\N	\N	\N	\N	PARCESUR	{https://static.fotocasa.es/images/ads/6fb590b9-be95-473b-b39c-d0e76846cf7d?rule=web_412x257,https://static.fotocasa.es/images/ads/ef699c9f-d79a-4ee3-9dfa-d089056ed438?rule=web_412x257,https://static.fotocasa.es/images/ads/4a317d1f-3102-4380-bb50-cb10c07ec3c5?rule=web_412x257,https://static.fotocasa.es/images/ads/307af762-e28d-4abb-b276-d1a5154b0e42?rule=web_412x257,https://static.fotocasa.es/images/ads/ecdf4b75-e364-4b1b-807f-90853d837e63?rule=web_412x257}	{07f13939db71f787,af6eeebebedcf06b,3012329471484e5e,389c8cace44c5044,2626842615b7c555}
 fotocasa:189522990	fotocasa	189522990	https://www.fotocasa.es/es/comprar/vivienda/cordoba/aire-acondicionado-parking-piscina-amueblado-television-internet/189522990/d	https://static.fotocasa.es/images/ads/85d020a7-f723-4fe6-8378-1d3bc3755c3e?rule=web_412x257	House_Chalet en Alcolea	House_Chalet	casa	f	\N	Alcolea	\N	37.884579389772746	-4.709958906273898	Alcolea	{Alcolea}	coordenadas fuera de barrio	205000	\N	928	3	\N	2	\N	\N	\N	incluido	reformado	{+reformado,+garaje,+piscina}	{}	221350	ITP 7,0 %	0	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.856+01	\N	2026-12-03 15:50:00.856+01	0	\N	\N	\N	\N	INMOBILIARIA ALBASUR	{https://static.fotocasa.es/images/ads/85d020a7-f723-4fe6-8378-1d3bc3755c3e?rule=web_412x257,https://static.fotocasa.es/images/ads/5efa7647-c6be-4c67-85e1-9a67c87c972f?rule=web_412x257,https://static.fotocasa.es/images/ads/884250c1-5059-44ee-aa96-a72a2a6ea51a?rule=web_412x257,https://static.fotocasa.es/images/ads/a6c5fc09-1f92-4646-b00c-6742be7ac700?rule=web_412x257,https://static.fotocasa.es/images/ads/f9444e42-a485-44ae-8734-7b53835d94bb?rule=web_412x257}	{ec3d92c2869a8187,c0c0003070710f03,d9f88d9c2c1939c8,e060111fdb5c9736,0e0cc7c7c7938f1d}
-idealista:112610892	idealista	112610892	https://www.idealista.com/inmueble/112610892/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/97/67/7f/1475852084.jpg	Piso en Avenida de Mirasierra, 2, Miralbaida - Parque Azahara, Córdoba	Piso	piso	f	\N	Miralbaida - Parque Azahara	Avenida de Mirasierra, 2	37.8815353	-4.8145552	Parque Azahara	{"Parque Azahara"}	coordenadas de la ficha	186000	\N	82	2	\N	2	1ª planta exterior con ascensor	1	1	incluido	desconocido	{+garaje,+trastero,+terraza,+piscina}	{}	201020	ITP 7,0 %	12300	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:48:02.625+01	\N	2026-12-03 15:48:02.625+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/97/67/7f/1475852084.jpg}	{0f1a28ea6b8b8e4d}
+idealista:112610892	idealista	112610892	https://www.idealista.com/inmueble/112610892/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/97/67/7f/1475852084.jpg	Piso en Avenida de Mirasierra, 2, Miralbaida - Parque Azahara, Córdoba	Piso	piso	f	\N	Miralbaida - Parque Azahara	Avenida de Mirasierra, 2	37.8815353	-4.8145552	Parque Azahara	{"Parque Azahara"}	coordenadas de la ficha	186000	\N	82	2	\N	2	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje,+trastero,+terraza,+piscina}	{}	201020	ITP 7,0 %	12300	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.491+01	\N	2026-12-03 17:17:43.491+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/97/67/7f/1475852084.jpg}	{0f1a28ea6b8b8e4d}
 fotocasa:185481078	fotocasa	185481078	https://www.fotocasa.es/es/comprar/vivienda/cordoba/aire-acondicionado-parking-terraza-patio/185481078/d	https://static.fotocasa.es/images/ads/caa25c70-960f-40e1-9781-27c82bc1405c?rule=web_412x257	House_Chalet en Alcolea	House_Chalet	casa	f	\N	Alcolea	\N	37.92435168442947	-4.65798752215341	Alcolea	{Alcolea}	coordenadas (pedanía)	174000	\N	180	4	\N	2	\N	\N	\N	incluido	desconocido	{+garaje,+terraza,+patio}	{}	188180	ITP 7,0 %	27000	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.868+01	\N	2026-12-03 15:50:00.868+01	0	\N	\N	\N	\N	CASA DE ANDALUCIA	{https://static.fotocasa.es/images/ads/caa25c70-960f-40e1-9781-27c82bc1405c?rule=web_412x257,https://static.fotocasa.es/images/ads/414c70b7-df0a-4b2e-b86f-44cf4be151fd?rule=web_412x257,https://static.fotocasa.es/images/ads/71cef1fc-b007-4629-b2db-e1264a3f825e?rule=web_412x257,https://static.fotocasa.es/images/ads/e066dcc2-8d7d-4c87-87dd-b9d608de9674?rule=web_412x257,https://static.fotocasa.es/images/ads/0a9ebe2d-0a9f-4c7f-8ea6-590e16967849?rule=web_412x257}	{9faf8d8989070f07,77f66bfbdbc3c387,dbddddd3c3f7f7df,f7fefefc7713834a,1d1d7d5f0f2f27ac}
 fotocasa:187909287	fotocasa	187909287	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-terraza-no-amueblado/187909287/d	https://static.fotocasa.es/images/ads/1311e072-9d16-44b5-87b5-2df4546f0cf9?rule=web_412x257	Flat en Fuensanta- Arcángel	Flat	piso	f	\N	Fuensanta- Arcángel	\N	37.87931045233007	-4.768012716993419	Arcángel	{Arcángel}	coordenadas	155000	\N	80	3	\N	2	\N	\N	\N	mencionado	desconocido	{+terraza,+garaje}	{}	167850	ITP 7,0 %	12000	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.871+01	\N	2026-12-03 15:50:00.871+01	0	\N	\N	\N	\N	Inmobiliaria Forte	{https://static.fotocasa.es/images/ads/1311e072-9d16-44b5-87b5-2df4546f0cf9?rule=web_412x257,https://static.fotocasa.es/images/ads/cf110408-a605-44cd-9f5e-0a117b2bf9ae?rule=web_412x257,https://static.fotocasa.es/images/ads/1a9f4696-3e34-4816-abf9-b58fd7bed997?rule=web_412x257,https://static.fotocasa.es/images/ads/6e2a5b4d-d583-43a4-a36e-a42a8b174387?rule=web_412x257,https://static.fotocasa.es/images/ads/1cdbcad0-c9de-4f59-ae31-1cea057c0538?rule=web_412x257}	{0e0c999e9c9e9e9b,87fdfbd98f176c9d,bcdcdcccdcdcdc7c,07474143c3c3c7c3,6e666e2f2f3bf3f3}
-idealista:112691199	idealista	112691199	https://www.idealista.com/inmueble/112691199/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/28/79/39/1488454989.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.8865715	-4.774748	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	opcional	desconocido	{+garaje}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.636+01	\N	2026-12-03 15:48:02.636+01	0	\N	\N	\N	\N	INMOBILIARIA DOMUS	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/28/79/39/1488454989.jpg}	{1363296161216161}
-idealista:112985957	idealista	112985957	https://www.idealista.com/inmueble/112985957/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/ed/e0/19/1488957105.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.8867885	-4.7738445	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	opcional	desconocido	{+garaje}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.641+01	\N	2026-12-03 15:48:02.641+01	0	\N	\N	\N	\N	HABITACOR Servicios Inmobiliarios	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/ed/e0/19/1488957105.jpg}	{0d07173333c38787}
+idealista:112985957	idealista	112985957	https://www.idealista.com/inmueble/112985957/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/ed/e0/19/1488957105.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.8867885	-4.7738445	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	mencionado	desconocido	{+garaje}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.498+01	\N	2026-12-03 17:17:43.498+01	0	\N	\N	\N	\N	HABITACOR Servicios Inmobiliarios	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/ed/e0/19/1488957105.jpg}	{0d07173333c38787}
+idealista:107357390	idealista	107357390	https://www.idealista.com/inmueble/107357390/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/84/3f/19/1461681527.jpg	Casa o chalet en Alcolea, Córdoba	Casa o chalet	casa	f	\N	Alcolea	\N	\N	\N	Alcolea	{Alcolea}	zona del anuncio	168000	\N	256	3	\N	1	\N	\N	\N	mencionado	desconocido	{+patio,+garaje}	{}	181760	ITP 7,0 %	38400	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.501+01	\N	2026-12-03 17:17:43.501+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/84/3f/19/1461681527.jpg}	{989a9a9b397a6849}
 fotocasa:191493204	fotocasa	191493204	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-terraza/191493204/d	https://static.fotocasa.es/images/ads/aac1214d-8830-4f90-82b0-6d5deb78060d?rule=web_412x257	Flat en Huerta de la Reina - Trassierra	Flat	piso	f	\N	Huerta de la Reina - Trassierra	\N	37.89452472721751	-4.786312261316224	Huerta de la Reina	{"Huerta de la Reina"}	coordenadas	174000	\N	117	3	\N	2	\N	\N	\N	mencionado	buena	{+terraza,+garaje}	{}	188180	ITP 7,0 %	9360	activo	2026-12-03 12:20:29.755273+01	2026-12-03 15:50:00.88+01	\N	2026-12-03 15:50:00.88+01	0	\N	\N	\N	\N	ARABELIA	{https://static.fotocasa.es/images/ads/aac1214d-8830-4f90-82b0-6d5deb78060d?rule=web_412x257,https://static.fotocasa.es/images/ads/d8fd9f4d-4bae-4a14-857b-65bce75bbdb1?rule=web_412x257,https://static.fotocasa.es/images/ads/4faa1ce1-dc74-49c8-ae32-7b4d50db329a?rule=web_412x257,https://static.fotocasa.es/images/ads/44584e97-2583-4a60-88dc-148d95fa3393?rule=web_412x257,https://static.fotocasa.es/images/ads/06464fa4-befc-44b4-99d2-69fdbb693406?rule=web_412x257}	{1f0e6e67710f1f47,3f17273fb6f49393,270f496fcec62703,661c646464461717,130e226222121707}
-idealista:107357390	idealista	107357390	https://www.idealista.com/inmueble/107357390/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/84/3f/19/1461681527.jpg	Casa o chalet en Alcolea, Córdoba	Casa o chalet	casa	f	\N	Alcolea	\N	\N	\N	Alcolea	{Alcolea}	zona del anuncio	168000	\N	256	3	\N	1	\N	\N	\N	incluido	desconocido	{+patio,+garaje}	{}	181760	ITP 7,0 %	38400	activo	2026-12-03 12:51:03.223619+01	2026-12-03 14:12:36.04+01	\N	2026-12-03 14:12:36.04+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/84/3f/19/1461681527.jpg}	{989a9a9b397a6849}
-idealista:112747977	idealista	112747977	https://www.idealista.com/inmueble/112747977/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/49/f5/38/1494130288.jpg	Piso en Calle Pintor el Greco s/n, Vistalegre - Parque Cruz - Universidades, Córdoba	Piso	piso	f	\N	Vistalegre - Parque Cruz - Universidades	Calle Pintor el Greco s/n	37.8704156	-4.7916125	Parque Cruz Conde	{"Parque Cruz Conde"}	coordenadas de la ficha	168000	\N	100	2	\N	1	6ª planta exterior con ascensor	1	1	incluido	desconocido	{+garaje,+terraza}	{}	181760	ITP 7,0 %	15000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:48:02.646+01	\N	2026-12-03 15:48:02.646+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/49/f5/38/1494130288.jpg}	{0c4c44556d6d8d8b}
-idealista:112928764	idealista	112928764	https://www.idealista.com/inmueble/112928764/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/75/13/84/1486971673.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.88729	-4.7733825	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	incluido	desconocido	{+garaje,+trastero}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.651+01	\N	2026-12-03 15:48:02.651+01	0	\N	\N	\N	\N	MAR Real Estate	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/75/13/84/1486971673.jpg}	{46cccccec613313e}
+idealista:112747977	idealista	112747977	https://www.idealista.com/inmueble/112747977/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/49/f5/38/1494130288.jpg	Piso en Calle Pintor el Greco s/n, Vistalegre - Parque Cruz - Universidades, Córdoba	Piso	piso	f	\N	Vistalegre - Parque Cruz - Universidades	Calle Pintor el Greco s/n	37.8704156	-4.7916125	Parque Cruz Conde	{"Parque Cruz Conde"}	coordenadas de la ficha	168000	\N	100	2	\N	1	6ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje,+terraza}	{}	181760	ITP 7,0 %	15000	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.504+01	\N	2026-12-03 17:17:43.504+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/49/f5/38/1494130288.jpg}	{0c4c44556d6d8d8b}
+idealista:112928764	idealista	112928764	https://www.idealista.com/inmueble/112928764/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/75/13/84/1486971673.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.88729	-4.7733825	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	mencionado	desconocido	{+garaje,+trastero}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.506+01	\N	2026-12-03 17:17:43.506+01	0	\N	\N	\N	\N	MAR Real Estate	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/75/13/84/1486971673.jpg}	{46cccccec613313e}
 fotocasa:190394659	fotocasa	190394659	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-calefaccion-parking-trastero-ascensor/190394659/d	https://static.fotocasa.es/images/ads/fc713fa0-535f-4ab3-b77c-6e9bc6f15dc4?rule=web_412x257	Flat en Poniente-Norte - Miralbaida - Parque Azahara	Flat	piso	f	\N	Poniente-Norte - Miralbaida - Parque Azahara	\N	37.885936616136334	-4.818313656125361	Parque Azahara	{"Parque Azahara"}	coordenadas fuera de barrio	169900	\N	90	3	\N	2	\N	\N	1	incluido	buena	{+terraza,+garaje,+trastero,+balcon}	{}	183793	ITP 7,0 %	7200	activo	2026-12-03 12:20:29.755273+01	2026-12-03 15:50:00.877+01	\N	2026-12-03 15:50:00.877+01	0	\N	\N	\N	\N	INMOBILIARIA NOGUER	{https://static.fotocasa.es/images/ads/fc713fa0-535f-4ab3-b77c-6e9bc6f15dc4?rule=web_412x257,https://static.fotocasa.es/images/ads/13a4e779-340d-4f0b-91ea-9262b98127ae?rule=web_412x257,https://static.fotocasa.es/images/ads/679b2103-025d-4fbd-9db7-cda631ed0170?rule=web_412x257,https://static.fotocasa.es/images/ads/1d08ec14-3ed1-4411-98a0-231babba4835?rule=web_412x257,https://static.fotocasa.es/images/ads/41d61bab-66ce-4e34-a99b-175dadffebfe?rule=web_412x257}	{1d1ca91a6a666565,e1f56873b3cf3f1d,1ec69a9e1f1f5e7c,416333e341491993,85c5c34943874302}
+idealista:112691199	idealista	112691199	https://www.idealista.com/inmueble/112691199/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/28/79/39/1488454989.jpg	Piso en Calle Hermanos López Diéguez, Casco Histórico - Ollerías - Marrubial, Córdoba	Piso	piso	f	\N	Casco Histórico - Ollerías - Marrubial	Calle Hermanos López Diéguez	37.8865715	-4.774748	San Andrés-San Pablo	{"San Andrés-San Pablo"}	coordenadas de la ficha	180000	\N	127	3	\N	2	1ª planta exterior sin ascensor	1	0	mencionado	desconocido	{+garaje}	{}	194600	ITP 7,0 %	19050	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.495+01	\N	2026-12-03 17:17:43.495+01	0	\N	\N	\N	\N	INMOBILIARIA DOMUS	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/28/79/39/1488454989.jpg}	{1363296161216161}
 idealista:111458634	idealista	111458634	https://www.idealista.com/inmueble/111458634/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fd/e5/df/1495905962.jpg	Piso en El Cairo, Córdoba	Piso	piso	f	\N	El Cairo	\N	37.8953795	-4.7536505	Levante	{Levante}	coordenadas de la ficha	205000	\N	96	3	\N	2	2ª planta exterior con ascensor	1	1	opcional	desconocido	{+terraza,+garaje,+trastero}	{}	221350	ITP 7,0 %	14400	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.659+01	\N	2026-12-03 15:48:02.659+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/fd/e5/df/1495905962.jpg}	{3919191d1c327e76}
-idealista:113209623	idealista	113209623	https://www.idealista.com/inmueble/113209623/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f2/3e/2c/1496850854.jpg	Piso en Pasaje Maruja Cazalla, Tablero, Córdoba	Piso	piso	f	\N	Tablero	Pasaje Maruja Cazalla	\N	\N	El Tablero	{"El Tablero"}	zona del anuncio	190000	\N	90	2	\N	1	1ª planta exterior con ascensor	1	1	incluido	desconocido	{+garaje,+trastero,+terraza}	{}	205300	ITP 7,0 %	13500	activo	2026-12-03 12:51:03.223619+01	2026-12-03 14:12:50.537+01	\N	2026-12-03 14:12:50.537+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f2/3e/2c/1496850854.jpg}	{e0e0e8e8f8ececec}
-idealista:113000493	idealista	113000493	https://www.idealista.com/inmueble/113000493/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/2b/97/51/1489456386.jpg	Piso en Huerta de la Reina, Córdoba	Piso	piso	f	\N	Huerta de la Reina	\N	\N	\N	Huerta de la Reina	{"Huerta de la Reina"}	zona del anuncio	200000	\N	115	3	\N	2	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+terraza,+garaje}	{}	216000	ITP 7,0 %	17250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:46:37.145+01	\N	2026-12-03 15:46:37.145+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/2b/97/51/1489456386.jpg}	{cecec6e6a6e36363}
+idealista:112607562	idealista	112607562	https://www.idealista.com/inmueble/112607562/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/77/41/62/1475843950.jpg	Piso en Avenida de Mirasierra, 2, Miralbaida - Parque Azahara, Córdoba	Piso	piso	f	\N	Miralbaida - Parque Azahara	Avenida de Mirasierra, 2	37.8815353	-4.8145552	Parque Azahara	{"Parque Azahara"}	coordenadas de la ficha	186000	\N	83	2	\N	2	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje,+trastero,+terraza,+piscina}	{}	201020	ITP 7,0 %	12450	activo	2026-12-03 12:15:11.211586+01	2026-12-03 17:17:43.515+01	\N	2026-12-03 17:17:43.515+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/77/41/62/1475843950.jpg}	{0f1a28ea6b8b8e4d}
+idealista:113209623	idealista	113209623	https://www.idealista.com/inmueble/113209623/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f2/3e/2c/1496850854.jpg	Piso en Pasaje Maruja Cazalla, Tablero, Córdoba	Piso	piso	f	\N	Tablero	Pasaje Maruja Cazalla	\N	\N	El Tablero	{"El Tablero"}	zona del anuncio	190000	\N	90	2	\N	1	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+garaje,+trastero,+terraza}	{}	205300	ITP 7,0 %	13500	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.509+01	\N	2026-12-03 17:17:43.509+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/f2/3e/2c/1496850854.jpg}	{e0e0e8e8f8ececec}
+idealista:112858511	idealista	112858511	https://www.idealista.com/inmueble/112858511/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/1d/c3/d8/1485683243.jpg	Piso en Sector sur - Santa Cruz, Córdoba	Piso	piso	f	\N	Sector sur - Santa Cruz	\N	37.85981	-4.77811	Polígono Guadalquivir	{"Polígono Guadalquivir"}	coordenadas de la ficha	138900	\N	103	2	\N	1	3ª planta exterior con ascensor	1	1	mencionado	desconocido	{+terraza,+balcon,+garaje}	{}	145762	ITP 3,5 %	15450	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.518+01	\N	2026-12-03 17:17:43.518+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/1d/c3/d8/1485683243.jpg}	{4041555a1a18cc8e}
 idealista:112629128	idealista	112629128	https://www.idealista.com/inmueble/112629128/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/32/f9/1495843366.jpg	Piso en Santa Rosa - San José, Córdoba	Piso	piso	f	\N	Santa Rosa - San José	\N	37.8974445	-4.779828	Santa Rosa	{"Santa Rosa"}	coordenadas de la ficha	189500	\N	80	3	\N	1	3ª planta exterior sin ascensor	1	0	opcional	desconocido	{+terraza,+balcon,+garaje}	{}	204765	ITP 7,0 %	12000	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.664+01	\N	2026-12-03 15:48:02.664+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/61/32/f9/1495843366.jpg}	{3de4a4e5d7f4fe1d}
-idealista:112607562	idealista	112607562	https://www.idealista.com/inmueble/112607562/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/77/41/62/1475843950.jpg	Piso en Avenida de Mirasierra, 2, Miralbaida - Parque Azahara, Córdoba	Piso	piso	f	\N	Miralbaida - Parque Azahara	Avenida de Mirasierra, 2	37.8815353	-4.8145552	Parque Azahara	{"Parque Azahara"}	coordenadas de la ficha	186000	\N	83	2	\N	2	1ª planta exterior con ascensor	1	1	incluido	desconocido	{+garaje,+trastero,+terraza,+piscina}	{}	201020	ITP 7,0 %	12450	activo	2026-12-03 12:15:11.211586+01	2026-12-03 15:48:02.63+01	\N	2026-12-03 15:48:02.63+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/77/41/62/1475843950.jpg}	{0f1a28ea6b8b8e4d}
 fotocasa:191544163	fotocasa	191544163	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-terraza-ascensor-no-amueblado/191544163/d	https://static.fotocasa.es/images/ads/d60cd950-70d9-4c83-83f9-ac8fbf1741d9?rule=web_412x257	Flat en Ciudad Jardín - Zoco	Flat	piso	f	\N	Ciudad Jardín - Zoco	\N	37.88386732961877	-4.789891633094166	Ciudad Jardín	{"Ciudad Jardín"}	coordenadas	199000	\N	103	3	\N	2	\N	\N	1	incluido	buena	{+terraza,+garaje,+trastero}	{}	214930	ITP 7,0 %	8240	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.874+01	\N	2026-12-03 15:50:00.874+01	0	\N	\N	\N	\N	SÓCIALCASA INMOBILIARIA	{https://static.fotocasa.es/images/ads/d60cd950-70d9-4c83-83f9-ac8fbf1741d9?rule=web_412x257,https://static.fotocasa.es/images/ads/2081d601-8606-49b6-8a7f-24bbd73ddf26?rule=web_412x257,https://static.fotocasa.es/images/ads/e3f850ce-b1c9-4983-a3a5-1843683f97e7?rule=web_412x257,https://static.fotocasa.es/images/ads/82ff165f-80d0-4de5-99d3-c96c53794de7?rule=web_412x257,https://static.fotocasa.es/images/ads/c1a5f2bc-4772-4225-8a5a-f20a5ba97c75?rule=web_412x257}	{1f1b1bdf1d6be963,0f1f191b7b7be347,93db535366e6b5e4,a3c3f3e3a69d3bff,878b899698ccd9bb}
-idealista:112858511	idealista	112858511	https://www.idealista.com/inmueble/112858511/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/1d/c3/d8/1485683243.jpg	Piso en Sector sur - Santa Cruz, Córdoba	Piso	piso	f	\N	Sector sur - Santa Cruz	\N	37.85981	-4.77811	Polígono Guadalquivir	{"Polígono Guadalquivir"}	coordenadas de la ficha	138900	\N	103	2	\N	1	3ª planta exterior con ascensor	1	1	incluido	desconocido	{+terraza,+balcon,+garaje}	{}	145762	ITP 3,5 %	15450	activo	2026-12-03 12:51:03.223619+01	2026-12-03 15:48:02.655+01	\N	2026-12-03 15:48:02.655+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/1d/c3/d8/1485683243.jpg}	{4041555a1a18cc8e}
+idealista:113000493	idealista	113000493	https://www.idealista.com/inmueble/113000493/	https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/2b/97/51/1489456386.jpg	Piso en Huerta de la Reina, Córdoba	Piso	piso	f	\N	Huerta de la Reina	\N	\N	\N	Huerta de la Reina	{"Huerta de la Reina"}	zona del anuncio	200000	\N	115	3	\N	2	1ª planta exterior con ascensor	1	1	mencionado	desconocido	{+terraza,+garaje}	{}	216000	ITP 7,0 %	17250	activo	2026-12-03 12:51:03.223619+01	2026-12-03 17:17:43.512+01	\N	2026-12-03 17:17:43.512+01	0	\N	\N	\N	\N	\N	{https://img4.idealista.com/blur/480_360_mq/0/id.pro.es.image.master/2b/97/51/1489456386.jpg}	{cecec6e6a6e36363}
 fotocasa:189714357	fotocasa	189714357	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/parking-piscina/189714357/d	https://static.fotocasa.es/images/ads/4acbd1af-c3a2-4d76-90dd-0e69efb86f8e?rule=web_412x257	House_Chalet en Alcolea	House_Chalet	casa	f	\N	Alcolea	\N	37.891934960738844	-4.7212393819077905	Alcolea	{Alcolea}	coordenadas fuera de barrio	205000	\N	180	3	\N	3	\N	\N	\N	incluido	buena	{+garaje,+piscina}	{}	221350	ITP 7,0 %	14400	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.885+01	\N	2026-12-03 15:50:00.885+01	0	\N	\N	\N	\N	Inmobiliaria Barin	{https://static.fotocasa.es/images/ads/4acbd1af-c3a2-4d76-90dd-0e69efb86f8e?rule=web_412x257,https://static.fotocasa.es/images/ads/838d44a7-0f03-42b5-b107-2314565df347?rule=web_412x257,https://static.fotocasa.es/images/ads/358e2cae-2ee6-4c90-9b1c-7136422ddf20?rule=web_412x257,https://static.fotocasa.es/images/ads/ff6c8df6-17db-4ca5-9223-61cb13c0a677?rule=web_412x257,https://static.fotocasa.es/images/ads/d47fe421-4736-4a3c-bec8-faf4e42f9e83?rule=web_412x257}	{c0b8089010f33797,f76f52d38cc96d67,c46434161627260b,a0aa0203e2c8c1b0,17bf870707191b0d}
 fotocasa:191470853	fotocasa	191470853	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/aire-acondicionado-parking-terraza-trastero/191470853/d	https://static.fotocasa.es/images/ads/1ab96cee-4cd4-46b3-b039-16220f25a639?rule=web_412x257	Flat en El Brillante -El Naranjo - El Tablero	Flat	piso	f	\N	El Brillante -El Naranjo - El Tablero	\N	37.90921858912899	-4.778153249761932	El Naranjo	{"El Naranjo"}	coordenadas	212000	\N	115	3	\N	2	\N	\N	\N	incluido	buena	{+terraza,+garaje,+trastero}	{}	228840	ITP 7,0 %	9200	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.887+01	\N	2026-12-03 15:50:00.887+01	0	\N	\N	\N	\N	INMOCODIX SOLUCIONES INMOBILIARIAS 	{https://static.fotocasa.es/images/ads/1ab96cee-4cd4-46b3-b039-16220f25a639?rule=web_412x257,https://static.fotocasa.es/images/ads/2649d553-9b71-4537-9cc1-dc2ab935d6a6?rule=web_412x257,https://static.fotocasa.es/images/ads/ae05d9b4-e135-4406-ac8c-bd227ede5317?rule=web_412x257,https://static.fotocasa.es/images/ads/6518bcae-f671-44aa-98bc-57c039d03c51?rule=web_412x257,https://static.fotocasa.es/images/ads/d5c1ba1a-4545-48e2-835d-00ad654a32dc?rule=web_412x257}	{71816c6e646e7475,2c2628287c494f23,001c2f2307070600,1c1c845458581e9e,001515373939a104}
 fotocasa:191063598	fotocasa	191063598	https://www.fotocasa.es/es/comprar/vivienda/cordoba-capital/el-higueron/191063598/d	https://static.fotocasa.es/images/ads/d17634b6-c23b-474a-b541-68126b92414f?rule=web_412x257	House_Chalet en El Higuerón	House_Chalet	casa	f	\N	El Higuerón	\N	37.8680194	-4.8518479	El Higuerón	{"El Higuerón"}	coordenadas (pedanía)	192000	\N	135	3	\N	2	\N	\N	\N	mencionado	reformado	{+reformado,+terraza,+garaje}	{}	207440	ITP 7,0 %	0	activo	2026-12-03 12:54:50.180278+01	2026-12-03 15:50:00.882+01	\N	2026-12-03 15:50:00.882+01	0	\N	\N	\N	\N	\N	{https://static.fotocasa.es/images/ads/d17634b6-c23b-474a-b541-68126b92414f?rule=web_412x257,https://static.fotocasa.es/images/ads/5eb32645-12e9-44ae-903e-5f6f8ccea690?rule=web_412x257,https://static.fotocasa.es/images/ads/00c07f2e-fe5e-4765-a79c-82e8dc9922de?rule=web_412x257,https://static.fotocasa.es/images/ads/97cf4eb8-aa46-471b-b478-2b4f66abaaaa?rule=web_412x257,https://static.fotocasa.es/images/ads/1d1e3904-f5c6-44b1-ae07-d8739b1dd244?rule=web_412x257}	{fac1b3b5ad796515,0e3c381094383130,0f0f476d4ecf8ccd,c0c0e1c0c1c3c7c2,d0d9d99884848184}
@@ -770,17 +778,41 @@ COPY public.cambio (id, anuncio_clave, escaneo_id, fecha, tipo, antes, despues) 
 --
 
 COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM stdin;
+554	1	fotocasa:191514713	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
 189	1	fotocasa:190342301	fotocasa:190394659	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 169.900 € · 3 dorm. · 95 y 90 m² · a 215 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 1	1	fotocasa:190956687	idealista:112610892	Parque Azahara · 2 dorm. · 83 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
 2	1	fotocasa:190956687	idealista:112607562	Parque Azahara · 2 dorm. · 83 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
 3	1	fotocasa:190956331	idealista:112610892	Parque Azahara · 2 dorm. · 82 y 82 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
 4	1	fotocasa:190956331	idealista:112607562	Parque Azahara · 2 dorm. · 82 y 83 m² · 186000 y 186000 €	rechazado	2026-12-03 12:20:29.778581+01	misma
+556	1	fotocasa:191546068	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+558	1	fotocasa:191237444	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+560	1	fotocasa:191233649	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+562	1	idealista:112691199	idealista:112985957	Mismo anunciante o mismo piso publicado dos veces en idealista: 180.000 € · 3 dorm. · 127 y 127 m² · a 83 m	confirmado	2026-12-03 16:36:53.7892+01	misma
+563	1	idealista:112691199	idealista:112928764	Mismo anunciante o mismo piso publicado dos veces en idealista: 180.000 € · 3 dorm. · 127 y 127 m² · a 144 m	confirmado	2026-12-03 16:36:53.7892+01	misma
+565	1	fotocasa:190967319	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+567	1	fotocasa:191237211	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+569	1	fotocasa:191233526	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+571	1	fotocasa:191233935	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+573	1	fotocasa:191233973	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+575	1	fotocasa:191233850	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+577	1	fotocasa:191531680	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+555	1	fotocasa:191546068	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+557	1	fotocasa:191237444	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+559	1	fotocasa:191233649	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+561	1	idealista:112691199	idealista:112735209	Mismo anunciante o mismo piso publicado dos veces en idealista: 180.000 € · 3 dorm. · 127 y 127 m² · a 210 m	confirmado	2026-12-03 16:36:53.7892+01	misma
+564	1	fotocasa:190967319	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+566	1	fotocasa:191237211	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+568	1	fotocasa:191233526	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+570	1	fotocasa:191233935	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+572	1	fotocasa:191233973	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+574	1	fotocasa:191233850	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+576	1	fotocasa:191531680	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+578	1	fotocasa:191233646	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
 229	1	fotocasa:189662059	fotocasa:191505496	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 138.500 € · 3 dorm. · 130 y 130 m² · a 323 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 301	1	fotocasa:189029392	fotocasa:190902967	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 160.000 € · 5 dorm. · 165 y 165 m² · a 298 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-505	1	idealista:112607562	idealista:112610892	1 foto igual	confirmado	2026-12-03 13:30:02.06166+01	fotos
+579	1	fotocasa:191233646	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
 197	1	fotocasa:191533468	fotocasa:191542612	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 44 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 263	1	fotocasa:191514713	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-512	1	fotocasa:191233939	idealista:112985957	1 foto igual	confirmado	2026-12-03 13:33:48.56149+01	fotos
 208	1	fotocasa:191051536	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 20 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 284	1	fotocasa:191302043	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 25 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 516	1	fotocasa:186451633	fotocasa:189022301	2 fotos iguales	confirmado	2026-12-03 13:33:53.109882+01	fotos
@@ -797,8 +829,6 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 264	1	fotocasa:191514713	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 37 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 234	1	fotocasa:191233973	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 32 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 235	1	fotocasa:191233973	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-237	1	fotocasa:191233939	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 17 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-224	1	fotocasa:190991811	fotocasa:191549027	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 78 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 292	1	fotocasa:191233526	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 18 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 293	1	fotocasa:191233526	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 19 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 294	1	fotocasa:191233526	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -807,11 +837,12 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 298	1	fotocasa:191233526	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 300	1	fotocasa:191233526	fotocasa:191233649	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 273	1	fotocasa:191233850	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 38 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-296	1	fotocasa:191233526	fotocasa:191233850	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 15 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 305	1	fotocasa:191233646	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 227 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 306	1	fotocasa:191233646	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 202 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 307	1	fotocasa:191233646	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 229 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 308	1	fotocasa:191233646	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 212 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+505	1	idealista:112607562	idealista:112610892	fotos iguales	confirmado	2026-12-03 13:30:02.06166+01	fotos
+512	1	fotocasa:191233939	idealista:112985957	fotos iguales	confirmado	2026-12-03 13:33:48.56149+01	fotos
 309	1	fotocasa:191233646	fotocasa:191233850	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 207 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 310	1	fotocasa:191233646	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 209 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 311	1	fotocasa:191233646	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 244 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -819,17 +850,23 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 326	1	fotocasa:190967319	fotocasa:191233646	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 230 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 531	1	fotocasa:189474877	fotocasa:190793071	2 fotos iguales	confirmado	2026-12-03 13:34:03.567677+01	fotos
 504	1	fotocasa:187909287	idealista:109636454	Arcángel/Santuario/Polígono de la Fuensanta · 3 dorm. · 80 m² · 155.000 € y 155.000 €	confirmado	2026-12-03 13:30:01.778891+01	misma
+631	1	fotocasa:190956687	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	Piso ESC1.PRIMERO B de la promoción Residencial Alameda de Azahara: 2 dorm. · 83 m² · 186.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
+641	1	fotocasa:190956331	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	Piso ESC1.PRIMERO B de la promoción Residencial Alameda de Azahara: 2 dorm. · 83 m² · 186.000 € (encajan varios pisos: elige el tuyo)	rechazado	2026-12-03 16:37:16.911822+01	misma
+630	1	fotocasa:190956331	obranuevaencordoba:residencial-alameda-de-azahara/esc2-primero-e	Piso ESC2.PRIMERO E de la promoción Residencial Alameda de Azahara: 2 dorm. · 81 m² · 186.000 € (encajan varios pisos: elige el tuyo)	confirmado	2026-12-03 16:37:16.911822+01	misma
+633	1	fotocasa:191559737	obranuevaencordoba:insur-avora/p3-1c	Piso P3 1C de la promoción Insur Avora: 2 dorm. · 90 m² · 197.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
+636	1	fotocasa:191559772	obranuevaencordoba:insur-avora/p4-1f	Piso P4 1F de la promoción Insur Avora: 2 dorm. · 91 m² · 199.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
+634	1	fotocasa:191559846	obranuevaencordoba:insur-avora/p4-2f	Piso P4 2F de la promoción Insur Avora: 2 dorm. · 91 m² · 200.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
+635	1	fotocasa:191559868	obranuevaencordoba:insur-avora/p3-2d	Piso P3 2D de la promoción Insur Avora: 2 dorm. · 90 m² · 202.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
+237	1	fotocasa:191233939	fotocasa:191233973	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+224	1	fotocasa:190991811	fotocasa:191549027	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+296	1	fotocasa:191233526	fotocasa:191233850	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+226	1	fotocasa:190991811	fotocasa:191544007	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+227	1	fotocasa:190991811	fotocasa:191543460	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 191	1	fotocasa:190956331	fotocasa:190956687	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 186.000 € · 2 dorm. · 82 y 83 m² · a 0 m	rechazado	2026-12-03 13:08:09.477813+01	misma
 210	1	fotocasa:191051536	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 15 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-221	1	fotocasa:191282779	fotocasa:191375947	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 104 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-220	1	fotocasa:191282779	fotocasa:191470853	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 115 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-222	1	fotocasa:190991811	fotocasa:191542612	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 333 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-223	1	fotocasa:190991811	fotocasa:191533468	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 305 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 205	1	fotocasa:191051536	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-203	1	fotocasa:191051536	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 4 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 199	1	fotocasa:191533468	fotocasa:191546731	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 277 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 194	1	fotocasa:191542612	fotocasa:191546731	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 317 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-225	1	fotocasa:190991811	fotocasa:191546731	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 149 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 211	1	fotocasa:191051536	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 214	1	fotocasa:191051536	fotocasa:191233649	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 206	1	fotocasa:191051536	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 20 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -841,10 +878,8 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 195	1	fotocasa:191542612	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 369 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 200	1	fotocasa:191533468	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 331 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 196	1	fotocasa:191542612	fotocasa:191543460	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 147 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-226	1	fotocasa:190991811	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 429 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 201	1	fotocasa:191533468	fotocasa:191543460	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 103 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 212	1	fotocasa:191051536	fotocasa:191233526	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 2 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-227	1	fotocasa:190991811	fotocasa:191543460	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 253 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 209	1	fotocasa:191051536	fotocasa:191233850	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 17 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 213	1	fotocasa:191051536	fotocasa:191233646	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 222 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 215	1	fotocasa:182857067	fotocasa:190926258	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 140.000 € · 3 dorm. · 196 y 196 m² · a 95 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -852,14 +887,13 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 217	1	fotocasa:182857067	fotocasa:190879170	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 140.000 € · 3 dorm. · 196 y 180 m² · a 272 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 218	1	fotocasa:191282779	fotocasa:191424300	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 150 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 219	1	fotocasa:191282779	fotocasa:191375896	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 85 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-258	1	fotocasa:191237211	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 30 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-241	1	fotocasa:191233939	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-238	1	fotocasa:191233939	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 15 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-242	1	fotocasa:191233939	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 19 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-228	1	fotocasa:190991811	fotocasa:191302266	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 123 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
-243	1	fotocasa:191233939	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 18 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
+221	1	fotocasa:191282779	fotocasa:191375947	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+220	1	fotocasa:191282779	fotocasa:191470853	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+222	1	fotocasa:190991811	fotocasa:191542612	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+223	1	fotocasa:190991811	fotocasa:191533468	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+203	1	fotocasa:191051536	fotocasa:191233939	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+225	1	fotocasa:190991811	fotocasa:191546731	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 257	1	fotocasa:191237211	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 30 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-239	1	fotocasa:191233939	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 24 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 240	1	fotocasa:191233939	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 16 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 245	1	fotocasa:191233935	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 21 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 262	1	fotocasa:191531680	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 31 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -867,19 +901,26 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 231	1	fotocasa:191233973	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 34 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 232	1	fotocasa:191233973	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 32 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 233	1	fotocasa:191233973	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 19 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+258	1	fotocasa:191237211	fotocasa:191531680	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 247	1	fotocasa:191233935	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 19 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 248	1	fotocasa:191233935	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 21 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 249	1	fotocasa:191233935	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 14 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 250	1	fotocasa:191233935	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 24 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 251	1	fotocasa:191233935	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 15 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 252	1	fotocasa:191233935	fotocasa:191237444	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 21 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-246	1	fotocasa:191233935	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 5 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 236	1	fotocasa:190238007	fotocasa:190281279	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 195.000 € · 4 dorm. · 110 y 115 m² · a 257 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 244	1	fotocasa:190425885	fotocasa:191289995	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 199.000 € · 3 dorm. · 120 y 117 m² · a 151 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 253	1	fotocasa:191424300	fotocasa:191470853	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 135 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 256	1	fotocasa:191375896	fotocasa:191375947	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 136 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 254	1	fotocasa:191375896	fotocasa:191424300	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 235 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 255	1	fotocasa:191375896	fotocasa:191470853	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 167 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+241	1	fotocasa:191233939	fotocasa:191514713	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+238	1	fotocasa:191233939	fotocasa:191546068	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+242	1	fotocasa:191233939	fotocasa:191302043	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+228	1	fotocasa:190991811	fotocasa:191302266	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+243	1	fotocasa:191233939	fotocasa:191237444	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+239	1	fotocasa:191233939	fotocasa:191237211	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+246	1	fotocasa:191233935	fotocasa:191233939	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 275	1	fotocasa:191375947	fotocasa:191470853	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 41 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 282	1	fotocasa:191302043	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 29 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 285	1	fotocasa:191237444	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 24 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -894,7 +935,6 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 281	1	fotocasa:191543460	fotocasa:191544007	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 7 dorm. · 233 y 233 m² · a 252 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 289	1	fotocasa:191233526	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 21 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 291	1	fotocasa:191233526	fotocasa:191233935	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 3 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-290	1	fotocasa:191233526	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 6 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 265	1	fotocasa:191233850	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 34 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 266	1	fotocasa:191233850	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 21 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 267	1	fotocasa:191233850	fotocasa:191233935	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 17 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -903,12 +943,11 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 270	1	fotocasa:191233850	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 23 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 271	1	fotocasa:191233850	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 26 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 272	1	fotocasa:191233850	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 2 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-299	1	fotocasa:191233526	fotocasa:191233646	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 221 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 274	1	fotocasa:191375947	fotocasa:191424300	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 212.000 € · 3 dorm. · 115 y 115 m² · a 168 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+290	1	fotocasa:191233526	fotocasa:191233939	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+299	1	fotocasa:191233526	fotocasa:191233646	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 314	1	fotocasa:190967319	fotocasa:191051536	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 10 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-327	1	fotocasa:190967319	fotocasa:191233649	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 15 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 318	1	fotocasa:190967319	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 10 m	confirmado	2026-12-03 13:08:09.477813+01	misma
-316	1	fotocasa:190967319	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 7 m	confirmado	2026-12-03 13:08:09.477813+01	fotos
 315	1	fotocasa:190967319	fotocasa:191233973	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 11 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 338	1	fotocasa:191233649	fotocasa:191233939	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 12 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 319	1	fotocasa:190967319	fotocasa:191237211	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 29 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -927,6 +966,8 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 329	1	fotocasa:187660088	fotocasa:190879170	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 140.000 € · 3 dorm. · 196 y 180 m² · a 428 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 330	1	fotocasa:190879170	fotocasa:190926258	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 140.000 € · 3 dorm. · 180 y 196 m² · a 255 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 313	1	fotocasa:165334113	fotocasa:165334258	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 200.000 € · 4 dorm. · 140 y 140 m² · a 203 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+327	1	fotocasa:190967319	fotocasa:191233649	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
+316	1	fotocasa:190967319	fotocasa:191233939	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 340	1	fotocasa:191233649	fotocasa:191546068	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 24 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 343	1	fotocasa:191233649	fotocasa:191514713	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 35 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 345	1	fotocasa:191233649	fotocasa:191302043	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 27 m	confirmado	2026-12-03 13:08:09.477813+01	misma
@@ -935,6 +976,16 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 342	1	fotocasa:191233649	fotocasa:191531680	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 11 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 339	1	fotocasa:191233649	fotocasa:191233935	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 14 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 344	1	fotocasa:191233649	fotocasa:191233850	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 29 m	confirmado	2026-12-03 13:08:09.477813+01	misma
+544	1	fotocasa:191233939	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+549	1	fotocasa:191302043	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+552	1	fotocasa:191051536	idealista:112691199	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+543	1	fotocasa:191233939	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+545	1	idealista:112735209	idealista:112985957	Mismo anunciante o mismo piso publicado dos veces en idealista: 180.000 € · 3 dorm. · 127 y 127 m² · a 134 m	confirmado	2026-12-03 16:36:53.7892+01	misma
+546	1	idealista:112735209	idealista:112928764	Mismo anunciante o mismo piso publicado dos veces en idealista: 180.000 € · 3 dorm. · 127 y 127 m² · a 124 m	confirmado	2026-12-03 16:36:53.7892+01	misma
+548	1	fotocasa:191302043	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+551	1	fotocasa:191051536	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+553	1	fotocasa:191514713	idealista:112735209	San Andrés-San Pablo · 3 dorm. · 127 m² · 180.000 € y 180.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
+550	1	fotocasa:189693536	idealista:111458634	Levante · 3 dorm. · 96 m² · 205.000 € y 205.000 €	confirmado	2026-12-03 16:36:53.7892+01	misma
 \.
 
 
@@ -942,29 +993,31 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 -- Data for Name: escaneo; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, latido, progreso, total_portal, paginas, leidos, completo, errores, resumen) FROM stdin;
-3	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	obranuevaencordoba	ok	2026-12-03 12:20:29.819633+01	2026-12-03 12:21:05.654+01	2026-12-03 12:21:05.638+01	{"nota": "7 anuncios leídos", "hecho": 8, "total": 8}	7	8	7	t	{}	{"leidos": 7, "nuevas": 3, "descartadas": 1, "fuera_de_filtros": 3, "quedan_sin_guardar": 0}
-16	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	fotocasa	ok	2026-12-03 13:59:57.827544+01	2026-12-03 14:02:05.942+01	2026-12-03 14:02:05.937+01	{"nota": "Comprobando los que no salen en el listado: 1 de 1", "hecho": 1, "total": 1}	858	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}
-6	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	fotocasa	ok	2026-12-03 12:35:48.36755+01	2026-12-03 12:36:27.144+01	2026-12-03 12:36:27.139+01	{"nota": "10 de 10 anuncios abiertos", "hecho": 10, "total": 10}	\N	\N	\N	\N	{}	{"vivas": 10, "revisadas": 10}
-4	d5fec3fd-8e0b-406e-bcfd-d3513d1f96d2	1	nuevas	idealista	detenido	2026-12-03 12:26:52.90418+01	2026-12-03 12:27:01.594+01	2026-12-03 12:27:00.806+01	{"nota": "60 anuncios leídos", "hecho": 2, "total": 63}	\N	\N	\N	\N	{}	\N
-9	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	fotocasa	ok	2026-12-03 12:51:03.294872+01	2026-12-03 12:54:50.25+01	2026-12-03 12:54:50.212+01	{"nota": "1530 anuncios leídos", "hecho": 51, "total": 51}	1557	51	1530	t	{}	{"leidos": 1530, "nuevas": 106, "descartadas": 75, "ya_guardadas": 10, "fuera_de_filtros": 1339}
-7	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	obranuevaencordoba	ok	2026-12-03 12:36:27.191701+01	2026-12-03 12:36:40.409+01	2026-12-03 12:36:40.404+01	{"nota": "3 de 3 anuncios abiertos", "hecho": 3, "total": 3}	\N	\N	\N	\N	{}	{"vivas": 3, "revisadas": 3}
-1	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	idealista	ok	2026-12-03 12:10:49.698351+01	2026-12-03 12:15:11.237+01	2026-12-03 12:15:11.219+01	{"nota": "1470 anuncios leídos", "hecho": 49, "total": 63}	1885	49	1470	f	{"HTTP 504 en la página 50"}	{"leidos": 1470, "nuevas": 10, "descartadas": 3, "fuera_de_filtros": 1441, "quedan_sin_guardar": 16}
-13	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	fotocasa	ok	2026-12-03 13:30:02.168711+01	2026-12-03 13:34:03.576+01	2026-12-03 13:34:03.57+01	{"nota": "Comparando fotos: 110 de 111 anuncios", "hecho": 110, "total": 111}	1559	51	1530	t	{}	{"leidos": 1530, "nuevas": 1, "descartadas": 75, "ya_guardadas": 116, "fotos_comparadas": 111, "fuera_de_filtros": 1338, "juntadas_por_fotos": 26}
-12	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	idealista	ok	2026-12-03 13:27:02.425968+01	2026-12-03 13:30:02.137+01	2026-12-03 13:30:02.129+01	{"nota": "Comparando fotos: 30 de 31 anuncios", "hecho": 30, "total": 31}	1303	38	1110	t	{}	{"leidos": 1110, "nuevas": 5, "descartadas": 4, "ya_guardadas": 26, "fotos_comparadas": 31, "fuera_de_filtros": 1075, "juntadas_por_fotos": 1}
-5	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	idealista	ok	2026-12-03 12:35:05.000989+01	2026-12-03 12:35:48.332+01	2026-12-03 12:35:48.327+01	{"nota": "10 de 10 anuncios abiertos", "hecho": 10, "total": 10}	\N	\N	\N	\N	{}	{"vivas": 10, "revisadas": 10}
-21	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	fotocasa	ok	2026-12-03 14:12:50.578867+01	2026-12-03 14:14:52.743+01	2026-12-03 14:14:52.737+01	{"nota": "Abriendo fichas (siguen publicadas, baños…): 1 de 1", "hecho": 1, "total": 1}	858	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}
-14	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	obranuevaencordoba	ok	2026-12-03 13:34:03.600423+01	2026-12-03 13:34:41.487+01	2026-12-03 13:34:41.466+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 10, "descartadas": 1, "fuera_de_filtros": 26}
-2	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	fotocasa	ok	2026-12-03 12:15:11.278237+01	2026-12-03 12:20:29.786+01	2026-12-03 12:20:29.764+01	{"nota": "2159 anuncios leídos", "hecho": 72, "total": 72}	2221	72	2159	t	{}	{"leidos": 2159, "nuevas": 10, "descartadas": 75, "fuera_de_filtros": 1967, "quedan_sin_guardar": 107}
-15	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	idealista	ok	2026-12-03 13:58:07.500446+01	2026-12-03 13:59:57.78+01	2026-12-03 13:59:57.774+01	{"nota": "Comprobando los que no salen en el listado: 18 de 18", "hecho": 18, "total": 18}	176	6	176	t	{}	{"vivas": 18, "leidos": 176, "nuevas": 2, "revisadas": 18, "descartadas": 4, "ya_guardadas": 13, "fotos_comparadas": 2, "fuera_de_filtros": 157}
-10	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	obranuevaencordoba	ok	2026-12-03 12:54:50.297727+01	2026-12-03 12:55:27.84+01	2026-12-03 12:55:27.834+01	{"nota": "7 anuncios leídos", "hecho": 8, "total": 8}	7	8	7	t	{}	{"leidos": 7, "nuevas": 0, "descartadas": 1, "ya_guardadas": 3, "fuera_de_filtros": 3}
-17	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	obranuevaencordoba	ok	2026-12-03 14:02:05.983204+01	2026-12-03 14:02:44.035+01	2026-12-03 14:02:44.026+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}
-8	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	idealista	ok	2026-12-03 12:47:56.965491+01	2026-12-03 12:51:03.252+01	2026-12-03 12:51:03.233+01	{"nota": "990 anuncios leídos", "hecho": 33, "total": 44}	1303	33	990	f	{"HTTP 500 en la página 34"}	{"leidos": 990, "nuevas": 16, "descartadas": 3, "ya_guardadas": 10, "fuera_de_filtros": 961}
-20	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	idealista	ok	2026-12-03 14:09:56.611099+01	2026-12-03 14:12:50.55+01	2026-12-03 14:12:50.544+01	{"nota": "Abriendo fichas (siguen publicadas, baños…): 33 de 33", "hecho": 33, "total": 33}	176	6	176	t	{}	{"vivas": 33, "leidos": 176, "nuevas": 0, "revisadas": 33, "descartadas": 4, "ya_guardadas": 15, "fuera_de_filtros": 157, "fichas_completadas": 33}
-22	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	obranuevaencordoba	ok	2026-12-03 14:14:52.771538+01	2026-12-03 14:15:28.623+01	2026-12-03 14:15:28.612+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}
-24	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	idealista	ok	2026-12-03 15:46:10.537915+01	2026-12-03 15:48:02.678+01	2026-12-03 15:48:02.669+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 19 de 19", "hecho": 19, "total": 19}	176	6	176	t	{}	{"vivas": 19, "leidos": 176, "nuevas": 0, "revisadas": 19, "descartadas": 4, "ya_guardadas": 15, "fuera_de_filtros": 157, "fichas_completadas": 19}
-25	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	fotocasa	ok	2026-12-03 15:48:02.713768+01	2026-12-03 15:50:05.486+01	2026-12-03 15:50:05.479+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 1 de 1", "hecho": 1, "total": 1}	862	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}
-26	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	obranuevaencordoba	ok	2026-12-03 15:50:05.516509+01	2026-12-03 15:50:41.634+01	2026-12-03 15:50:41.62+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}
+COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, latido, progreso, total_portal, paginas, leidos, completo, errores, resumen, auto, avisado) FROM stdin;
+3	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	obranuevaencordoba	ok	2026-12-03 12:20:29.819633+01	2026-12-03 12:21:05.654+01	2026-12-03 12:21:05.638+01	{"nota": "7 anuncios leídos", "hecho": 8, "total": 8}	7	8	7	t	{}	{"leidos": 7, "nuevas": 3, "descartadas": 1, "fuera_de_filtros": 3, "quedan_sin_guardar": 0}	f	\N
+16	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	fotocasa	ok	2026-12-03 13:59:57.827544+01	2026-12-03 14:02:05.942+01	2026-12-03 14:02:05.937+01	{"nota": "Comprobando los que no salen en el listado: 1 de 1", "hecho": 1, "total": 1}	858	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}	f	\N
+6	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	fotocasa	ok	2026-12-03 12:35:48.36755+01	2026-12-03 12:36:27.144+01	2026-12-03 12:36:27.139+01	{"nota": "10 de 10 anuncios abiertos", "hecho": 10, "total": 10}	\N	\N	\N	\N	{}	{"vivas": 10, "revisadas": 10}	f	\N
+4	d5fec3fd-8e0b-406e-bcfd-d3513d1f96d2	1	nuevas	idealista	detenido	2026-12-03 12:26:52.90418+01	2026-12-03 12:27:01.594+01	2026-12-03 12:27:00.806+01	{"nota": "60 anuncios leídos", "hecho": 2, "total": 63}	\N	\N	\N	\N	{}	\N	f	\N
+9	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	fotocasa	ok	2026-12-03 12:51:03.294872+01	2026-12-03 12:54:50.25+01	2026-12-03 12:54:50.212+01	{"nota": "1530 anuncios leídos", "hecho": 51, "total": 51}	1557	51	1530	t	{}	{"leidos": 1530, "nuevas": 106, "descartadas": 75, "ya_guardadas": 10, "fuera_de_filtros": 1339}	f	\N
+7	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	obranuevaencordoba	ok	2026-12-03 12:36:27.191701+01	2026-12-03 12:36:40.409+01	2026-12-03 12:36:40.404+01	{"nota": "3 de 3 anuncios abiertos", "hecho": 3, "total": 3}	\N	\N	\N	\N	{}	{"vivas": 3, "revisadas": 3}	f	\N
+1	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	idealista	ok	2026-12-03 12:10:49.698351+01	2026-12-03 12:15:11.237+01	2026-12-03 12:15:11.219+01	{"nota": "1470 anuncios leídos", "hecho": 49, "total": 63}	1885	49	1470	f	{"HTTP 504 en la página 50"}	{"leidos": 1470, "nuevas": 10, "descartadas": 3, "fuera_de_filtros": 1441, "quedan_sin_guardar": 16}	f	\N
+13	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	fotocasa	ok	2026-12-03 13:30:02.168711+01	2026-12-03 13:34:03.576+01	2026-12-03 13:34:03.57+01	{"nota": "Comparando fotos: 110 de 111 anuncios", "hecho": 110, "total": 111}	1559	51	1530	t	{}	{"leidos": 1530, "nuevas": 1, "descartadas": 75, "ya_guardadas": 116, "fotos_comparadas": 111, "fuera_de_filtros": 1338, "juntadas_por_fotos": 26}	f	\N
+12	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	idealista	ok	2026-12-03 13:27:02.425968+01	2026-12-03 13:30:02.137+01	2026-12-03 13:30:02.129+01	{"nota": "Comparando fotos: 30 de 31 anuncios", "hecho": 30, "total": 31}	1303	38	1110	t	{}	{"leidos": 1110, "nuevas": 5, "descartadas": 4, "ya_guardadas": 26, "fotos_comparadas": 31, "fuera_de_filtros": 1075, "juntadas_por_fotos": 1}	f	\N
+5	15b4eb15-402e-4be7-9e9f-e2ce3d296bf3	1	revision	idealista	ok	2026-12-03 12:35:05.000989+01	2026-12-03 12:35:48.332+01	2026-12-03 12:35:48.327+01	{"nota": "10 de 10 anuncios abiertos", "hecho": 10, "total": 10}	\N	\N	\N	\N	{}	{"vivas": 10, "revisadas": 10}	f	\N
+21	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	fotocasa	ok	2026-12-03 14:12:50.578867+01	2026-12-03 14:14:52.743+01	2026-12-03 14:14:52.737+01	{"nota": "Abriendo fichas (siguen publicadas, baños…): 1 de 1", "hecho": 1, "total": 1}	858	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}	f	\N
+14	00a605e4-bdaf-4503-a262-a664d5ab29c3	1	escaneo	obranuevaencordoba	ok	2026-12-03 13:34:03.600423+01	2026-12-03 13:34:41.487+01	2026-12-03 13:34:41.466+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 10, "descartadas": 1, "fuera_de_filtros": 26}	f	\N
+2	ca55b4a4-2992-47bb-84d0-d83d8ec49843	1	nuevas	fotocasa	ok	2026-12-03 12:15:11.278237+01	2026-12-03 12:20:29.786+01	2026-12-03 12:20:29.764+01	{"nota": "2159 anuncios leídos", "hecho": 72, "total": 72}	2221	72	2159	t	{}	{"leidos": 2159, "nuevas": 10, "descartadas": 75, "fuera_de_filtros": 1967, "quedan_sin_guardar": 107}	f	\N
+15	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	idealista	ok	2026-12-03 13:58:07.500446+01	2026-12-03 13:59:57.78+01	2026-12-03 13:59:57.774+01	{"nota": "Comprobando los que no salen en el listado: 18 de 18", "hecho": 18, "total": 18}	176	6	176	t	{}	{"vivas": 18, "leidos": 176, "nuevas": 2, "revisadas": 18, "descartadas": 4, "ya_guardadas": 13, "fotos_comparadas": 2, "fuera_de_filtros": 157}	f	\N
+10	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	obranuevaencordoba	ok	2026-12-03 12:54:50.297727+01	2026-12-03 12:55:27.84+01	2026-12-03 12:55:27.834+01	{"nota": "7 anuncios leídos", "hecho": 8, "total": 8}	7	8	7	t	{}	{"leidos": 7, "nuevas": 0, "descartadas": 1, "ya_guardadas": 3, "fuera_de_filtros": 3}	f	\N
+17	d9423d37-02e0-4a52-8db1-5770664851cd	1	escaneo	obranuevaencordoba	ok	2026-12-03 14:02:05.983204+01	2026-12-03 14:02:44.035+01	2026-12-03 14:02:44.026+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
+8	56e5ec5b-d768-40ac-9318-2d892ecb9ca3	1	nuevas	idealista	ok	2026-12-03 12:47:56.965491+01	2026-12-03 12:51:03.252+01	2026-12-03 12:51:03.233+01	{"nota": "990 anuncios leídos", "hecho": 33, "total": 44}	1303	33	990	f	{"HTTP 500 en la página 34"}	{"leidos": 990, "nuevas": 16, "descartadas": 3, "ya_guardadas": 10, "fuera_de_filtros": 961}	f	\N
+20	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	idealista	ok	2026-12-03 14:09:56.611099+01	2026-12-03 14:12:50.55+01	2026-12-03 14:12:50.544+01	{"nota": "Abriendo fichas (siguen publicadas, baños…): 33 de 33", "hecho": 33, "total": 33}	176	6	176	t	{}	{"vivas": 33, "leidos": 176, "nuevas": 0, "revisadas": 33, "descartadas": 4, "ya_guardadas": 15, "fuera_de_filtros": 157, "fichas_completadas": 33}	f	\N
+22	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	obranuevaencordoba	ok	2026-12-03 14:14:52.771538+01	2026-12-03 14:15:28.623+01	2026-12-03 14:15:28.612+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
+24	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	idealista	ok	2026-12-03 15:46:10.537915+01	2026-12-03 15:48:02.678+01	2026-12-03 15:48:02.669+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 19 de 19", "hecho": 19, "total": 19}	176	6	176	t	{}	{"vivas": 19, "leidos": 176, "nuevas": 0, "revisadas": 19, "descartadas": 4, "ya_guardadas": 15, "fuera_de_filtros": 157, "fichas_completadas": 19}	f	\N
+25	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	fotocasa	ok	2026-12-03 15:48:02.713768+01	2026-12-03 15:50:05.486+01	2026-12-03 15:50:05.479+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 1 de 1", "hecho": 1, "total": 1}	862	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}	f	\N
+26	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	obranuevaencordoba	ok	2026-12-03 15:50:05.516509+01	2026-12-03 15:50:41.634+01	2026-12-03 15:50:41.62+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
+27	80d5a266-a9cf-42c4-8555-f3ff9d70cce8	1	escaneo	idealista	ok	2026-12-03 17:16:59.758855+01	2026-12-03 17:17:43.552+01	2026-12-03 17:17:43.532+01	{"nota": "256 anuncios leídos", "hecho": 9, "total": 9}	256	9	256	t	{}	{"leidos": 256, "nuevas": 0, "descartadas": 3, "ya_guardadas": 25, "fuera_de_filtros": 228}	f	\N
+28	80d5a266-a9cf-42c4-8555-f3ff9d70cce8	1	escaneo	fotocasa	en_curso	2026-12-03 17:17:43.616064+01	\N	2026-12-03 17:17:43.616064+01	{"hecho": 0}	\N	\N	\N	\N	{}	\N	f	\N
 \.
 
 
@@ -973,6 +1026,7 @@ COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, l
 --
 
 COPY public.lista_negra (usuario_id, anuncio_clave, fecha) FROM stdin;
+1	fotocasa:191154610	2026-12-03 16:13:40.616255+01
 \.
 
 
@@ -980,8 +1034,8 @@ COPY public.lista_negra (usuario_id, anuncio_clave, fecha) FROM stdin;
 -- Data for Name: usuario; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.usuario (id, nombre, creado, presupuesto_ideal, presupuesto_objetivo, presupuesto_maximo, reforma_tope_m2, webs, filtros, pesos) FROM stdin;
-1	Yo	2026-12-03 11:22:28.716974+01	200000	220000	240000	1200	{idealista,fotocasa,obranuevaencordoba}	{"tipo": "ambos", "garaje": true, "m2_min": 75, "hab_min": 2, "exterior": true, "banos_min": 2, "ascensor_o_bajo": false, "excluir_reformar": false, "precio_max_portal": 225000}	\N
+COPY public.usuario (id, nombre, creado, presupuesto_ideal, presupuesto_objetivo, presupuesto_maximo, reforma_tope_m2, webs, filtros, pesos, escaneo_diario, correo) FROM stdin;
+1	Yo	2026-12-03 11:22:28.716974+01	200000	220000	240000	1200	{idealista,fotocasa,obranuevaencordoba}	{"tipo": "ambos", "garaje": true, "m2_min": 75, "hab_min": 2, "exterior": true, "banos_min": 1, "ascensor_o_bajo": false, "excluir_reformar": false, "precio_max_portal": 225000}	\N	\N	\N
 \.
 
 
@@ -989,167 +1043,167 @@ COPY public.usuario (id, nombre, creado, presupuesto_ideal, presupuesto_objetivo
 -- Data for Name: vivienda; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.vivienda (id, usuario_id, creada, marca, nota, principal) FROM stdin;
-2	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-3	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-4	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-6	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-7	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-8	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-9	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-10	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-13	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-14	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-15	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-16	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-17	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-18	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-19	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-20	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-24	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-25	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-26	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-27	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-28	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-29	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-30	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-31	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-32	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-33	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-34	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-35	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-36	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-37	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-38	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-39	1	2026-12-03 12:51:03.238735+01	\N	\N	\N
-40	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-41	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-43	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-44	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-45	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-47	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-48	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-50	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-52	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-53	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-55	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-56	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-58	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-59	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-60	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-61	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-64	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-65	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-66	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-67	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-68	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-69	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-70	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-71	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-72	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-73	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-74	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-75	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-76	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-77	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-78	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-79	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-80	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-81	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-82	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-83	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-84	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-85	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-86	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-87	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-88	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-89	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-90	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-91	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-92	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-93	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-94	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-95	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-96	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-97	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-98	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-99	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-100	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-102	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-103	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-106	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-107	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-108	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-111	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-112	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-114	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-115	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-116	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-117	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-118	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-120	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-121	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-122	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-123	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-124	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-125	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-126	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-127	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-128	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-129	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-130	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-131	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-132	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-133	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-134	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-135	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-136	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-137	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-138	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-139	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-140	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-141	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-142	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-143	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-145	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-109	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-54	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-11	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
-49	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-162	1	2026-12-03 13:58:35.188004+01	\N	\N	\N
-57	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-144	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-163	1	2026-12-03 13:58:35.188004+01	\N	\N	\N
-101	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-51	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-104	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-146	1	2026-12-03 13:30:01.765686+01	\N	\N	\N
-147	1	2026-12-03 13:30:01.765686+01	\N	\N	\N
-148	1	2026-12-03 13:30:01.765686+01	\N	\N	\N
-149	1	2026-12-03 13:30:01.765686+01	\N	\N	\N
-150	1	2026-12-03 13:30:01.765686+01	\N	\N	\N
-5	1	2026-12-03 12:15:11.226798+01	\N	\N	\N
-151	1	2026-12-03 13:33:43.963127+01	\N	\N	\N
-105	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-152	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-113	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-119	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-42	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-153	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-154	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-155	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-156	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-110	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-63	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-157	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-158	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-159	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-160	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-161	1	2026-12-03 13:34:41.470943+01	\N	\N	\N
-62	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-1	1	2026-12-03 12:15:11.226798+01	favorita	\N	\N
-46	1	2026-12-03 12:54:50.220646+01	\N	\N	\N
-12	1	2026-12-03 12:20:29.769316+01	\N	\N	\N
+COPY public.vivienda (id, usuario_id, creada, marca, nota, principal, exterior) FROM stdin;
+2	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+4	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+6	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+7	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+8	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+9	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+10	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+15	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+16	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+17	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+18	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+19	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+20	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+24	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+25	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+26	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+27	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+28	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+29	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+30	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+31	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+32	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+33	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+34	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+35	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+36	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+37	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+38	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+39	1	2026-12-03 12:51:03.238735+01	\N	\N	\N	\N
+40	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+41	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+43	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+44	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+45	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+47	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+52	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+53	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+55	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+56	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+58	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+60	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+61	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+64	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+65	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+66	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+67	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+69	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+70	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+71	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+72	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+73	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+74	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+75	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+76	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+77	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+78	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+79	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+80	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+81	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+82	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+83	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+85	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+86	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+87	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+88	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+89	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+90	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+91	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+92	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+93	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+94	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+95	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+97	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+100	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+102	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+103	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+106	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+107	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+108	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+111	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+112	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+114	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+115	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+116	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+117	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+118	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+120	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+121	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+124	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+125	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+126	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+127	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+128	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+129	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+130	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+131	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+132	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+133	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+134	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+135	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+136	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+137	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+138	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+139	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+140	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+141	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+142	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+143	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+145	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+109	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+54	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+11	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+122	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	f
+3	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	t
+162	1	2026-12-03 13:58:35.188004+01	\N	\N	\N	\N
+57	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+144	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+163	1	2026-12-03 13:58:35.188004+01	\N	\N	\N	\N
+50	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	t
+84	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	t
+51	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+104	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+146	1	2026-12-03 13:30:01.765686+01	\N	\N	\N	\N
+147	1	2026-12-03 13:30:01.765686+01	\N	\N	\N	\N
+148	1	2026-12-03 13:30:01.765686+01	\N	\N	\N	\N
+149	1	2026-12-03 13:30:01.765686+01	\N	\N	\N	\N
+150	1	2026-12-03 13:30:01.765686+01	\N	\N	\N	\N
+5	1	2026-12-03 12:15:11.226798+01	\N	\N	\N	\N
+151	1	2026-12-03 13:33:43.963127+01	\N	\N	\N	\N
+105	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+152	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+113	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+119	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+42	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+153	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+154	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+155	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+156	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+110	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+63	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+157	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+158	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+159	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+160	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+161	1	2026-12-03 13:34:41.470943+01	\N	\N	\N	\N
+62	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+1	1	2026-12-03 12:15:11.226798+01	favorita	\N	\N	\N
+46	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+123	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	t
+98	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+12	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+49	1	2026-12-03 12:54:50.220646+01	descartada	\N	\N	\N
+96	1	2026-12-03 12:54:50.220646+01	descartada	\N	\N	\N
+13	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+14	1	2026-12-03 12:20:29.769316+01	\N	\N	\N	\N
+48	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+68	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+101	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+99	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
+59	1	2026-12-03 12:54:50.220646+01	\N	\N	\N	\N
 \.
 
 
@@ -1161,24 +1215,25 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	idealista:113009333	1
 1	idealista:113100958	2
 1	idealista:108028426	3
+1	idealista:112691199	101
 1	idealista:112607562	5
 1	idealista:112971840	6
 1	idealista:113172566	7
 1	idealista:112747977	8
 1	idealista:110677758	9
 1	idealista:108842841	10
+1	idealista:112735209	101
 1	fotocasa:190956687	13
 1	fotocasa:190956331	14
 1	fotocasa:183704548	15
+1	idealista:111458634	59
 1	fotocasa:191493204	17
 1	fotocasa:191156858	18
 1	fotocasa:190140276	19
 1	fotocasa:191162952	20
 1	idealista:113212139	24
 1	idealista:107357390	25
-1	idealista:111458634	26
 1	idealista:113209623	27
-1	idealista:112928764	28
 1	idealista:112629128	29
 1	idealista:102342391	30
 1	idealista:112858511	31
@@ -1186,9 +1241,7 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	idealista:108551041	33
 1	idealista:113000493	35
 1	idealista:112596062	36
-1	idealista:112691199	37
 1	idealista:108577186	38
-1	idealista:112735209	39
 1	fotocasa:186367074	43
 1	fotocasa:191131207	44
 1	fotocasa:191061068	45
@@ -1283,6 +1336,7 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:191424300	46
 1	fotocasa:191375896	46
 1	fotocasa:165334258	109
+1	idealista:112928764	101
 1	fotocasa:187602515	136
 1	fotocasa:189024830	137
 1	fotocasa:189459970	138
@@ -1290,11 +1344,16 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:189936930	140
 1	fotocasa:186974823	141
 1	fotocasa:189993511	142
+1	obranuevaencordoba:residencial-alameda-de-azahara/esc2-primero-e	14
 1	fotocasa:182857067	144
 1	fotocasa:185481078	145
+1	obranuevaencordoba:insur-avora/p3-1c	48
+1	obranuevaencordoba:insur-avora/p4-1f	99
 1	idealista:109936524	148
 1	idealista:111168185	149
+1	obranuevaencordoba:insur-avora/p4-2f	98
 1	fotocasa:184181580	151
+1	obranuevaencordoba:insur-avora/p3-2d	68
 1	fotocasa:189022301	113
 1	fotocasa:191237211	101
 1	fotocasa:191531680	101
@@ -1307,17 +1366,12 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	obranuevaencordoba:edificio-conecta/esc1-2-c	153
 1	obranuevaencordoba:edificio-conecta/esc2-2-c	154
 1	obranuevaencordoba:edificio-conecta/esc2-3-b	155
-1	obranuevaencordoba:insur-avora/p3-1c	156
-1	obranuevaencordoba:insur-avora/p3-2d	157
-1	obranuevaencordoba:insur-avora/p4-1f	158
-1	obranuevaencordoba:insur-avora/p4-2f	159
-1	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	160
-1	obranuevaencordoba:residencial-alameda-de-azahara/esc2-primero-e	161
 1	idealista:109636454	119
 1	idealista:111254445	162
 1	idealista:112798316	163
 1	idealista:109381856	1
 1	idealista:112642336	1
+1	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	13
 \.
 
 
@@ -1325,14 +1379,14 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 -- Name: __drizzle_migrations_id_seq; Type: SEQUENCE SET; Schema: drizzle; Owner: -
 --
 
-SELECT pg_catalog.setval('drizzle.__drizzle_migrations_id_seq', 6, true);
+SELECT pg_catalog.setval('drizzle.__drizzle_migrations_id_seq', 8, true);
 
 
 --
 -- Name: analisis_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.analisis_id_seq', 1, true);
+SELECT pg_catalog.setval('public.analisis_id_seq', 2, true);
 
 
 --
@@ -1346,14 +1400,14 @@ SELECT pg_catalog.setval('public.cambio_id_seq', 163, true);
 -- Name: duplicado_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.duplicado_id_seq', 531, true);
+SELECT pg_catalog.setval('public.duplicado_id_seq', 674, true);
 
 
 --
 -- Name: escaneo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.escaneo_id_seq', 26, true);
+SELECT pg_catalog.setval('public.escaneo_id_seq', 28, true);
 
 
 --
