@@ -1,0 +1,666 @@
+<script setup lang="ts">
+const route = useRoute()
+const { viviendas, porClave, status, marcar, decideDuplicado, juntar, separar, eliminar, elegirPrincipal } = useViviendas()
+const { yo } = useYo()
+const v = computed(() => viviendas.value.find(x => x.id === Number(route.params.id)))
+// Si esta vivienda se junta con otra (confirmar, rehacer, juntar desde la lista…), seguir sus anuncios allí
+let ultimas: string[] = []
+watch(v, (x) => {
+  if (x) ultimas = x.anuncios.map(a => a.clave)
+  else if (ultimas.length) {
+    const destino = ultimas.map(c => porClave.value.get(c)?.id).find(Boolean)
+    if (destino) void navigateTo(`/viviendas/${destino}`, { replace: true })
+  }
+}, { immediate: true })
+const p = computed(() => v.value?.principal)
+useSeoMeta({ title: () => p.value?.titulo ?? 'Vivienda' })
+
+const nota = ref('')
+watch(() => v.value?.nota, n => (nota.value = n ?? ''), { immediate: true })
+
+const slugBarrio = computed(() => (p.value?.barrio ? slugify(p.value.barrio) : null))
+const colorCoste = computed(() => ({ ok: 'success', justo: 'warning', fuera: 'error' } as const)[p.value?.nivel ?? 'fuera'])
+const fallo = ref(false)
+const etiquetas = computed(() => (v.value?.cambios ?? []).map(etiquetaCambio).filter((e): e is Etiqueta => !!e))
+
+// Sugerencias de «misma casa»: el otro anuncio de cada pareja
+const conOtra = (d: Duplicado) => {
+  const propia = new Set(v.value!.anuncios.map(a => a.clave))
+  const otra = propia.has(d.a) ? d.b : d.a
+  const ov = porClave.value.get(otra)
+  return { ...d, otra: ov?.anuncios.find(a => a.clave === otra), otraVivienda: ov }
+}
+const dudas = computed(() => (v.value?.duplicados ?? []).map(conOtra))
+const preguntaDe = (d: ReturnType<typeof conOtra>) => {
+  const web = NOMBRE_WEB[d.otra?.fuente ?? ''] ?? 'otra web'
+  return d.otra?.unidad ? `¿Es este piso de la promoción (${d.otra.unidad}, en ${web})?` : `¿Es la misma casa que este anuncio de ${web}?`
+}
+
+// Editar a mano (todo se deshace con Ctrl+Z o con el botón del aviso)
+async function quitaVivienda() {
+  await eliminar(v.value!.anuncios.map(a => a.clave))
+  await navigateTo('/')
+}
+const accionesDe = (a: AnuncioApp) => [[
+  ...(v.value!.anuncios.length > 1 && p.value?.clave !== a.clave ? [{ label: 'Usar este como principal', icon: 'i-lucide-star', onSelect: () => elegirPrincipal(v.value!.id, a.clave) }] : []),
+  ...(v.value!.principalElegido && p.value?.clave === a.clave ? [{ label: 'Principal: el más barato', icon: 'i-lucide-star-off', onSelect: () => elegirPrincipal(v.value!.id, null) }] : []),
+  ...(v.value!.anuncios.length > 1 ? [{ label: 'Separar en su propia tarjeta', icon: 'i-lucide-split', onSelect: () => separar(a.clave) }] : [])
+], [
+  { label: 'Eliminar este anuncio', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => (v.value!.anuncios.length > 1 ? eliminar([a.clave]) : quitaVivienda()) }
+]]
+
+// «Juntar con otra…»: buscador de las demás viviendas
+const buscando = ref(false)
+const q = ref('')
+const normal = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const otras = computed(() => {
+  const t = normal(q.value.trim())
+  return viviendas.value.filter(x => x.id !== v.value?.id)
+    .filter(x => !t || normal([x.principal.titulo, x.principal.barrio, x.principal.calle, x.principal.precio, x.principal.m2].filter(Boolean).join(' ')).includes(t))
+    .sort((a, b) => Math.abs((a.principal.precio ?? 0) - (p.value?.precio ?? 0)) - Math.abs((b.principal.precio ?? 0) - (p.value?.precio ?? 0)))
+    .slice(0, 30)
+})
+async function juntaCon(otra: number) {
+  buscando.value = false
+  await juntar([v.value!.id, otra])
+}
+
+// Obra nueva: los demás pisos de la misma promoción
+const hermanos = computed(() => {
+  const pr = p.value?.promocion
+  if (!pr || !p.value?.unidad) return []
+  return viviendas.value.filter(x => x.id !== v.value?.id && x.anuncios.some(a => a.promocion === pr && a.unidad))
+    .map(x => ({ v: x, a: x.anuncios.find(a => a.promocion === pr && a.unidad)! }))
+    .sort((a, b) => (a.a.precio ?? 0) - (b.a.precio ?? 0))
+})
+</script>
+
+<template>
+  <UContainer class="py-8">
+    <UButton
+      to="/"
+      icon="i-lucide-arrow-left"
+      label="Viviendas"
+      color="neutral"
+      variant="link"
+      class="-ml-2.5 mb-2"
+    />
+
+    <UEmpty
+      v-if="!v && status !== 'pending'"
+      icon="i-lucide-search-x"
+      title="Esta vivienda no existe"
+      description="Puede que se haya juntado con otra al confirmar un duplicado."
+    />
+
+    <template v-else-if="v && p">
+      <UPageHeader :title="p.titulo">
+        <template #links>
+          <UButton
+            label="Juntar con otra…"
+            icon="i-lucide-merge"
+            color="neutral"
+            variant="outline"
+            @click="buscando = true"
+          />
+          <UButton
+            label="Eliminar"
+            icon="i-lucide-trash-2"
+            color="error"
+            variant="soft"
+            title="A tu lista negra (se puede deshacer con Ctrl+Z o sacarla en Ajustes)"
+            @click="quitaVivienda"
+          />
+        </template>
+        <template #description>
+          {{ p.barrio ?? p.zona_portal ?? 'Zona sin identificar' }}<span v-if="p.calle"> · {{ p.calle }}</span>
+          · vista desde {{ fecha(v.anuncios.map(a => a.primera_vez).sort()[0]) }}
+          <UBadge
+            v-for="e in etiquetas"
+            :key="e.texto"
+            :color="e.color"
+            :icon="e.icon"
+            class="ml-2"
+          >
+            {{ e.texto }}
+          </UBadge>
+        </template>
+      </UPageHeader>
+
+      <div
+        v-if="dudas.length"
+        class="mt-6 space-y-3"
+      >
+        <UAlert
+          v-for="d in dudas"
+          :key="d.id"
+          color="warning"
+          variant="subtle"
+          icon="i-lucide-copy"
+          :title="preguntaDe(d)"
+          :actions="[
+            { label: 'Sí, es la misma', color: 'warning', icon: 'i-lucide-merge', onClick: () => decideDuplicado(d, 'confirmar') },
+            { label: 'No, son distintas', color: 'neutral', variant: 'outline', onClick: () => decideDuplicado(d, 'rechazar') }
+          ]"
+        >
+          <template #description>
+            <p>{{ d.motivo }}</p>
+            <p
+              v-if="d.otra"
+              class="mt-1"
+            >
+              <ULink :to="`/viviendas/${d.otraVivienda?.id}`">
+                {{ d.otra.titulo }} · {{ d.otra.precio ? euros(d.otra.precio) : '' }}
+              </ULink>
+              ·
+              <ULink
+                v-if="d.otra.url"
+                :to="d.otra.url"
+                target="_blank"
+              >
+                ver anuncio
+              </ULink>
+            </p>
+          </template>
+        </UAlert>
+      </div>
+
+      <UAlert
+        v-if="v.porFotos.length"
+        class="mt-6"
+        color="info"
+        variant="subtle"
+        icon="i-lucide-images"
+        title="Juntadas solas: sus anuncios tienen las mismas fotos"
+        :description="`${v.porFotos.map(d => d.motivo).join(' · ')}. Si no es la misma casa, sepáralos con el menú ⋯ de cada anuncio.`"
+      />
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr]">
+        <div class="flex flex-col gap-4">
+          <div class="aspect-[16/10] rounded-lg overflow-hidden bg-muted">
+            <img
+              v-if="p.img && !fallo"
+              :src="p.img"
+              :alt="p.titulo"
+              referrerpolicy="no-referrer"
+              class="size-full object-cover"
+              @error="fallo = true"
+            >
+          </div>
+
+          <UCard>
+            <template #header>
+              <h3 class="font-semibold">
+                {{ v.anuncios.length === 1 ? 'Anuncio' : `Anunciada en ${v.anuncios.length} sitios` }}
+              </h3>
+            </template>
+            <ul class="space-y-3 text-sm">
+              <li
+                v-for="a in v.anuncios"
+                :key="a.clave"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="font-medium">{{ NOMBRE_WEB[a.fuente] ?? a.fuente }}</span>
+                  <UBadge
+                    v-if="v.anuncios.length > 1 && p.clave === a.clave"
+                    color="primary"
+                    variant="subtle"
+                    size="sm"
+                    icon="i-lucide-star"
+                  >
+                    Principal
+                  </UBadge>
+                  <UBadge
+                    v-if="a.estado_anuncio === 'retirado'"
+                    color="neutral"
+                    size="sm"
+                  >
+                    Retirado desde {{ fecha(a.retirado_desde) }}
+                  </UBadge>
+                  <span class="ml-auto font-semibold">{{ a.precio ? euros(a.precio) : '—' }}</span>
+                  <UButton
+                    v-if="a.url"
+                    :to="a.url"
+                    target="_blank"
+                    icon="i-lucide-external-link"
+                    size="xs"
+                    color="neutral"
+                    variant="ghost"
+                    aria-label="Ver anuncio"
+                  />
+                  <UDropdownMenu :items="accionesDe(a)">
+                    <UButton
+                      icon="i-lucide-ellipsis"
+                      size="xs"
+                      color="neutral"
+                      variant="ghost"
+                      aria-label="Más acciones"
+                    />
+                  </UDropdownMenu>
+                </div>
+                <p
+                  v-if="a.unidad || a.anunciante"
+                  class="text-xs text-muted"
+                >
+                  <template v-if="a.unidad">
+                    {{ a.promocion }} · {{ a.unidad }}
+                  </template>
+                  <template v-else>
+                    {{ a.anunciante }}
+                  </template>
+                </p>
+                <div class="mt-1 flex flex-wrap gap-2">
+                  <TelefonoAnunciante :a="a" />
+                  <UButton
+                    v-if="a.plano"
+                    :to="a.plano"
+                    target="_blank"
+                    icon="i-lucide-scan-line"
+                    label="Ver plano"
+                    size="sm"
+                    color="neutral"
+                    variant="outline"
+                  />
+                </div>
+                <p class="text-xs text-muted">
+                  Visto por última vez {{ fecha(a.ultima_vez) }}<template v-if="a.ultima_revision">
+                    · revisado {{ fecha(a.ultima_revision) }}
+                  </template>
+                </p>
+                <p
+                  v-if="a.dudas >= 3"
+                  class="text-xs text-warning"
+                >
+                  <UIcon
+                    name="i-lucide-triangle-alert"
+                    class="align-middle"
+                  /> Las últimas {{ a.dudas }} revisiones no han podido saber si sigue publicado: ábrelo tú.
+                </p>
+                <ul
+                  v-if="a.historial_precio.length > 1"
+                  class="mt-1 text-xs text-muted"
+                >
+                  <li
+                    v-for="h in a.historial_precio"
+                    :key="h.fecha"
+                  >
+                    {{ fecha(h.fecha) }} · {{ euros(h.precio) }}
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </UCard>
+
+          <UCard>
+            <dl class="grid grid-cols-2 gap-y-2 text-sm">
+              <dt class="text-muted">
+                Superficie
+              </dt><dd>{{ p.m2 ? `${num(p.m2)} m²` : '—' }}</dd>
+              <dt class="text-muted">
+                Dormitorios
+              </dt><dd>
+                {{ p.hab ?? '—' }}<span
+                  v-if="p.hab_opciones?.length"
+                  class="text-muted"
+                > (hay de {{ p.hab_opciones.join(', ') }})</span>
+              </dd>
+              <dt class="text-muted">
+                Baños
+              </dt><dd>{{ p.banos ?? '—' }}</dd>
+              <dt class="text-muted">
+                Tipo
+              </dt><dd>{{ p.categoria === 'casa' ? 'Casa' : 'Piso' }}{{ p.obra_nueva ? ' · obra nueva' : '' }}{{ p.regimen ? ` · ${p.regimen}` : '' }}</dd>
+              <dt class="text-muted">
+                Estado
+              </dt><dd>{{ ESTADO[p.estado] }}</dd>
+              <dt class="text-muted">
+                Planta
+              </dt><dd>{{ p.planta ?? '—' }}{{ p.ascensor === 1 ? ' · ascensor' : p.ascensor === 0 ? ' · sin ascensor' : '' }}</dd>
+              <dt class="text-muted">
+                Cochera
+              </dt><dd>{{ p.garaje === 'incluido' ? 'Incluida' : p.garaje === 'mencionado' ? 'Se menciona' : p.garaje === 'opcional' ? 'Opcional' : 'No' }}</dd>
+            </dl>
+            <div
+              v-if="p.marcas.some(m => MARCA[m])"
+              class="mt-3 flex flex-wrap gap-1"
+            >
+              <UBadge
+                v-for="m in p.marcas.filter(x => MARCA[x])"
+                :key="m"
+                :icon="MARCA[m]!.icon"
+                :label="MARCA[m]!.label"
+                color="neutral"
+                variant="subtle"
+              />
+            </div>
+          </UCard>
+
+          <UCard>
+            <div class="flex gap-1 mb-2">
+              <UButton
+                v-for="e in (['favorita', 'visitada', 'descartada'] as const)"
+                :key="e"
+                size="sm"
+                :label="{ favorita: 'Me interesa', visitada: 'Visitada', descartada: 'Descartada' }[e]"
+                :variant="v.marca === e ? 'solid' : 'outline'"
+                color="neutral"
+                @click="marcar(v.id, { marca: v.marca === e ? null : e })"
+              />
+            </div>
+            <UTextarea
+              v-model="nota"
+              placeholder="Mis notas"
+              autoresize
+              class="w-full"
+              @blur="nota !== (v.nota ?? '') && marcar(v.id, { nota: nota || null })"
+            />
+          </UCard>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="grid gap-3 sm:grid-cols-3">
+            <UCard>
+              <p class="text-sm text-muted">
+                Nota total
+              </p>
+              <p
+                class="text-3xl font-bold"
+                :class="TEXTO_COLOR[colorNota(p.nota)]"
+              >
+                {{ num(p.nota) }}
+              </p>
+              <p class="text-xs text-muted">
+                zona {{ p.notaZonaRel == null ? '?' : num(p.notaZonaRel) }}/100 · dinero {{ num(p.notaDinero) }} · extras {{ num(p.notaExtras) }}
+              </p>
+            </UCard>
+            <UCard>
+              <p class="text-sm text-muted">
+                Zona (motor)
+              </p>
+              <p
+                class="text-3xl font-bold"
+                :class="p.notaZona == null ? 'text-dimmed' : TEXTO_COLOR[colorNota(p.notaZona)]"
+              >
+                {{ p.notaZona == null ? '?' : num(p.notaZona) }}
+              </p>
+              <ULink
+                v-if="slugBarrio"
+                :to="`/motor/${slugBarrio}`"
+                class="text-xs"
+              >
+                Ficha de {{ p.barrio }}
+              </ULink>
+              <p
+                v-else
+                class="text-xs text-muted"
+              >
+                {{ p.barrios_posibles.length ? `Media de ${p.barrios_posibles.join(', ')}` : 'Barrio sin identificar' }}
+              </p>
+            </UCard>
+            <UCard>
+              <p class="text-sm text-muted">
+                Coste con todo
+              </p>
+              <p
+                class="text-3xl font-bold"
+                :class="TEXTO_COLOR[colorCoste]"
+              >
+                {{ p.coste.total ? euros(p.coste.total) : '?' }}
+              </p>
+              <p
+                v-if="yo"
+                class="text-xs text-muted"
+              >
+                tu objetivo {{ euros(yo.presupuesto.objetivo) }} · máx. {{ euros(yo.presupuesto.maximo) }}
+              </p>
+            </UCard>
+          </div>
+
+          <UCard>
+            <template #header>
+              <h3 class="font-semibold">
+                De dónde sale el coste
+              </h3>
+            </template>
+            <dl class="grid grid-cols-[1fr_auto] gap-y-1 text-sm">
+              <dt>Compra + {{ p.coste.impuestos }} + gastos (≈2.000 €)</dt><dd class="text-right">
+                {{ p.coste.compra ? euros(p.coste.compra) : '—' }}
+              </dd>
+              <dt>Reforma estimada ({{ ESTADO[p.estado].toLowerCase() }}) <span class="text-muted">[estimación]</span></dt><dd class="text-right">
+                {{ p.coste.reforma_estimada != null ? euros(p.coste.reforma_estimada) : '—' }}
+              </dd>
+              <dt class="font-semibold border-t border-default pt-1">
+                Total
+              </dt><dd class="text-right font-semibold border-t border-default pt-1">
+                {{ p.coste.total ? euros(p.coste.total) : '—' }}
+              </dd>
+            </dl>
+            <p class="mt-2 text-xs text-muted">
+              La reforma es una cifra orientativa según el estado que declara el anuncio; el análisis a fondo la sustituye por partidas reales.
+            </p>
+          </UCard>
+
+          <UAlert
+            v-if="p.motivos.length"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-circle-x"
+            :title="p.deshabilitada ? 'Deshabilitada: se sale de tu presupuesto' : 'Descartada automáticamente'"
+            :description="p.motivos.join(' · ')"
+          />
+          <UAlert
+            v-if="p.marcas.includes('vpo')"
+            color="info"
+            variant="subtle"
+            icon="i-lucide-landmark"
+            title="Vivienda protegida"
+            description="Tiene requisitos de acceso (ingresos, no tener otra vivienda…) y precio de reventa limitado. Comprobar antes de seguir."
+          />
+          <UAlert
+            v-if="p.marcas.includes('cooperativa')"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-users"
+            title="Cooperativa"
+            description="Exigir licencia de obras, aval individual de las cantidades entregadas y precio máximo por contrato. Sin aval, descartar."
+          />
+
+          <UCard v-if="v.analisis">
+            <template #header>
+              <div class="flex items-center gap-2">
+                <UBadge
+                  :color="COLOR_VEREDICTO[v.analisis.veredicto]"
+                  size="lg"
+                >
+                  {{ TEXTO_VEREDICTO[v.analisis.veredicto] }}
+                </UBadge>
+                <h3 class="font-semibold">
+                  {{ v.analisis.titular }}
+                </h3>
+                <span class="ml-auto text-xs text-muted">{{ v.analisis.fecha }}</span>
+              </div>
+            </template>
+            <p class="text-sm">
+              {{ v.analisis.resumen }}
+            </p>
+            <div
+              v-if="v.analisis.a_favor?.length || v.analisis.en_contra?.length"
+              class="mt-4 grid gap-4 sm:grid-cols-2 text-sm"
+            >
+              <div>
+                <p class="font-medium text-success mb-1">
+                  A favor
+                </p>
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li
+                    v-for="x in v.analisis.a_favor"
+                    :key="x"
+                  >
+                    {{ x }}
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-medium text-error mb-1">
+                  En contra
+                </p>
+                <ul class="list-disc pl-5 space-y-0.5">
+                  <li
+                    v-for="x in v.analisis.en_contra"
+                    :key="x"
+                  >
+                    {{ x }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <table
+              v-if="v.analisis.elementos?.length"
+              class="mt-4 w-full text-sm"
+            >
+              <tbody>
+                <tr
+                  v-for="e in v.analisis.elementos"
+                  :key="e.elemento"
+                  class="border-t border-default"
+                >
+                  <td class="py-1 pr-2 w-8">
+                    {{ e.nota }}
+                  </td>
+                  <td class="py-1 pr-2 font-medium whitespace-nowrap">
+                    {{ e.elemento }}
+                  </td>
+                  <td class="py-1 text-muted">
+                    {{ e.porque }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div
+              v-if="v.analisis.preguntas?.length"
+              class="mt-4 text-sm"
+            >
+              <p class="font-medium mb-1">
+                Preguntar o pedir
+              </p>
+              <ul class="list-disc pl-5 space-y-0.5">
+                <li
+                  v-for="x in v.analisis.preguntas"
+                  :key="x"
+                >
+                  {{ x }}
+                </li>
+              </ul>
+            </div>
+          </UCard>
+          <UAlert
+            v-else
+            color="neutral"
+            variant="subtle"
+            icon="i-lucide-clipboard-list"
+            title="Sin análisis a fondo"
+          >
+            <template #description>
+              <p class="mb-2">
+                Para revisar materiales y reforma con la guía de calidad, copia esto y pégalo en Claude Code:
+              </p>
+              <ComandoClaude :comando="`/vivienda analiza ${p.clave}`" />
+            </template>
+          </UAlert>
+
+          <UCard v-if="hermanos.length">
+            <template #header>
+              <h3 class="font-semibold">
+                Otros pisos de {{ p.promocion }}
+              </h3>
+            </template>
+            <table class="w-full text-sm">
+              <thead class="text-left text-muted">
+                <tr>
+                  <th class="font-normal">
+                    Piso
+                  </th>
+                  <th class="font-normal">
+                    Dorm.
+                  </th>
+                  <th class="font-normal">
+                    m²
+                  </th>
+                  <th class="font-normal text-right">
+                    Precio
+                  </th>
+                  <th class="font-normal text-right">
+                    Nota
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="h in hermanos"
+                  :key="h.v.id"
+                  class="border-t border-default"
+                >
+                  <td class="py-1">
+                    <ULink :to="`/viviendas/${h.v.id}`">
+                      {{ h.a.unidad }}
+                    </ULink>
+                  </td>
+                  <td>{{ h.a.hab ?? '—' }}</td>
+                  <td>{{ h.a.m2 ? num(h.a.m2) : '—' }}</td>
+                  <td class="text-right">
+                    {{ h.a.precio ? euros(h.a.precio) : '—' }}
+                  </td>
+                  <td class="text-right font-semibold">
+                    {{ num(h.v.principal.nota) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </UCard>
+        </div>
+      </div>
+
+      <UModal
+        v-model:open="buscando"
+        title="Juntar con otra vivienda"
+        description="Elige la tarjeta que es la misma casa: sus anuncios pasan a esta."
+      >
+        <template #body>
+          <UInput
+            v-model="q"
+            icon="i-lucide-search"
+            placeholder="Barrio, calle, precio…"
+            autofocus
+            class="w-full"
+          />
+          <ul class="mt-3 max-h-96 overflow-y-auto divide-y divide-default">
+            <li
+              v-for="x in otras"
+              :key="x.id"
+            >
+              <button
+                type="button"
+                class="w-full flex items-center gap-3 py-2 text-left hover:bg-elevated rounded"
+                @click="juntaCon(x.id)"
+              >
+                <img
+                  v-if="x.principal.img"
+                  :src="x.principal.img"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  class="size-12 rounded object-cover"
+                >
+                <span class="flex-1 min-w-0">
+                  <span class="block truncate text-sm">{{ x.principal.titulo }}</span>
+                  <span class="block text-xs text-muted">
+                    {{ x.principal.precio ? euros(x.principal.precio) : '—' }} · {{ x.principal.m2 ? `${num(x.principal.m2)} m²` : '' }} · {{ x.principal.hab ?? '?' }} dorm. · {{ x.anuncios.map(a => NOMBRE_WEB[a.fuente]).join(', ') }}
+                  </span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </template>
+      </UModal>
+    </template>
+  </UContainer>
+</template>

@@ -1,53 +1,41 @@
 import ranking from '../../data/processed/barrios/ranking.json'
 import pesosJson from '../../data/processed/barrios/pesos.json'
 
-const STORAGE = 'ser-propietario:pesos'
-
-function pesosPorDefecto(): Pesos {
-  return {
-    principal: { ...pesosJson.principal },
-    vida_resto: { ...pesosJson.vida_resto },
-    bonus_casa_max: pesosJson.bonus_casa_max,
-    penalizaciones: {
-      inundable_max: pesosJson.penalizaciones.inundable_max,
-      suelo_rustico_max: pesosJson.penalizaciones.suelo_rustico_max
-    },
-    vivienda: {
-      zona: pesosJson.vivienda.zona,
-      dinero: pesosJson.vivienda.dinero,
-      extras: pesosJson.vivienda.extras,
-      extras_detalle: { ...pesosJson.vivienda.extras_detalle },
-      dinero_tramos: { ...pesosJson.vivienda.dinero_tramos }
-    }
-  }
-}
-
+// Motor de barrios. Los pesos son del usuario (base de datos); si no los ha cambiado, los de serie (pesos.json).
 export function useBarrios() {
-  const barrios = ranking as Barrio[]
-  const pesos = useState<Pesos>('pesos', pesosPorDefecto)
+  const barrios = ranking as unknown as Barrio[]
+  const { yo, guarda } = useYo()
+  const deSerie = computed<Pesos | null>(() => yo.value?.pesosDeSerie ?? null)
+  const pesos = useState<Pesos>('pesos', () => structuredClone(pesosJson as unknown as Pesos))
   const modo = useState<'piso' | 'casa'>('modo', () => 'piso')
 
+  // Al llegar los del servidor, se usan; los cambios del usuario se guardan (con una pequeña espera).
+  const cargados = useState('pesos-cargados', () => '')
+  watch(() => yo.value?.pesos, (p) => {
+    if (p && JSON.stringify(p) !== cargados.value) {
+      cargados.value = JSON.stringify(p)
+      pesos.value = structuredClone(p)
+    }
+  }, { immediate: true })
   if (import.meta.client) {
-    onMounted(() => {
-      const guardado = localStorage.getItem(STORAGE)
-      if (guardado) {
-        try {
-          // vivienda aún no se edita en la app: siempre la de pesos.json
-          pesos.value = { ...pesosPorDefecto(), ...JSON.parse(guardado), vivienda: pesosPorDefecto().vivienda }
-        } catch { /* pesos guardados corruptos: se ignoran */ }
-      }
-      watch(pesos, v => localStorage.setItem(STORAGE, JSON.stringify(v)), { deep: true })
-    })
+    let t: ReturnType<typeof setTimeout> | undefined
+    watch(pesos, (p) => {
+      const s = JSON.stringify(p)
+      if (!yo.value || s === cargados.value) return
+      clearTimeout(t)
+      t = setTimeout(async () => {
+        cargados.value = s
+        await guarda({ pesos: deSerie.value && s === JSON.stringify(deSerie.value) ? null : p })
+      }, 600)
+    }, { deep: true })
   }
 
-  const filas = computed(() => calcula(barrios, pesos.value, modo.value, pesosPorDefecto()))
-  const filasPiso = computed(() => calcula(barrios, pesos.value, 'piso'))
-  const filasCasa = computed(() => calcula(barrios, pesos.value, 'casa'))
-  const personalizado = computed(() => JSON.stringify(pesos.value) !== JSON.stringify(pesosPorDefecto()))
+  const filas = computed(() => calcula(barrios, pesos.value, modo.value, deSerie.value ?? undefined))
+  const personalizado = computed(() => !!deSerie.value && JSON.stringify(pesos.value) !== JSON.stringify(deSerie.value))
 
   function restablecer() {
-    pesos.value = pesosPorDefecto()
+    if (deSerie.value) pesos.value = structuredClone(deSerie.value)
   }
 
-  return { barrios, pesos, modo, filas, filasPiso, filasCasa, personalizado, restablecer, version: pesosJson.version, fecha: pesosJson.fecha }
+  return { barrios, pesos, modo, filas, personalizado, restablecer, version: pesosJson.version, fecha: pesosJson.fecha }
 }

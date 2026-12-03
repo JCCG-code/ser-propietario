@@ -4,26 +4,40 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "node scripts/db.mjs up && nuxt dev",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "db:up": "node scripts/db.mjs up",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/db.mjs migrate",
+    "db:dump": "node scripts/db.mjs dump",
+    "db:restore": "node scripts/db.mjs restore",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.161",
     "@iconify-json/simple-icons": "^1.2.104",
     "@nuxt/ui": "^4.13.1",
+    "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.0",
+    "postgres": "^4.2.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@tanstack/vue-table": "8.21.3",
+    "@types/chrome": "^0.3.9",
     "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10.16.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",
+    "jsdom": "^31.0.1",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   },
   "packageManager": "pnpm@10.33.0"

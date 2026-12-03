@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Ser propietario — escáner",
+  "version": "1.2.0",
+  "description": "Lee anuncios de vivienda de las webs que elijas en la app «Ser propietario» y se los envía. Solo actúa cuando pulsas «Buscar nuevas» o «Revisar» en la app.",
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "action": {
+    "default_title": "Ser propietario — escáner"
+  },
+  "permissions": [
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.idealista.com/*",
+    "https://*.idealista.com/*",
+    "https://www.fotocasa.es/*",
+    "https://static.fotocasa.es/*",
+    "https://obranuevaencordoba.es/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "puente.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

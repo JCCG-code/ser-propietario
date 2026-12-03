@@ -1,0 +1,65 @@
+import { asc, eq } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import postgres from 'postgres'
+import * as tablas from '../db/schema'
+import ranking from '../../data/processed/barrios/ranking.json'
+import pesosJson from '../../data/processed/barrios/pesos.json'
+
+export { tablas }
+
+const URL = process.env.DATABASE_URL ?? 'postgres://ser:ser@127.0.0.1:5433/ser_propietario'
+let _db: ReturnType<typeof drizzle<typeof tablas>> | undefined
+
+export function useDb() {
+  _db ??= drizzle(postgres(URL, { max: 5, onnotice: () => {} }), { schema: tablas })
+  return _db
+}
+
+export type FilaUsuario = typeof tablas.usuario.$inferSelect
+
+// Aún no hay inicio de sesión: el usuario actual es el primero. Cuando lo haya, saldrá de la sesión.
+export async function usuarioActual(): Promise<FilaUsuario> {
+  const [u] = await useDb().select().from(tablas.usuario).orderBy(asc(tablas.usuario.id)).limit(1)
+  if (!u) throw createError({ statusCode: 500, statusMessage: 'No hay ningún usuario: ejecuta `pnpm db:up`' })
+  return u
+}
+
+export async function usuarios() {
+  return useDb().select({ id: tablas.usuario.id }).from(tablas.usuario)
+}
+
+export function pesosDeSerie(): Pesos {
+  const p = pesosJson as unknown as Pesos
+  return {
+    principal: { ...p.principal },
+    vida_resto: { ...p.vida_resto },
+    bonus_casa_max: p.bonus_casa_max,
+    penalizaciones: { inundable_max: p.penalizaciones.inundable_max, suelo_rustico_max: p.penalizaciones.suelo_rustico_max },
+    vivienda: {
+      zona: p.vivienda.zona,
+      dinero: p.vivienda.dinero,
+      extras: p.vivienda.extras,
+      extras_detalle: { ...p.vivienda.extras_detalle },
+      dinero_tramos: { ...p.vivienda.dinero_tramos }
+    }
+  }
+}
+
+export function ajustesDe(u: FilaUsuario): Ajustes {
+  return {
+    nombre: u.nombre,
+    presupuesto: { ideal: u.presupuestoIdeal, objetivo: u.presupuestoObjetivo, maximo: u.presupuestoMaximo },
+    reforma_tope_m2: u.reformaTopeM2,
+    webs: u.webs,
+    filtros: u.filtros,
+    pesos: (u.pesos as Pesos | null) ?? null
+  }
+}
+
+export function motorDe(aj: Ajustes): Motor {
+  return creaMotor(ranking as unknown as Barrio[], aj.pesos ?? pesosDeSerie(), aj.presupuesto)
+}
+
+export async function actualizaUsuario(id: number, cambios: Partial<typeof tablas.usuario.$inferInsert>) {
+  await useDb().update(tablas.usuario).set(cambios).where(eq(tablas.usuario.id, id))
+}

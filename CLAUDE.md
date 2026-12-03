@@ -18,6 +18,7 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 - `data/processed/` guarda las métricas derivadas y los rankings.
 - Claude puede modificar y regenerar `data/` libremente (decisión del usuario, 2026-12-02).
 - Scripts que generan `data/`: `tools/barrios/` (ver su README).
+- Las viviendas escaneadas están en **PostgreSQL**, no en ficheros. `data/viviendas/db.sql` es su volcado (se commitea tras cada escaneo).
 
 ## Criterios del usuario
 
@@ -26,6 +27,8 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 - Mínimo **2 dormitorios**. Vive solo con dos gatos → **exterior deseable** (balcón, terraza, patio).
 - **Presupuesto total (compra + impuestos + gastos + reforma): 220.000 €** como objetivo. Hasta **240.000 €** solo para la minoría (~5 %) de casas/pisos que de verdad merezcan la pena; > 240k no.
 - **Tope de reforma: 1.200 €/m²** (cifra de "reforma top" según su tío arquitecto). Por encima → descartar.
+- Estas cifras son **su configuración** (tabla `usuario`, editable en Ajustes), no reglas de la app: cada usuario tendrá las suyas. En el código no hay presupuestos fijos.
+- Ámbito de la app: solo Córdoba capital. Las reglas fiscales (ITP, IVA + AJD de Andalucía) y la reforma orientativa por estado sí son de la app (`server/utils/normaliza.ts`).
 - Lo que importa es **material y calidad**, no la época.
 - El usuario no es experto.
 
@@ -40,13 +43,18 @@ Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fue
 
 - **Lo principal son las opciones de vivienda** (anuncios que el usuario considera): cada una con su veredicto. El ranking de barrios es el **motor** que alimenta ese veredicto; va en una pestaña secundaria («Motor») para ajustarlo, no es protagonista. Sin mapa.
 - La raíz del proyecto es la app Nuxt: código en `app/` (estructura de Nuxt 4), dependencias con **pnpm**.
-- Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Comprobar: `pnpm lint` y `pnpm typecheck`.
-- La app lee directamente `data/processed/barrios/ranking.json` y `pesos.json`. Recalcula el ranking en el navegador (`app/utils/ranking.ts`) con la misma fórmula que `tools/barrios/score.py`. **Si cambia la fórmula en uno, cambiarla en el otro.**
-- Secciones: Viviendas (principal, en `/`, con scroll infinito, no paginador; detalle en `/viviendas/<fuente>/<id>`; lee `data/viviendas/anuncios.json` vía `server/api/viviendas.get.ts`; nota = zona·dinero·extras con pesos `vivienda` de `pesos.json`, en `app/utils/viviendas.ts`), Motor = ranking de barrios (hecho, en `/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
-- Los pesos que el usuario cambie en la app se guardan en `localStorage` del navegador, no en `pesos.json`.
+- Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Antes comprueba Docker Engine, arranca PostgreSQL (`docker compose`, puerto 5433, solo local, `restart: "no"`) y aplica migraciones; si Docker no está en marcha, para con un mensaje. `pnpm db:stop` para la base de datos.
+- Comprobar: `pnpm lint`, `pnpm typecheck` y `pnpm test` (vitest: normaliza, valora y los lectores con páginas guardadas).
+- **Base de datos**: tablas definidas solo en `server/db/schema.ts` (Drizzle). `pnpm db:generate` crea la migración y `pnpm db:migrate` la aplica. Las tablas comunes son `anuncio` (`fuente:id`), `cambio` y `escaneo`. Las de cada usuario cuelgan de `usuario` (de momento uno, sin inicio de sesión): ajustes, pesos, `vivienda`/`vivienda_anuncio` (agrupación y marcas), `duplicado` y `analisis`.
+- **Valoración**: `shared/utils/valora.ts` (filtros, presupuesto y nota del usuario) y `shared/utils/ranking.ts` (motor de barrios). Se comparten entre la app y el servidor. La fórmula del motor debe coincidir con `tools/barrios/score.py`: **si cambia en uno, cambiarla en el otro.**
+- **Escaneo = extensión de Chrome** (`extension/`, ver su README): un motor común (`sw.js`) y un lector probado por web (`extension/lectores/<id>.js`). Gasta 0 tokens. Botones «Buscar nuevas» (guarda todas las que pasan los filtros del usuario —superficie, precio y dormitorios ya van en la URL de cada web—, actualiza las guardadas que vea) y «Revisar» (las marcadas, las visibles o todas: primero el listado y luego, uno a uno, los anuncios que no salgan en él → vivo, retirado o «no se sabe»). La API de escaneos está en `server/api/escaneos/`; el proceso, en `server/utils/escaneos.ts`.
+- **Misma casa en varios anuncios**: sugerencias que el usuario confirma (entre webs: mismos m², dormitorios y precio ±1 %; en la misma web: mismo precio, <500 m, m² ±10 %); fotos iguales (huella dHash que calcula la extensión) → se juntan solas en segunda mano. Obra nueva: obranuevaencordoba se parte en un anuncio por piso de la tabla de la promoción (con plano), y el piso de fotocasa/idealista se empareja con su fila. Edición a mano: juntar, separar, eliminar (= lista negra del usuario, se saca en Ajustes) y anuncio principal; todo con Ctrl+Z / Ctrl+Y (`app/composables/useDeshacer.ts`). No se guarda el texto de los anuncios (basta el enlace). Teléfono solo donde la web lo da sin registrar un contacto (obranuevaencordoba; en idealista y fotocasa, botón al anuncio).
+- Un solo método de lectura (mantenibilidad): nada de curl, Python ni subagentes para descargar webs. Una web nueva = un lector nuevo (`/vivienda añade <url>`).
+- Secciones: Viviendas (principal, en `/`, una tarjeta por vivienda, scroll infinito; detalle en `/viviendas/<id>`), Ajustes (`/ajustes`), Motor (`/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
 
 ## Trabajo futuro (fuera de alcance por ahora)
 
 - ~~Ranking de barrios~~ → **terminado (2026-12-02, pesos v3 con penalización por inundable y suelo rústico)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- Rastreo de viviendas: skill `/scan-living` (`.claude/skills/scan-living/SKILL.md`), fuentes en `data/viviendas/fuentes.json`, scripts en `tools/viviendas/`. idealista y fotocasa solo desde Chrome (nunca curl). Los filtros se editan en la app (botón «Escanear») y se guardan en `fuentes.json`. Puente web → Claude Code por ficheros en `.claude/puente/` (`/scan-living escucha`, `tools/viviendas/escucha.sh`, `server/api/scan/`).
+- ~~Rastreo de viviendas por subagentes~~ → sustituido (2026-12-03) por la extensión de Chrome + PostgreSQL. Claude: `/vivienda analiza <clave>` y `/vivienda añade <url>` (`.claude/skills/vivienda/SKILL.md`).
+- v2: más webs (pisos.com, habitaclia, yaencontre, milanuncios, portales de bancos), inicio de sesión y varios usuarios.
 - App: Guía de calidad en lenguaje llano (`content/`), publicar en internet sin ficheros `privado: true`.

@@ -1,0 +1,25 @@
+# Base de datos de «Ser propietario». Solo accesible desde este ordenador (127.0.0.1:5433).
+# No arranca sola con Docker Desktop (restart: "no"): la arranca `pnpm dev` (scripts/db.mjs) y se para con `pnpm db:stop`.
+name: ser-propietario
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: "no"
+    environment:
+      POSTGRES_USER: ser
+      POSTGRES_PASSWORD: ser
+      POSTGRES_DB: ser_propietario
+      TZ: Europe/Madrid
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ser -d ser_propietario"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  datos:

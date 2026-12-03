@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const route = useRoute()
 const { filas, pesos, modo } = useBarrios()
+const { yo } = useYo()
+const objetivo = computed(() => yo.value?.presupuesto.objetivo ?? 0)
 
 const b = computed(() => filas.value.find(f => f.slug === route.params.slug))
 if (!b.value && !(modo.value === 'casa')) {
@@ -10,7 +12,7 @@ useSeoMeta({ title: () => b.value?.nombre ?? 'Zona' })
 
 const total = computed(() => Object.values(pesos.value.principal).reduce((a, c) => a + c, 0) || 1)
 
-const queQuedaParaReforma = computed(() => b.value ? PRESUPUESTO.objetivo - b.value.coste_75m2 : 0)
+const queQuedaParaReforma = computed(() => b.value ? objetivo.value - b.value.coste_75m2 : 0)
 
 const epocas = computed(() => b.value
   ? [
@@ -76,7 +78,7 @@ const explica: Record<Criterio, (f: Fila) => string> = {
           class="text-sm"
           :class="queQuedaParaReforma > 0 ? 'text-muted' : 'text-error'"
         >
-          {{ queQuedaParaReforma > 0 ? `Quedan ${euros(queQuedaParaReforma)} para reformar hasta 220.000 €` : 'Se pasa de 220.000 € sin reformar' }}
+          {{ queQuedaParaReforma > 0 ? `Quedan ${euros(queQuedaParaReforma)} para reformar hasta tu objetivo (${euros(objetivo)})` : `Se pasa de tu objetivo (${euros(objetivo)}) sin reformar` }}
         </p>
       </UCard>
       <UCard>

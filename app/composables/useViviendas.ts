@@ -1,46 +1,173 @@
-// Viviendas del último /scan-living, valoradas con el motor, más las marcas personales del usuario.
+// Viviendas del usuario (anuncios agrupados), valoradas con SUS ajustes y SUS pesos del motor.
 
-export interface MiMarca {
-  estado?: 'favorita' | 'visitada' | 'descartada'
-  nota?: string
+export type Marca = 'favorita' | 'visitada' | 'descartada'
+
+export interface Analisis {
+  clave: string
+  fecha: string
+  veredicto: 'verde' | 'amarillo' | 'rojo' | 'condicionado'
+  titular: string
+  resumen: string
+  elementos?: { grupo: string, elemento: string, nota: string, porque: string }[]
+  reforma?: { partidas: { partida: string, min: number, max: number }[], total_min: number, total_max: number }
+  coste_total?: { min: number, max: number }
+  preguntas?: string[]
+  a_favor?: string[]
+  en_contra?: string[]
 }
 
-const STORAGE = 'ser-propietario:mis-viviendas'
+// Sugerencia de «misma casa» (pendiente) o pareja que se juntó sola por fotos iguales (tipo fotos, confirmada)
+export interface Duplicado { id: number, a: string, b: string, motivo: string, tipo: 'misma' | 'fotos', estado: 'pendiente' | 'confirmado' }
+
+export interface ViviendaValorada {
+  id: number
+  marca: Marca | null
+  nota: string | null
+  anuncios: Valorada[]
+  principal: Valorada // el anuncio activo más barato (el que da la cara en la lista)
+  retirada: boolean // todos sus anuncios están retirados
+  cambios: CambioApp[] // los de la última tanda de escaneos
+  duplicados: Duplicado[] // sugerencias pendientes que la afectan
+  porFotos: Duplicado[] // anuncios que se juntaron solos por fotos iguales
+  principalElegido: boolean // el usuario eligió qué anuncio da la cara
+  analisis: Analisis | null
+}
+
+interface Respuesta {
+  viviendas: ViviendaApp[]
+  duplicados: Duplicado[]
+  analisis: Record<string, Analisis>
+  cambios: CambioApp[]
+  ultimaTanda: { id: string, inicio: string } | null
+}
 
 export function useViviendas() {
-  const { data, status, refresh } = useFetch<{ resumen: ResumenScan | null, anuncios: Anuncio[] }>('/api/viviendas', {
+  const { data, status, refresh } = useFetch<Respuesta>('/api/viviendas', {
     key: 'viviendas',
-    default: () => ({ resumen: null, anuncios: [] })
+    default: () => ({ viviendas: [], duplicados: [], analisis: {}, cambios: [], ultimaTanda: null })
   })
-  const { pesos, filasPiso, filasCasa } = useBarrios()
+  const { yo } = useYo()
+  const { barrios, pesos } = useBarrios()
 
-  const mias = useState<Record<string, MiMarca>>('mis-viviendas', () => ({}))
-  if (import.meta.client) {
-    onMounted(() => {
-      try {
-        mias.value = { ...JSON.parse(localStorage.getItem(STORAGE) || '{}'), ...mias.value }
-      } catch { /* ignorar */ }
-      watch(mias, v => localStorage.setItem(STORAGE, JSON.stringify(v)), { deep: true })
+  const viviendas = computed<ViviendaValorada[]>(() => {
+    if (!yo.value || !data.value) return []
+    const aj: Ajustes = { ...yo.value, pesos: pesos.value }
+    const motor = creaMotor(barrios, pesos.value, aj.presupuesto)
+    const cambios = new Map<string, CambioApp[]>()
+    for (const c of data.value.cambios) cambios.set(c.clave, [...(cambios.get(c.clave) ?? []), c])
+    return data.value.viviendas.map((v) => {
+      const anuncios = v.anuncios.map(a => valora(a, aj, motor))
+      const activos = anuncios.filter(a => a.estado_anuncio === 'activo')
+      const orden = (xs: Valorada[]) => [...xs].sort((a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity))
+      const elegido = v.principal ? anuncios.find(a => a.clave === v.principal) : undefined
+      const principal = elegido ?? orden(activos)[0] ?? orden(anuncios)[0]!
+      const claves = new Set(anuncios.map(a => a.clave))
+      return {
+        id: v.id,
+        marca: v.marca,
+        nota: v.nota,
+        anuncios: orden(anuncios),
+        principal,
+        retirada: !activos.length,
+        cambios: anuncios.flatMap(a => cambios.get(a.clave) ?? []),
+        duplicados: data.value!.duplicados.filter(d => d.estado === 'pendiente' && (claves.has(d.a) || claves.has(d.b))),
+        porFotos: data.value!.duplicados.filter(d => d.tipo === 'fotos' && d.estado === 'confirmado' && claves.has(d.a) && claves.has(d.b)),
+        principalElegido: !!elegido,
+        analisis: anuncios.map(a => data.value!.analisis[a.clave]).find(Boolean) ?? null
+      }
     })
-  }
-
-  const viviendas = computed<Valorada[]>(() => {
-    const piso = new Map(filasPiso.value.map(f => [f.nombre, f]))
-    const casa = new Map(filasCasa.value.map(f => [f.nombre, f]))
-    const rPiso = rango(filasPiso.value)
-    const rCasa = rango(filasCasa.value.filter(f => f.nota != null))
-    return (data.value?.anuncios ?? []).map(a => valora(a, pesos.value, piso, casa, rPiso, rCasa))
   })
 
-  function marcar(clave: string, cambio: Partial<MiMarca>) {
-    const actual = { ...(mias.value[clave] ?? {}), ...cambio }
-    if (!actual.estado && !actual.nota) {
-      const { [clave]: _, ...resto } = mias.value
-      mias.value = resto
-    } else {
-      mias.value = { ...mias.value, [clave]: actual }
+  const porClave = computed(() => {
+    const m = new Map<string, ViviendaValorada>()
+    for (const v of viviendas.value) for (const a of v.anuncios) m.set(a.clave, v)
+    return m
+  })
+
+  const { hecho } = useDeshacer()
+  const post = (url: string, body: object) => $fetch<Record<string, unknown>>(url, { method: 'POST', body })
+
+  // Estado de unas viviendas (sus anuncios, marca, nota y principal) para poder deshacer
+  function estadoDe(ids: number[]) {
+    return (data.value?.viviendas ?? []).filter(v => ids.includes(v.id))
+      .map(v => ({ id: v.id, claves: v.anuncios.map(a => a.clave), marca: v.marca, nota: v.nota, principal: v.principal }))
+  }
+  const idDe = (clave: string) => porClave.value.get(clave)?.id
+  const restaura = (antes: ReturnType<typeof estadoDe>) => post('/api/viviendas/restaurar', { viviendas: antes })
+
+  async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null }) {
+    const v = data.value?.viviendas.find(x => x.id === id)
+    const antes = v ? { marca: v.marca, nota: v.nota } : null
+    if (v) Object.assign(v, cambio) // al momento; el servidor confirma
+    await $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: cambio })
+    if (cambio.marca !== undefined && antes) {
+      const texto = cambio.marca ? `Marcada: ${({ favorita: 'me interesa', visitada: 'visitada', descartada: 'descartada' } as const)[cambio.marca]}` : 'Marca quitada'
+      hecho({
+        texto,
+        deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { marca: antes.marca } }),
+        rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { marca: cambio.marca } })
+      })
     }
   }
 
-  return { viviendas, resumen: computed(() => data.value?.resumen ?? null), status, refresh, mias, marcar }
+  async function juntar(ids: number[]) {
+    const antes = estadoDe(ids)
+    const hacer = () => post('/api/viviendas/juntar', { ids })
+    await hacer()
+    await refresh()
+    hecho({ texto: `Juntadas ${ids.length} viviendas en una`, deshacer: () => restaura(antes), rehacer: hacer })
+  }
+
+  async function separar(clave: string) {
+    const antes = estadoDe([idDe(clave)!].filter(Boolean))
+    const hacer = () => post('/api/viviendas/separar', { clave })
+    await hacer()
+    await refresh()
+    hecho({ texto: 'Anuncio separado en su propia tarjeta', deshacer: () => restaura(antes), rehacer: hacer })
+  }
+
+  // Eliminar = lista negra (solo de este usuario). Sacar los devuelve a su vivienda.
+  async function eliminar(claves: string[]) {
+    const meter = () => post('/api/lista-negra', { claves, accion: 'meter' })
+    const sacar = () => post('/api/lista-negra', { claves, accion: 'sacar' })
+    await meter()
+    await refresh()
+    hecho({ texto: claves.length === 1 ? 'Anuncio eliminado (lista negra)' : `${claves.length} anuncios eliminados (lista negra)`, deshacer: sacar, rehacer: meter })
+  }
+  async function sacarDeNegra(claves: string[]) {
+    const meter = () => post('/api/lista-negra', { claves, accion: 'meter' })
+    const sacar = () => post('/api/lista-negra', { claves, accion: 'sacar' })
+    await sacar()
+    await Promise.all([refresh(), refreshNuxtData('lista-negra')])
+    hecho({ texto: 'Sacado de la lista negra', deshacer: meter, rehacer: sacar })
+  }
+
+  async function elegirPrincipal(id: number, clave: string | null) {
+    const antes = data.value?.viviendas.find(v => v.id === id)?.principal ?? null
+    const poner = (p: string | null) => () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { principal: p } })
+    await poner(clave)()
+    await refresh()
+    hecho({ texto: clave ? 'Anuncio principal cambiado' : 'Principal: el más barato', deshacer: poner(antes), rehacer: poner(clave) })
+  }
+
+  async function decideDuplicado(d: Duplicado, accion: 'confirmar' | 'rechazar') {
+    const antes = estadoDe([idDe(d.a), idDe(d.b)].filter((x): x is number => x != null))
+    let rechazadas: number[] = []
+    const hacer = async () => {
+      const r = await post(`/api/duplicados/${d.id}`, { accion })
+      rechazadas = (r.rechazadas as number[] | undefined) ?? []
+    }
+    await hacer()
+    await refresh()
+    hecho({
+      texto: accion === 'confirmar' ? 'Juntadas: es la misma casa' : 'No es la misma: no se volverá a sugerir',
+      deshacer: async () => {
+        for (const id of [d.id, ...rechazadas]) await post(`/api/duplicados/${id}`, { accion: 'pendiente' })
+        if (accion === 'confirmar') await restaura(antes)
+      },
+      rehacer: hacer
+    })
+  }
+
+  return { viviendas, porClave, datos: data, status, refresh, marcar, juntar, separar, eliminar, sacarDeNegra, elegirPrincipal, decideDuplicado }
 }

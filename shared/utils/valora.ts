@@ -1,0 +1,201 @@
+// Valoración de un anuncio PARA UN USUARIO: sus filtros, su presupuesto y sus pesos.
+// La usan la app (lista de viviendas) y el servidor (elegir las N mejores nuevas de un escaneo),
+// así que la fórmula vive en un solo sitio. La nota de zona sale del motor de barrios (ranking.ts).
+import { calcula, type Barrio, type Fila, type Pesos } from './ranking'
+
+export type Conservacion = 'reformar' | 'actualizar' | 'buena' | 'reformado' | 'nueva' | 'desconocido'
+
+export interface FiltrosEscaneo {
+  precio_max_portal: number
+  hab_min: number
+  tipo: 'ambos' | 'piso' | 'casa'
+  m2_min: number
+  banos_min: number
+  exterior: boolean
+  ascensor_o_bajo: boolean
+  garaje: boolean
+  excluir_reformar: boolean
+}
+
+export interface Ajustes {
+  nombre: string
+  presupuesto: { ideal: number, objetivo: number, maximo: number }
+  reforma_tope_m2: number
+  webs: string[]
+  filtros: FiltrosEscaneo
+  pesos: Pesos | null // null = los de serie (pesos.json)
+}
+
+// Lo que la app necesita de un anuncio (sale de la tabla anuncio; ver server/utils/viviendas.ts)
+export interface AnuncioApp {
+  clave: string
+  fuente: string
+  id: string
+  url: string | null
+  img: string | null
+  titulo: string
+  tipo: string | null
+  categoria: 'piso' | 'casa' | 'otro'
+  obra_nueva: boolean
+  regimen: string | null
+  zona_portal: string | null
+  calle: string | null
+  barrio: string | null
+  barrios_posibles: string[]
+  barrio_metodo: string | null
+  precio: number | null
+  m2: number | null
+  hab: number | null
+  hab_opciones: number[] | null
+  banos: number | null
+  planta: string | null
+  exterior: number | null
+  ascensor: number | null
+  garaje: string | null
+  estado: Conservacion
+  marcas: string[]
+  alarmas: string[]
+  coste: { compra: number | null, impuestos: string | null, reforma_estimada: number | null, total: number | null }
+  estado_anuncio: 'activo' | 'retirado'
+  primera_vez: string
+  ultima_vez: string
+  retirado_desde: string | null
+  ultima_revision: string | null
+  dudas: number
+  telefono: string | null
+  anunciante: string | null
+  promocion: string | null // obra nueva: título de la promoción
+  unidad: string | null // obra nueva: el piso en la tabla de la promoción («ESC1.PRIMERO B»)
+  plano: string | null
+  historial_precio: { fecha: string, precio: number }[]
+}
+
+// Alarmas que descartan siempre (brain/calidad/criterio-evaluacion.md §3): no dependen del usuario.
+export const DESCARTA: Record<string, string> = {
+  no_hipotecable: 'El anuncio dice que no es hipotecable',
+  rustica: 'Suelo rústico, proindiviso o parcelación (difícil o imposible hipotecar)',
+  nuda_propiedad: 'Nuda propiedad o usufructo: no se puede vivir en ella',
+  ocupada: 'Vivienda ocupada',
+  subasta: 'Subasta o venta de crédito',
+  alquilada: 'Alquilada con inquilinos',
+  derecho_superficie: 'Derecho de superficie, no propiedad plena',
+  fuera_de_cordoba: 'Fuera de Córdoba capital'
+}
+
+const miles = (n: number) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(n)
+
+export const tieneExterior = (a: Pick<AnuncioApp, 'exterior' | 'marcas' | 'categoria'>) =>
+  a.exterior === 1 || a.marcas.some(m => ['+terraza', '+patio', '+balcon', '+jardin'].includes(m)) || a.categoria === 'casa'
+export const tieneGaraje = (a: Pick<AnuncioApp, 'garaje'>) => a.garaje === 'incluido' || a.garaje === 'mencionado'
+export const esAccesible = (a: Pick<AnuncioApp, 'ascensor' | 'planta' | 'categoria'>) =>
+  a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa'
+
+export interface Evaluacion {
+  motivos: string[] // por qué se descarta (alarmas, no vivienda, filtros del usuario)
+  triaje: 'candidata' | 'descartada'
+  nivel: 'ok' | 'justo' | 'fuera' | null // coste con todo frente a SU presupuesto
+  deshabilitada: boolean // coste con todo por encima de su máximo
+}
+
+export function evalua(a: AnuncioApp, aj: Ajustes): Evaluacion {
+  const F = aj.filtros
+  const P = aj.presupuesto
+  const motivos = a.alarmas.filter(x => DESCARTA[x]).map(x => DESCARTA[x]!)
+  if (a.categoria === 'otro') motivos.push('No es una vivienda')
+  if (!a.precio) motivos.push('Sin precio')
+  // Filtros del usuario. Dato ausente = no descarta.
+  if (F.hab_min > 1 && a.hab != null && a.hab < F.hab_min) motivos.push(`Fuera de tus filtros: menos de ${F.hab_min} dormitorios`)
+  if (F.tipo !== 'ambos' && (F.tipo === 'casa') !== (a.categoria === 'casa')) motivos.push(`Fuera de tus filtros: ${F.tipo === 'casa' ? 'solo casas' : 'solo pisos'}`)
+  if (F.m2_min && a.m2 != null && a.m2 < F.m2_min) motivos.push(`Fuera de tus filtros: menos de ${F.m2_min} m²`)
+  if (F.banos_min > 1 && a.banos != null && a.banos < F.banos_min) motivos.push(`Fuera de tus filtros: menos de ${F.banos_min} baños`)
+  if (F.exterior && !tieneExterior(a)) motivos.push('Fuera de tus filtros: sin exterior')
+  if (F.ascensor_o_bajo && !esAccesible(a)) motivos.push('Fuera de tus filtros: sin ascensor ni bajo')
+  if (F.garaje && !tieneGaraje(a)) motivos.push('Fuera de tus filtros: sin cochera')
+  if (F.excluir_reformar && a.estado === 'reformar') motivos.push('Fuera de tus filtros: para reformar')
+  const total = a.coste.total
+  const nivel = total == null ? null : total <= P.objetivo ? 'ok' : total <= P.maximo ? 'justo' : 'fuera'
+  const deshabilitada = nivel === 'fuera'
+  if (deshabilitada) motivos.push(`Se sale de tu presupuesto: más de ${miles(P.maximo)} € con todo`)
+  return { motivos, triaje: motivos.length ? 'descartada' : 'candidata', nivel, deshabilitada }
+}
+
+const lineal = (v: number, a: number, va: number, b: number, vb: number) => va + (vb - va) * Math.min(1, Math.max(0, (v - a) / (b - a)))
+
+export function notaDinero(total: number | null, t: { ideal: number, objetivo: number, maximo: number }) {
+  if (total == null) return 0
+  if (total <= t.ideal) return 100
+  if (total <= t.objetivo) return lineal(total, t.ideal, 100, t.objetivo, 60)
+  return lineal(total, t.objetivo, 60, t.maximo, 0)
+}
+
+export interface Rango { min: number, max: number }
+export const rango = (filas: Fila[]): Rango => {
+  const n = filas.map(f => f.nota)
+  return { min: Math.min(...n), max: Math.max(...n) }
+}
+
+export interface Motor {
+  pesos: Pesos
+  presupuesto: Ajustes['presupuesto']
+  piso: Map<string, Fila>
+  casa: Map<string, Fila>
+  rPiso: Rango
+  rCasa: Rango
+}
+
+export function creaMotor(barrios: Barrio[], pesos: Pesos, presupuesto: Ajustes['presupuesto']): Motor {
+  const fp = calcula(barrios, pesos, 'piso')
+  const fc = calcula(barrios, pesos, 'casa')
+  return {
+    pesos, presupuesto,
+    piso: new Map(fp.map(f => [f.nombre, f])),
+    casa: new Map(fc.map(f => [f.nombre, f])),
+    rPiso: rango(fp),
+    rCasa: rango(fc.filter(f => f.nota != null))
+  }
+}
+
+export interface Notas {
+  notaZona: number | null
+  notaZonaRel: number | null
+  notaDinero: number
+  notaExtras: number
+  nota: number
+}
+
+// La zona se reescala 0-100 dentro de su tipo (peor barrio 0, mejor 100): las notas de barrio van de ~50 a ~77
+// y, sin reescalar, el dinero (0-100) se comería a la zona y siempre ganaría lo barato de las afueras.
+// El dinero se mide contra el presupuesto DEL USUARIO.
+export function puntua(a: AnuncioApp, m: Motor): Notas {
+  const p = m.pesos.vivienda
+  const nombres = a.barrio ? [a.barrio] : a.barrios_posibles
+  const usaCasa = a.categoria === 'casa' && nombres.some(n => m.casa.has(n))
+  const mapa = usaCasa ? m.casa : m.piso
+  const r = usaCasa ? m.rCasa : m.rPiso
+  const posibles = nombres.map(n => mapa.get(n)).filter((f): f is Fila => !!f)
+  const notaZona = posibles.length ? posibles.reduce((s, f) => s + f.nota, 0) / posibles.length : null
+  const notaZonaRel = notaZona == null ? null : Math.max(0, Math.min(100, (100 * (notaZona - r.min)) / (r.max - r.min || 1)))
+  const d = p.extras_detalle
+  const totalExtras = d.garaje + d.exterior + d.casa + d.accesible || 1
+  const notaExtras = 100 * ((tieneGaraje(a) ? d.garaje : 0) + (tieneExterior(a) ? d.exterior : 0) + (a.categoria === 'casa' ? d.casa : 0) + (esAccesible(a) ? d.accesible : 0)) / totalExtras
+  const nd = notaDinero(a.coste.total, m.presupuesto)
+  const suma = p.zona + p.dinero + p.extras || 1
+  // Sin barrio conocido, la zona cuenta como 50 (neutra)
+  const nota = (p.zona * (notaZonaRel ?? 50) + p.dinero * nd + p.extras * notaExtras) / suma
+  return { notaZona, notaZonaRel, notaDinero: nd, notaExtras, nota: Math.round(nota * 10) / 10 }
+}
+
+export type Valorada = AnuncioApp & Evaluacion & Notas
+
+export const valora = (a: AnuncioApp, aj: Ajustes, m: Motor): Valorada => ({ ...a, ...evalua(a, aj), ...puntua(a, m) })
+
+// Respuesta de /api/viviendas: anuncios agrupados en las viviendas del usuario y cambios recientes
+export interface ViviendaApp {
+  id: number
+  marca: 'favorita' | 'visitada' | 'descartada' | null
+  nota: string | null
+  principal: string | null // anuncio elegido por el usuario para dar la cara; null = el activo más barato
+  anuncios: AnuncioApp[]
+}
+
+export interface CambioApp { clave: string, tipo: string, fecha: string, antes: unknown, despues: unknown }

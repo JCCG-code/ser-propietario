@@ -1,7 +1,13 @@
 <script setup lang="ts">
 useSeoMeta({ title: 'Viviendas' })
 
-const { viviendas, resumen, status, refresh, mias, marcar } = useViviendas()
+const { viviendas, status, refresh, marcar, juntar, eliminar } = useViviendas()
+// Ya se cargó la lista al menos una vez: las recargas en segundo plano (durante un escaneo) no cambian lo que se ve
+const cargada = ref(false)
+watch(status, (s) => {
+  if (s === 'success' || s === 'error') cargada.value = true
+}, { immediate: true })
+const { yo } = useYo()
 
 type Vista = 'candidatas' | 'favoritas' | 'todas' | 'descartadas'
 const vista = useState<Vista>('viv-vista', () => 'candidatas')
@@ -38,7 +44,14 @@ if (import.meta.client) {
 }
 const soloExterior = useState('viv-ext', () => false)
 const soloGaraje = useState('viv-gar', () => false)
+// Rango de puntuación (como el de precios de una tienda): p. ej. solo de 80 a 100
+const notaRango = useState<number[]>('viv-nota', () => [0, 100])
+const notaFiltrada = computed(() => notaRango.value[0]! > 0 || notaRango.value[1]! < 100)
 const busca = useState('viv-busca', () => '')
+const conCambios = useState('viv-cambios', () => false)
+// «Ver» del aviso de duplicados: la lista muestra solo las viviendas con algo por confirmar
+const soloDuplicados = useState('viv-duplicados', () => false)
+const seleccion = ref(new Set<number>())
 
 const vistas = computed(() => [
   { label: 'Candidatas', value: 'candidatas', icon: 'i-lucide-sparkles' },
@@ -52,22 +65,27 @@ const normal = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerC
 const filtradas = computed(() => {
   const q = normal(busca.value.trim())
   const lista = viviendas.value.filter((v) => {
-    const mia = mias.value[v.clave]?.estado
-    const fuera = v.triaje === 'descartada' || v.estado_anuncio === 'retirado' || mia === 'descartada'
+    if (soloDuplicados.value) return v.duplicados.length > 0
+    const p = v.principal
+    const fuera = p.triaje === 'descartada' || v.retirada || v.marca === 'descartada'
     if (vista.value === 'candidatas' && fuera) return false
-    if (vista.value === 'favoritas' && mia !== 'favorita' && mia !== 'visitada') return false
+    if (vista.value === 'favoritas' && v.marca !== 'favorita' && v.marca !== 'visitada') return false
     if (vista.value === 'descartadas' && !fuera) return false
-    if (tipo.value !== 'todas' && v.categoria !== tipo.value) return false
-    if (presupuesto.value === 'ok' && v.coste.nivel !== 'ok') return false
-    if (presupuesto.value === 'justo' && v.coste.nivel === 'fuera') return false
-    if (soloExterior.value && !v.tieneExterior) return false
-    if (soloGaraje.value && !v.tieneGaraje) return false
-    if (q && !normal([v.titulo, v.barrio, v.zona_portal, v.calle, ...v.barrios_posibles].filter(Boolean).join(' ')).includes(q)) return false
+    if (tipo.value !== 'todas' && p.categoria !== tipo.value) return false
+    if (presupuesto.value === 'ok' && p.nivel !== 'ok') return false
+    if (presupuesto.value === 'justo' && p.nivel === 'fuera') return false
+    if (soloExterior.value && !tieneExterior(p)) return false
+    if (soloGaraje.value && !tieneGaraje(p)) return false
+    if (p.nota < notaRango.value[0]! || p.nota > notaRango.value[1]!) return false
+    if (conCambios.value && !v.cambios.length && !v.duplicados.length) return false
+    if (q && !normal(v.anuncios.flatMap(a => [a.titulo, a.barrio, a.zona_portal, a.calle, ...a.barrios_posibles]).filter(Boolean).join(' ')).includes(q)) return false
     return true
   })
   const valor = ORDENES[orden.value].valor
   const signo = sentido.value === 'asc' ? 1 : -1
-  return lista.sort((a, b) => {
+  return lista.sort((va, vb) => {
+    const a = va.principal
+    const b = vb.principal
     const x = valor(a)
     const y = valor(b)
     if (x == null || y == null) return x == null ? (y == null ? b.nota - a.nota : 1) : -1
@@ -75,7 +93,7 @@ const filtradas = computed(() => {
   })
 })
 
-watch([vista, tipo, presupuesto, orden, sentido, soloExterior, soloGaraje, busca], () => {
+watch([vista, tipo, presupuesto, orden, sentido, soloExterior, soloGaraje, conCambios, busca, soloDuplicados, notaRango], () => {
   cuantas.value = BLOQUE
 })
 const visibles = computed(() => filtradas.value.slice(0, cuantas.value))
@@ -96,39 +114,87 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observador?.disconnect())
 
-const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
-  .map(([f, d]) => `${FUENTES[f] ?? f}: ${num(d.leidos)}${d.total_portal ? ` de ${num(d.total_portal)}` : ''}`).join(' · '))
+// Claves de anuncios para «Revisar»: las retiradas solo entran si se marcan o se elige «todas»
+const claves = (vs: ViviendaValorada[], conRetiradas: boolean) => vs.flatMap(v => v.anuncios.filter(a => conRetiradas || a.estado_anuncio === 'activo').map(a => a.clave))
+const clavesSeleccion = computed(() => claves(viviendas.value.filter(v => seleccion.value.has(v.id)), true))
+const clavesVisibles = computed(() => claves(filtradas.value, false))
+const clavesTodas = computed(() => claves(viviendas.value, true))
+function selecciona(id: number, si: boolean) {
+  const s = new Set(seleccion.value)
+  if (si) s.add(id)
+  else s.delete(id)
+  seleccion.value = s
+}
+async function juntaSeleccion() {
+  // La que se queda es la de mejor nota entre las elegidas
+  const ids = viviendas.value.filter(v => seleccion.value.has(v.id)).sort((a, b) => b.principal.nota - a.principal.nota).map(v => v.id)
+  await juntar(ids)
+  seleccion.value = new Set()
+}
+async function eliminaSeleccion() {
+  await eliminar(claves(viviendas.value.filter(v => seleccion.value.has(v.id)), true))
+  seleccion.value = new Set()
+}
+const pendientes = computed(() => viviendas.value.filter(v => v.duplicados.length).length)
+const conCambiosN = computed(() => viviendas.value.filter(v => v.cambios.length).length)
+const presupuestoItems = computed(() => [
+  { label: 'Cualquier coste', value: 'todo' },
+  { label: `Hasta ${euros(yo.value?.presupuesto.objetivo ?? 0)}`, value: 'ok' },
+  { label: `Hasta ${euros(yo.value?.presupuesto.maximo ?? 0)}`, value: 'justo' }
+])
 </script>
 
 <template>
   <UContainer class="py-8">
     <UPageHeader
       title="Viviendas"
-      description="Cada opción con su nota: zona (motor de barrios), dinero (coste con impuestos y reforma frente a 220.000 €) y extras (cochera, exterior). Las mejores se analizan a fondo con la guía de calidad."
+      :description="`Cada opción con su nota: zona (motor de barrios), dinero (coste con impuestos y reforma frente a tu presupuesto de ${euros(yo?.presupuesto.objetivo ?? 0)}) y extras (cochera, exterior). Las mejores se analizan a fondo con la guía de calidad.`"
     >
       <template #links>
-        <ViviendasModalScan @terminado="refresh()" />
+        <ViviendasPanelEscaneo
+          :seleccionadas="clavesSeleccion"
+          :visibles="clavesVisibles"
+          :todas="clavesTodas"
+          @terminado="refresh()"
+        />
       </template>
     </UPageHeader>
 
     <UEmpty
-      v-if="status !== 'pending' && !viviendas.length"
+      v-if="cargada && !viviendas.length"
       class="py-16"
       icon="i-lucide-house-plus"
       title="Aún no hay viviendas"
-      description="Pulsa «Escanear» (con /scan-living escucha activo en Claude Code) para rastrear idealista, fotocasa y obra nueva."
-      :actions="[{ label: 'Ver el motor', to: '/motor', icon: 'i-lucide-settings-2', color: 'neutral', variant: 'subtle' }]"
+      description="Pulsa «Buscar nuevas»: la extensión de Chrome lee las webs que tengas elegidas en Ajustes y guarda todas las que pasan tus filtros."
+      :actions="[{ label: 'Ajustes', to: '/ajustes', icon: 'i-lucide-sliders-horizontal', color: 'neutral', variant: 'subtle' }]"
     />
 
-    <template v-else>
-      <p
-        v-if="resumen"
-        class="mt-4 text-xs text-muted"
-      >
-        Último rastreo: {{ new Date(resumen.actualizado).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) }} · {{ fuentesTexto }}
-      </p>
+    <template v-else-if="viviendas.length">
+      <UAlert
+        v-if="soloDuplicados"
+        class="mt-4"
+        color="warning"
+        variant="subtle"
+        icon="i-lucide-copy"
+        :title="pendientes ? `Solo las ${pendientes} viviendas con algo por confirmar` : 'Ya no queda nada por confirmar'"
+        description="Abre cada una y di si es la misma casa que el otro anuncio (se juntan en una tarjeta) o no (no se vuelve a preguntar). Para juntar varias a la vez, márcalas y pulsa «Juntar»."
+        :actions="[{ label: 'Ver todas', color: 'warning', variant: 'soft', icon: 'i-lucide-list', onClick: () => { soloDuplicados = false } }]"
+      />
+      <UAlert
+        v-else-if="pendientes"
+        class="mt-4"
+        color="warning"
+        variant="subtle"
+        icon="i-lucide-copy"
+        :title="`${pendientes} ${pendientes === 1 ? 'vivienda puede estar repetida' : 'viviendas pueden estar repetidas'}`"
+        description="Puede ser la misma casa anunciada dos veces (en dos webs o en la misma)."
+        :actions="[{ label: 'Ver solo esas', color: 'warning', variant: 'soft', onClick: () => { soloDuplicados = true } }]"
+      />
 
-      <div class="mt-4 flex flex-col gap-3">
+      <div
+        v-if="!soloDuplicados"
+        class="mt-4 flex flex-col gap-3"
+      >
         <UTabs
           v-model="vista"
           :items="vistas"
@@ -149,7 +215,7 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
           />
           <USelect
             v-model="presupuesto"
-            :items="[{ label: 'Cualquier coste', value: 'todo' }, { label: 'Hasta 220.000 €', value: 'ok' }, { label: 'Hasta 240.000 €', value: 'justo' }]"
+            :items="presupuestoItems"
             class="w-40"
           />
           <UFieldGroup>
@@ -179,6 +245,62 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
             v-model="soloGaraje"
             label="Con cochera"
           />
+          <USwitch
+            v-model="conCambios"
+            :label="`Con cambios o avisos${conCambiosN ? ` (${conCambiosN})` : ''}`"
+          />
+          <div class="flex items-center gap-2">
+            <span
+              class="text-sm whitespace-nowrap"
+              :class="notaFiltrada ? 'text-primary font-medium' : 'text-muted'"
+            >Puntuación {{ notaRango[0] }}–{{ notaRango[1] }}</span>
+            <USlider
+              v-model="notaRango"
+              :min="0"
+              :max="100"
+              :step="5"
+              :min-steps-between-thumbs="1"
+              size="sm"
+              class="w-36"
+            />
+            <UButton
+              v-if="notaFiltrada"
+              icon="i-lucide-x"
+              size="xs"
+              color="neutral"
+              variant="ghost"
+              aria-label="Quitar el rango de puntuación"
+              @click="notaRango = [0, 100]"
+            />
+          </div>
+          <template v-if="seleccion.size">
+            <UButton
+              :label="`Juntar (${seleccion.size})`"
+              icon="i-lucide-merge"
+              size="xs"
+              color="warning"
+              variant="soft"
+              :disabled="seleccion.size < 2"
+              title="Son la misma casa: juntar sus anuncios en una sola tarjeta"
+              @click="juntaSeleccion"
+            />
+            <UButton
+              :label="`Eliminar (${seleccion.size})`"
+              icon="i-lucide-trash-2"
+              size="xs"
+              color="error"
+              variant="soft"
+              title="A tu lista negra: no las verás más (se pueden sacar en Ajustes)"
+              @click="eliminaSeleccion"
+            />
+            <UButton
+              :label="`Quitar selección (${seleccion.size})`"
+              size="xs"
+              color="neutral"
+              variant="link"
+              @click="seleccion = new Set()"
+            />
+          </template>
           <span class="ml-auto text-sm text-muted">{{ num(filtradas.length) }} viviendas</span>
         </div>
       </div>
@@ -189,10 +311,11 @@ const fuentesTexto = computed(() => Object.entries(resumen.value?.fuentes ?? {})
       >
         <ViviendasTarjeta
           v-for="v in visibles"
-          :key="v.clave"
+          :key="v.id"
           :v="v"
-          :mia="mias[v.clave]"
-          @marcar="c => marcar(v.clave, c)"
+          :seleccionada="seleccion.has(v.id)"
+          @marcar="m => marcar(v.id, { marca: m })"
+          @selecciona="si => selecciona(v.id, si)"
         />
       </div>
       <UEmpty

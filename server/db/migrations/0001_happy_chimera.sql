@@ -1,0 +1,1 @@
+ALTER TABLE "anuncio" ADD COLUMN "ficha_leida" timestamp with time zone;

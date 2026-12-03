@@ -1,0 +1,1 @@
+ALTER TABLE "duplicado" ADD COLUMN "tipo" text DEFAULT 'misma' NOT NULL;
