@@ -965,16 +965,6 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 312	1	fotocasa:191233646	fotocasa:191233649	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 236 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 326	1	fotocasa:190967319	fotocasa:191233646	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 180.000 € · 3 dorm. · 127 y 127 m² · a 230 m	confirmado	2026-12-03 13:08:09.477813+01	misma
 531	1	fotocasa:189474877	fotocasa:190793071	2 fotos iguales	confirmado	2026-12-03 13:34:03.567677+01	fotos
-675	1	fotocasa:191232734	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-685	1	fotocasa:191532826	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-691	1	fotocasa:190875672	idealista:112596062	Arcángel · 3 dorm. · 78 m² · 163.000 € y 163.000 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-692	1	fotocasa:190875672	fotocasa:191327013	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 163.000 € · 3 dorm. · 78 y 80 m² · a 111 m	pendiente	2026-12-03 17:21:32.419737+01	misma
-693	1	fotocasa:191546067	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-695	1	fotocasa:191540199	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-698	1	fotocasa:191530937	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-706	1	fotocasa:191556581	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-707	1	fotocasa:191184814	fotocasa:191301818	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 209.000 € · 4 dorm. · 160 y 160 m² · a 208 m	pendiente	2026-12-03 17:21:32.419737+01	misma
-708	1	fotocasa:191533465	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
 686	1	fotocasa:191532826	fotocasa:191546067	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 0 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 696	1	fotocasa:191540199	fotocasa:191546067	5 fotos iguales	confirmado	2026-12-03 17:21:32.419737+01	fotos
 697	1	fotocasa:191540199	fotocasa:191556581	4 fotos iguales	confirmado	2026-12-03 17:21:32.419737+01	fotos
@@ -994,6 +984,16 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 705	1	fotocasa:191530937	fotocasa:191532242	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 0 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 682	1	fotocasa:191232734	fotocasa:191531233	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 209 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 704	1	fotocasa:191530937	fotocasa:191531233	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 209 m	confirmado	2026-12-03 17:21:32.419737+01	misma
+675	1	fotocasa:191232734	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+685	1	fotocasa:191532826	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+693	1	fotocasa:191546067	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+695	1	fotocasa:191540199	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+698	1	fotocasa:191530937	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+706	1	fotocasa:191556581	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+708	1	fotocasa:191533465	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+691	1	fotocasa:190875672	idealista:112596062	Arcángel · 3 dorm. · 78 m² · 163.000 € y 163.000 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+692	1	fotocasa:190875672	fotocasa:191327013	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 163.000 € · 3 dorm. · 78 y 80 m² · a 111 m	confirmado	2026-12-03 17:21:32.419737+01	misma
+707	1	fotocasa:191184814	fotocasa:191301818	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 209.000 € · 4 dorm. · 160 y 160 m² · a 208 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 504	1	fotocasa:187909287	idealista:109636454	Arcángel/Santuario/Polígono de la Fuensanta · 3 dorm. · 80 m² · 155.000 € y 155.000 €	confirmado	2026-12-03 13:30:01.778891+01	misma
 631	1	fotocasa:190956687	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	Piso ESC1.PRIMERO B de la promoción Residencial Alameda de Azahara: 2 dorm. · 83 m² · 186.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
 641	1	fotocasa:190956331	obranuevaencordoba:residencial-alameda-de-azahara/esc1-primero-b	Piso ESC1.PRIMERO B de la promoción Residencial Alameda de Azahara: 2 dorm. · 83 m² · 186.000 € (encajan varios pisos: elige el tuyo)	rechazado	2026-12-03 16:37:16.911822+01	misma
@@ -1002,10 +1002,6 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 636	1	fotocasa:191559772	obranuevaencordoba:insur-avora/p4-1f	Piso P4 1F de la promoción Insur Avora: 2 dorm. · 91 m² · 199.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
 634	1	fotocasa:191559846	obranuevaencordoba:insur-avora/p4-2f	Piso P4 2F de la promoción Insur Avora: 2 dorm. · 91 m² · 200.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
 635	1	fotocasa:191559868	obranuevaencordoba:insur-avora/p3-2d	Piso P3 2D de la promoción Insur Avora: 2 dorm. · 90 m² · 202.000 €	confirmado	2026-12-03 16:37:16.911822+01	misma
-719	1	fotocasa:186338428	fotocasa:190199320	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 2 dorm. · 135 y 138 m² · a 239 m	pendiente	2026-12-03 17:21:32.419737+01	misma
-720	1	fotocasa:188994433	fotocasa:189162523	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 198.000 € · 2 dorm. · 90 y 87 m² · a 80 m	pendiente	2026-12-03 17:21:32.419737+01	misma
-722	1	fotocasa:191530183	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-731	1	fotocasa:189630284	idealista:111168185	El Naranjo · 2 dorm. · 100 m² · 135.000 € y 135.000 €	pendiente	2026-12-03 17:21:32.419737+01	misma
 709	1	fotocasa:191533465	fotocasa:191546067	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 245 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 710	1	fotocasa:191533465	fotocasa:191540199	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 245 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 711	1	fotocasa:191533465	fotocasa:191556581	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 239 m	confirmado	2026-12-03 17:21:32.419737+01	misma
@@ -1023,19 +1019,23 @@ COPY public.duplicado (id, usuario_id, a, b, motivo, estado, creado, tipo) FROM 
 727	1	fotocasa:191530183	fotocasa:191556581	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 271 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 728	1	fotocasa:191530183	fotocasa:191533465	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 45 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 729	1	fotocasa:191530183	fotocasa:191531233	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 484 m	confirmado	2026-12-03 17:21:32.419737+01	misma
+719	1	fotocasa:186338428	fotocasa:190199320	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 165.000 € · 2 dorm. · 135 y 138 m² · a 239 m	confirmado	2026-12-03 17:21:32.419737+01	misma
+731	1	fotocasa:189630284	idealista:111168185	El Naranjo · 2 dorm. · 100 m² · 135.000 € y 135.000 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+722	1	fotocasa:191530183	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+720	1	fotocasa:188994433	fotocasa:189162523	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 198.000 € · 2 dorm. · 90 y 87 m² · a 80 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 237	1	fotocasa:191233939	fotocasa:191233973	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 224	1	fotocasa:190991811	fotocasa:191549027	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 296	1	fotocasa:191233526	fotocasa:191233850	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 226	1	fotocasa:190991811	fotocasa:191544007	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
 227	1	fotocasa:190991811	fotocasa:191543460	fotos iguales	confirmado	2026-12-03 13:08:09.477813+01	fotos
-732	1	fotocasa:187140380	idealista:108842841	El Higuerón · 3 dorm. · 84 m² · 105.000 € y 105.000 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-733	1	fotocasa:185674076	idealista:107357390	Alcolea · 3 dorm. · 256 m² · 168.000 € y 168.000 €	pendiente	2026-12-03 17:21:32.419737+01	misma
-734	1	fotocasa:191532242	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	pendiente	2026-12-03 17:21:32.419737+01	misma
 735	1	fotocasa:191532242	fotocasa:191532826	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 0 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 736	1	fotocasa:191532242	fotocasa:191546067	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 0 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 738	1	fotocasa:191532242	fotocasa:191556581	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 18 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 739	1	fotocasa:191532242	fotocasa:191533465	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 245 m	confirmado	2026-12-03 17:21:32.419737+01	misma
 737	1	fotocasa:191532242	fotocasa:191540199	5 fotos iguales	confirmado	2026-12-03 17:21:32.419737+01	fotos
+734	1	fotocasa:191532242	idealista:112971840	Ribera · 3 dorm. · 83 m² · 178.900 € y 178.900 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+732	1	fotocasa:187140380	idealista:108842841	El Higuerón · 3 dorm. · 84 m² · 105.000 € y 105.000 €	confirmado	2026-12-03 17:21:32.419737+01	misma
+733	1	fotocasa:185674076	idealista:107357390	Alcolea · 3 dorm. · 256 m² · 168.000 € y 168.000 €	confirmado	2026-12-03 17:21:32.419737+01	misma
 740	1	fotocasa:191243813	fotocasa:191308534	2 fotos iguales	confirmado	2026-12-03 17:21:37.670585+01	fotos
 690	1	fotocasa:190117467	fotocasa:191565330	2 fotos iguales	confirmado	2026-12-03 17:21:32.419737+01	fotos
 694	1	fotocasa:191546067	fotocasa:191556581	Mismo anunciante o mismo piso publicado dos veces en fotocasa: 178.900 € · 3 dorm. · 83 y 83 m² · a 18 m	confirmado	2026-12-03 17:21:32.419737+01	misma
@@ -1199,6 +1199,7 @@ COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, l
 22	74b88afa-6ed9-45f3-aed4-65647deec2fa	1	escaneo	obranuevaencordoba	ok	2026-12-03 14:14:52.771538+01	2026-12-03 14:15:28.623+01	2026-12-03 14:15:28.612+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
 24	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	idealista	ok	2026-12-03 15:46:10.537915+01	2026-12-03 15:48:02.678+01	2026-12-03 15:48:02.669+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 19 de 19", "hecho": 19, "total": 19}	176	6	176	t	{}	{"vivas": 19, "leidos": 176, "nuevas": 0, "revisadas": 19, "descartadas": 4, "ya_guardadas": 15, "fuera_de_filtros": 157, "fichas_completadas": 19}	f	\N
 25	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	fotocasa	ok	2026-12-03 15:48:02.713768+01	2026-12-03 15:50:05.486+01	2026-12-03 15:50:05.479+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 1 de 1", "hecho": 1, "total": 1}	862	28	840	t	{}	{"vivas": 1, "leidos": 840, "nuevas": 0, "revisadas": 1, "descartadas": 74, "ya_guardadas": 116, "fuera_de_filtros": 650}	f	\N
+30	864bab05-3e57-4d02-aea5-efc8fbe1e4e5	1	escaneo	idealista	interrumpido	2026-12-03 17:43:20.325899+01	2026-12-03 17:45:29.116+01	2026-12-03 17:43:27.909+01	{"nota": "60 anuncios leídos", "hecho": 2, "total": 9}	\N	\N	\N	\N	{}	\N	t	2026-12-03 17:45:29.121+01
 28	80d5a266-a9cf-42c4-8555-f3ff9d70cce8	1	escaneo	fotocasa	ok	2026-12-03 17:17:43.616064+01	2026-12-03 17:21:47.126+01	2026-12-03 17:21:47.119+01	{"nota": "Abriendo fichas (siguen publicadas, baños, ubicación…): 1 de 1", "hecho": 1, "total": 1}	1560	51	1530	t	{}	{"vivas": 1, "leidos": 1530, "nuevas": 58, "revisadas": 1, "descartadas": 90, "ya_guardadas": 117, "fotos_comparadas": 58, "fuera_de_filtros": 1265, "juntadas_por_fotos": 15}	f	\N
 26	365e6a75-b66b-4fbb-b392-9119b1cf461e	1	escaneo	obranuevaencordoba	ok	2026-12-03 15:50:05.516509+01	2026-12-03 15:50:41.634+01	2026-12-03 15:50:41.62+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
 29	80d5a266-a9cf-42c4-8555-f3ff9d70cce8	1	escaneo	obranuevaencordoba	ok	2026-12-03 17:21:47.177459+01	2026-12-03 17:22:24.468+01	2026-12-03 17:22:24.454+01	{"nota": "37 anuncios leídos", "hecho": 8, "total": 8}	7	8	37	t	{}	{"leidos": 37, "nuevas": 0, "descartadas": 1, "ya_guardadas": 10, "fuera_de_filtros": 26}	f	\N
@@ -1398,55 +1399,55 @@ COPY public.vivienda (id, usuario_id, creada, marca, nota, principal, exterior) 
 173	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 174	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 175	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-176	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 177	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-178	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 179	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 180	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 168	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 172	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 166	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 181	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+176	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	t
+178	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 183	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 184	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 185	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 186	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-187	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 188	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-191	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 192	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 193	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-195	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 196	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 197	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 199	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 200	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-201	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-202	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 203	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 204	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 205	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 206	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 207	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-208	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-209	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 210	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 212	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 214	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 215	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 216	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-217	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 218	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 220	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 221	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 182	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-190	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	t
 194	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 213	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 189	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
-198	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 211	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 219	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+195	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	t
+209	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	f
+217	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	t
+190	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	t
+201	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+198	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+191	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+202	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+208	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
+187	1	2026-12-03 17:21:32.380767+01	\N	\N	\N	\N
 \.
 
 
@@ -1459,11 +1460,9 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	idealista:113100958	2
 1	idealista:112691199	101
 1	idealista:112607562	5
-1	idealista:112971840	6
 1	idealista:113172566	7
 1	idealista:112747977	8
 1	idealista:110677758	9
-1	idealista:108842841	10
 1	idealista:112735209	101
 1	fotocasa:190956687	13
 1	fotocasa:190956331	14
@@ -1476,7 +1475,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:190321518	164
 1	fotocasa:191317586	165
 1	idealista:113212139	24
-1	idealista:107357390	25
 1	idealista:113209623	27
 1	fotocasa:190843501	167
 1	idealista:112629128	29
@@ -1484,7 +1482,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	idealista:112848010	32
 1	idealista:108551041	33
 1	idealista:113000493	35
-1	idealista:112596062	36
 1	idealista:108577186	38
 1	fotocasa:191566324	169
 1	idealista:108028426	190
@@ -1516,6 +1513,10 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:191243813	219
 1	fotocasa:164723938	72
 1	fotocasa:182482068	73
+1	idealista:112971840	198
+1	idealista:112596062	178
+1	idealista:108842841	202
+1	idealista:107357390	208
 1	fotocasa:189755812	82
 1	fotocasa:191453131	83
 1	fotocasa:191254257	84
@@ -1599,12 +1600,10 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	obranuevaencordoba:insur-avora/p3-1c	48
 1	obranuevaencordoba:insur-avora/p4-1f	99
 1	idealista:109936524	148
-1	idealista:111168185	149
 1	obranuevaencordoba:insur-avora/p4-2f	98
 1	fotocasa:184181580	151
 1	obranuevaencordoba:insur-avora/p3-2d	68
 1	fotocasa:189022301	113
-1	fotocasa:191301818	171
 1	fotocasa:190117467	172
 1	fotocasa:191417888	173
 1	fotocasa:189946387	174
@@ -1635,7 +1634,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:186338428	190
 1	fotocasa:188994433	191
 1	fotocasa:190978612	192
-1	fotocasa:191327013	193
 1	fotocasa:191190482	194
 1	fotocasa:186944685	195
 1	fotocasa:183542717	196
@@ -1649,7 +1647,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:188867585	204
 1	fotocasa:191026376	205
 1	fotocasa:190707780	206
-1	fotocasa:190199320	207
 1	fotocasa:185674076	208
 1	fotocasa:189336839	209
 1	fotocasa:188886029	210
@@ -1658,7 +1655,6 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:191504293	215
 1	fotocasa:190936455	216
 1	fotocasa:187857576	217
-1	fotocasa:189162523	218
 1	fotocasa:191302348	219
 1	fotocasa:190095424	220
 1	fotocasa:188190770	221
@@ -1673,6 +1669,11 @@ COPY public.vivienda_anuncio (usuario_id, anuncio_clave, vivienda_id) FROM stdin
 1	fotocasa:191532826	198
 1	fotocasa:191228752	219
 1	fotocasa:191308534	219
+1	fotocasa:190199320	190
+1	idealista:111168185	201
+1	fotocasa:189162523	191
+1	fotocasa:191327013	178
+1	fotocasa:191301818	187
 \.
 
 
@@ -1708,7 +1709,7 @@ SELECT pg_catalog.setval('public.duplicado_id_seq', 754, true);
 -- Name: escaneo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.escaneo_id_seq', 29, true);
+SELECT pg_catalog.setval('public.escaneo_id_seq', 30, true);
 
 
 --
