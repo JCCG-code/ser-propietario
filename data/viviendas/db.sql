@@ -1214,6 +1214,7 @@ COPY public.escaneo (id, tanda, usuario_id, tipo, fuente, estado, inicio, fin, l
 32	c901426b-0745-4c43-99c8-b812290f85a0	1	escaneo	fotocasa	interrumpido	2026-12-03 18:01:37.252983+01	2026-12-03 18:06:40.26+01	2026-12-03 18:04:38.336+01	{"nota": "1200 anuncios leídos", "hecho": 40, "total": 51}	\N	\N	\N	\N	{}	\N	t	2026-12-03 18:06:40.264+01
 27	80d5a266-a9cf-42c4-8555-f3ff9d70cce8	1	escaneo	idealista	ok	2026-12-03 17:16:59.758855+01	2026-12-03 17:17:43.552+01	2026-12-03 17:17:43.532+01	{"nota": "256 anuncios leídos", "hecho": 9, "total": 9}	256	9	256	t	{}	{"leidos": 256, "nuevas": 0, "descartadas": 3, "ya_guardadas": 25, "fuera_de_filtros": 228}	f	\N
 31	c901426b-0745-4c43-99c8-b812290f85a0	1	escaneo	idealista	ok	2026-12-03 18:00:54.649008+01	2026-12-03 18:01:37.21+01	2026-12-03 18:01:37.193+01	{"nota": "256 anuncios leídos", "hecho": 9, "total": 9}	256	9	256	t	{}	{"leidos": 256, "nuevas": 0, "descartadas": 3, "ya_guardadas": 25, "fuera_de_filtros": 228}	t	2026-12-03 18:01:37.215+01
+39	d6e06efd-6114-420a-861d-f368a3e94e97	1	escaneo	idealista	detenido	2026-12-04 10:53:35.212406+01	2026-12-04 10:53:48.52+01	2026-12-04 10:53:46.799+01	{"nota": "60 anuncios leídos", "hecho": 2, "total": 9}	\N	\N	\N	\N	{}	\N	t	2026-12-04 10:53:48.525+01
 \.
 
 
@@ -1719,7 +1720,7 @@ SELECT pg_catalog.setval('public.duplicado_id_seq', 754, true);
 -- Name: escaneo_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.escaneo_id_seq', 38, true);
+SELECT pg_catalog.setval('public.escaneo_id_seq', 39, true);
 
 
 --
