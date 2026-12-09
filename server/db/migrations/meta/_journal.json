@@ -78,6 +78,27 @@
       "when": 1796390020056,
       "tag": "0010_outgoing_steel_serpent",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796827845325,
+      "tag": "0011_overconfident_maggott",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796828402160,
+      "tag": "0012_fancy_ezekiel_stane",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796835986830,
+      "tag": "0013_military_cammi",
+      "breakpoints": true
     }
   ]
 }

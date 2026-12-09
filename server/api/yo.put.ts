@@ -6,6 +6,7 @@ interface Cuerpo {
   webs?: string[]
   filtros?: Record<string, unknown>
   pesos?: Pesos | null
+  nacimiento?: string | null // perfil privado (AAAA-MM-DD)
 }
 
 function entero(v: unknown, nombre: string, min: number, max: number) {
@@ -47,6 +48,12 @@ export default defineEventHandler(async (event) => {
   }
   if (b.filtros) cambios.filtros = validaFiltros({ ...u.filtros, ...b.filtros })
   if (b.pesos !== undefined) cambios.pesos = b.pesos as Record<string, unknown> | null
-  await actualizaUsuario(u.id, cambios)
+  if (b.nacimiento !== undefined) {
+    const n = b.nacimiento
+    const valida = n === null || (typeof n === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(n) && !Number.isNaN(Date.parse(n)) && edad(n) >= 18 && edad(n) <= 100)
+    if (!valida) throw createError({ statusCode: 400, statusMessage: 'Fecha de nacimiento no válida (entre 18 y 100 años)' })
+    await guardaPerfil(u.id, { nacimiento: n })
+  }
+  if (Object.keys(cambios).length) await actualizaUsuario(u.id, cambios)
   return { ok: true }
 })

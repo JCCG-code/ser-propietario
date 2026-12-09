@@ -7,7 +7,7 @@ const enlace = computed(() => `/viviendas/${props.v.id}`)
 const lugar = computed(() => p.value.barrio ?? p.value.zona_portal ?? 'Zona sin identificar')
 // Enlace a Google Maps con el nombre del barrio (o la zona del portal si no hay barrio)
 const zonaMaps = computed(() => p.value.barrio ?? p.value.zona_portal)
-const todosExtras = computed(() => p.value.marcas.filter(m => MARCA[m]))
+const todosExtras = computed(() => extrasDe(p.value, props.v))
 const extras = computed(() => todosExtras.value.slice(0, 4))
 const tipo = computed(() => p.value.obra_nueva ? 'Obra nueva' : p.value.tipo ?? (p.value.categoria === 'casa' ? 'Casa' : 'Piso'))
 const planta = computed(() => {

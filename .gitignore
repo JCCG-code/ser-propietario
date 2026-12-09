@@ -26,3 +26,6 @@ logs
 
 # Blender (copias de seguridad automáticas)
 *.blend1
+
+# Datos personales (tablas privadas de la base de datos): nunca a Git
+data/privado/

@@ -13,19 +13,23 @@ const f = reactive({
   presupuesto: { ideal: 0, objetivo: 0, maximo: 0 },
   reforma_tope_m2: 0,
   webs: [] as string[],
-  filtros: {} as FiltrosEscaneo
+  filtros: {} as FiltrosEscaneo,
+  nacimiento: '' // AAAA-MM-DD; vacío = sin indicar
 })
 watch(yo, (y) => {
   if (!y) return
-  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros } })
+  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros }, nacimiento: y.nacimiento ?? '' })
 }, { immediate: true })
-const cambiado = computed(() => !!yo.value && JSON.stringify({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros })
-  !== JSON.stringify({ nombre: yo.value.nombre, presupuesto: yo.value.presupuesto, reforma_tope_m2: yo.value.reforma_tope_m2, webs: yo.value.webs, filtros: yo.value.filtros }))
+
+const cambiado = computed(() => !!yo.value && JSON.stringify({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros, nacimiento: f.nacimiento || null })
+  !== JSON.stringify({ nombre: yo.value.nombre, presupuesto: yo.value.presupuesto, reforma_tope_m2: yo.value.reforma_tope_m2, webs: yo.value.webs, filtros: yo.value.filtros, nacimiento: yo.value.nacimiento }))
+// Edad con la fecha que hay en el formulario (para explicar qué impuesto le toca)
+const anos = computed(() => (/^\d{4}-\d{2}-\d{2}$/.test(f.nacimiento) ? edad(f.nacimiento) : null))
 const guardando = ref(false)
 async function guardar() {
   guardando.value = true
   try {
-    await guarda({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros })
+    await guarda({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros, nacimiento: f.nacimiento || null })
     await refreshNuxtData('viviendas')
     toast.add({ title: 'Ajustes guardados', icon: 'i-lucide-check' })
   } catch (e) {
@@ -61,6 +65,41 @@ onMounted(() => setTimeout(detecta, 400))
       v-if="yo"
       class="mt-6 flex flex-col gap-6"
     >
+      <UCard>
+        <template #header>
+          <h2 class="font-semibold">
+            Sobre ti
+          </h2>
+          <p class="text-sm text-muted">
+            Datos personales que cambian las cuentas. Son privados: no van al volcado que se sube a Git.
+          </p>
+        </template>
+        <UFormField
+          label="Fecha de nacimiento"
+          :description="`Decide el impuesto de compra: con menos de ${EDAD_JOVEN} años, en una vivienda de hasta 150.000 € el ITP baja del 6 % al 3,5 % (y el AJD de obra nueva, del 1 % al 0,3 %). Por encima de 150.000 €, el 7 % es para todos.`"
+        >
+          <UInput
+            v-model="f.nacimiento"
+            type="date"
+            class="w-48"
+          />
+        </UFormField>
+        <p
+          v-if="anos != null"
+          class="mt-2 text-sm"
+        >
+          Tienes {{ anos }} años:
+          <span v-if="anos < EDAD_JOVEN">te corresponde el tipo reducido de jóvenes.</span>
+          <span v-else>te corresponde el tipo general (6 % hasta 150.000 €).</span>
+        </p>
+        <p
+          v-else
+          class="mt-2 text-sm text-muted"
+        >
+          Sin fecha, se calcula con el tipo general (6 % hasta 150.000 €).
+        </p>
+      </UCard>
+
       <UCard>
         <template #header>
           <h2 class="font-semibold">

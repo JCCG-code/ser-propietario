@@ -16,6 +16,17 @@ export const MARCA: Record<string, { label: string, icon: string }> = {
   'cooperativa': { label: 'Cooperativa', icon: 'i-lucide-users' }
 }
 
+// Extras del anuncio que se enseñan (con icono), con la cochera que haya marcado el usuario a mano si la marcó
+// (con precio aparte, la tiene)
+export function extrasDe(p: Pick<AnuncioApp, 'marcas'>, m: Manual) {
+  const garaje = m.garajePrecio ? true : m.garaje ?? null
+  const xs = p.marcas.filter(x => MARCA[x] && (garaje == null || x !== '+garaje'))
+  return garaje ? ['+garaje', ...xs] : xs
+}
+
+// Cochera según el anuncio (lo que la ficha enseña cuando el usuario no la ha marcado)
+export const GARAJE_ANUNCIO: Record<string, string> = { incluido: 'Incluida', mencionado: 'Se menciona', opcional: 'Opcional, aparte' }
+
 export const COLOR_VEREDICTO = { verde: 'success', amarillo: 'warning', rojo: 'error', condicionado: 'info' } as const
 export const TEXTO_VEREDICTO = { verde: 'Bien construida', amarillo: 'Reformable', rojo: 'A evitar', condicionado: 'Depende de una inspección' } as const
 

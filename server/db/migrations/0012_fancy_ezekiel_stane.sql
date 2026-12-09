@@ -1,0 +1,1 @@
+ALTER TABLE "vivienda" ADD COLUMN "garaje_precio" integer;

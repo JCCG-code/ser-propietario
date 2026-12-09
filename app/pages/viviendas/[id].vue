@@ -24,6 +24,22 @@ const itemsExterior = computed(() => {
     { label: 'No tiene', value: 'no' }
   ]
 })
+// Cochera: la que diga el anuncio o la que marque el usuario (p. ej. la opcional que piensa comprar, o una que no se menciona)
+const itemsGaraje = computed(() => {
+  const g = p.value?.garaje
+  return [
+    { label: g && GARAJE_ANUNCIO[g] ? `${GARAJE_ANUNCIO[g]} (según el anuncio)` : 'No (el anuncio no lo dice)', value: 'auto' },
+    { label: 'Sí tiene', value: 'si' },
+    { label: 'No tiene', value: 'no' }
+  ]
+})
+const extras = computed(() => (p.value && v.value ? extrasDe(p.value, v.value) : []))
+// Precio de la cochera que se paga aparte: se suma al coste con sus impuestos. Vacío = incluida en el precio del anuncio.
+const EURO = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const
+function ponPrecioCochera(x: number | null | undefined) {
+  const n = x != null && Number.isFinite(x) && x > 0 ? Math.round(x) : null
+  if (v.value && n !== v.value.garajePrecio) void marcar(v.value.id, { garajePrecio: n })
+}
 // Con muchos anuncios (la misma casa en 17 agencias), se ven los primeros y el resto con «Ver los n»
 const MAX_ANUNCIOS = 4
 const todosAnuncios = ref(false)
@@ -397,7 +413,34 @@ const hermanos = computed(() => {
               </dt><dd>{{ p.planta ?? '—' }}{{ p.ascensor === 1 ? ' · ascensor' : p.ascensor === 0 ? ' · sin ascensor' : '' }}</dd>
               <dt class="text-muted">
                 Cochera
-              </dt><dd>{{ p.garaje === 'incluido' ? 'Incluida' : p.garaje === 'mencionado' ? 'Se menciona' : p.garaje === 'opcional' ? 'Opcional' : 'No' }}</dd>
+              </dt><dd>
+                <USelect
+                  :model-value="v.garaje == null ? 'auto' : v.garaje ? 'si' : 'no'"
+                  :items="itemsGaraje"
+                  size="xs"
+                  class="w-44"
+                  aria-label="Cochera"
+                  @update:model-value="x => marcar(v!.id, { garaje: x === 'auto' ? null : x === 'si' })"
+                />
+              </dd>
+              <dt class="text-muted">
+                Precio de la cochera
+              </dt><dd>
+                <UInputNumber
+                  :model-value="v.garajePrecio ?? undefined"
+                  :min="0"
+                  :step="500"
+                  :increment="false"
+                  :decrement="false"
+                  locale="es-ES"
+                  :format-options="EURO"
+                  placeholder="Incluida en el precio"
+                  size="xs"
+                  class="w-44"
+                  aria-label="Precio de la cochera si se paga aparte"
+                  @update:model-value="ponPrecioCochera"
+                />
+              </dd>
               <dt class="text-muted">
                 Terraza o patio
               </dt><dd>
@@ -412,11 +455,11 @@ const hermanos = computed(() => {
               </dd>
             </dl>
             <div
-              v-if="p.marcas.some(m => MARCA[m])"
+              v-if="extras.length"
               class="mt-3 flex flex-wrap gap-1"
             >
               <UBadge
-                v-for="m in p.marcas.filter(x => MARCA[x])"
+                v-for="m in extras"
                 :key="m"
                 :icon="MARCA[m]!.icon"
                 :label="MARCA[m]!.label"
@@ -511,6 +554,11 @@ const hermanos = computed(() => {
               <dt>Compra + {{ p.coste.impuestos }} + gastos (≈2.000 €)</dt><dd class="text-right">
                 {{ p.coste.compra ? euros(p.coste.compra) : '—' }}
               </dd>
+              <template v-if="p.coste.cochera">
+                <dt>Cochera aparte ({{ euros(v.garajePrecio ?? 0) }}) + {{ p.coste.impuestos }}</dt><dd class="text-right">
+                  {{ euros(p.coste.cochera) }}
+                </dd>
+              </template>
               <dt>Reforma estimada ({{ ESTADO[p.estado].toLowerCase() }}) <span class="text-muted">[estimación]</span></dt><dd class="text-right">
                 {{ p.coste.reforma_estimada != null ? euros(p.coste.reforma_estimada) : '—' }}
               </dd>

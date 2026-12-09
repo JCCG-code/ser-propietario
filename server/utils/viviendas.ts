@@ -16,6 +16,7 @@ export function aApp(r: FilaAnuncio, historial: { fecha: string, precio: number 
     tipo: tipoLegible(r.tipo),
     categoria: r.categoria as AnuncioApp['categoria'],
     obra_nueva: r.obraNueva,
+    precio_mas_iva: r.precioMasIva,
     regimen: r.regimen,
     zona_portal: r.zonaPortal,
     calle: r.calle,
@@ -121,6 +122,8 @@ export async function listaViviendas(usuarioId: number) {
       nota: v.nota,
       principal: v.principal,
       exterior: v.exterior,
+      garaje: v.garaje,
+      garajePrecio: v.garajePrecio,
       anuncios: grupos.get(v.id)!
     })),
     // Sugerencias pendientes y las parejas que se juntaron solas por fotos iguales
@@ -130,6 +133,15 @@ export async function listaViviendas(usuarioId: number) {
     cambios: recientes,
     ultimaTanda: tanda ? { id: tanda.tanda, inicio: new Date(tanda.inicio).toISOString() } : null
   }
+}
+
+// Lo que el usuario marcó a mano (exterior, cochera) en la vivienda de cada anuncio, por clave
+export async function manualesDe(usuarioId: number) {
+  const filas = await useDb().select({ clave: tablas.viviendaAnuncio.anuncioClave, exterior: tablas.vivienda.exterior, garaje: tablas.vivienda.garaje, garajePrecio: tablas.vivienda.garajePrecio })
+    .from(tablas.viviendaAnuncio)
+    .innerJoin(tablas.vivienda, eq(tablas.vivienda.id, tablas.viviendaAnuncio.viviendaId))
+    .where(eq(tablas.viviendaAnuncio.usuarioId, usuarioId))
+  return new Map<string, Manual>(filas.map(f => [f.clave, { exterior: f.exterior, garaje: f.garaje, garajePrecio: f.garajePrecio }]))
 }
 
 // Une las viviendas de dos anuncios (duplicado confirmado o fotos iguales). Conserva la marca y junta las notas.
@@ -158,9 +170,13 @@ export async function juntaIds(usuarioId: number, ids: number[]) {
     // favorita o visitada gana a descartada: si alguna te interesaba, mejor no perderla
     const marca = ['visitada', 'favorita', 'descartada'].find(m => marcas.includes(m)) ?? null
     const nota = vs.map(v => v.nota).filter(Boolean).join('\n\n') || null
-    // Exterior mirado a mano: si en alguna dijiste que sí, sí; si solo dijiste que no, no
-    const exterior = vs.some(v => v.exterior === true) ? true : vs.some(v => v.exterior === false) ? false : null
-    await tx.update(tablas.vivienda).set({ marca, nota, exterior }).where(eq(tablas.vivienda.id, destino))
+    // Exterior y cochera marcados a mano: si en alguna dijiste que sí, sí; si solo dijiste que no, no
+    const aMano = (xs: (boolean | null)[]) => xs.includes(true) ? true : xs.includes(false) ? false : null
+    const exterior = aMano(vs.map(v => v.exterior))
+    const garaje = aMano(vs.map(v => v.garaje))
+    // Precio de la cochera aparte: el de la vivienda que queda y, si no tenía, el de otra
+    const garajePrecio = [...vs].sort((x, y) => Number(y.id === destino) - Number(x.id === destino)).find(v => v.garajePrecio)?.garajePrecio ?? null
+    await tx.update(tablas.vivienda).set({ marca, nota, exterior, garaje, garajePrecio }).where(eq(tablas.vivienda.id, destino))
     await tx.update(tablas.viviendaAnuncio).set({ viviendaId: destino })
       .where(and(eq(tablas.viviendaAnuncio.usuarioId, usuarioId), inArray(tablas.viviendaAnuncio.viviendaId, resto)))
     // Sugerencias pendientes entre anuncios que ya están en la misma vivienda: resueltas
@@ -192,14 +208,14 @@ export async function separaAnuncio(usuarioId: number, clave: string) {
 }
 
 // Deshacer: devuelve las viviendas a un estado anterior (qué anuncios tenía cada una, su marca, nota y principal)
-export interface EstadoVivienda { id: number, claves: string[], marca: string | null, nota: string | null, principal: string | null, exterior?: boolean | null }
+export interface EstadoVivienda { id: number, claves: string[], marca: string | null, nota: string | null, principal: string | null, exterior?: boolean | null, garaje?: boolean | null, garajePrecio?: number | null }
 export async function restauraViviendas(usuarioId: number, estados: EstadoVivienda[]) {
   const db = useDb()
   await db.transaction(async (tx) => {
     for (const v of estados) {
       const [x] = await tx.select().from(tablas.vivienda).where(and(eq(tablas.vivienda.id, v.id), eq(tablas.vivienda.usuarioId, usuarioId)))
       if (!x) throw createError({ statusCode: 404, statusMessage: 'Vivienda no encontrada' })
-      await tx.update(tablas.vivienda).set({ marca: v.marca, nota: v.nota, principal: v.principal, exterior: v.exterior ?? null }).where(eq(tablas.vivienda.id, v.id))
+      await tx.update(tablas.vivienda).set({ marca: v.marca, nota: v.nota, principal: v.principal, exterior: v.exterior ?? null, garaje: v.garaje ?? null, garajePrecio: v.garajePrecio ?? null }).where(eq(tablas.vivienda.id, v.id))
       if (v.claves.length) {
         await tx.update(tablas.viviendaAnuncio).set({ viviendaId: v.id })
           .where(and(eq(tablas.viviendaAnuncio.usuarioId, usuarioId), inArray(tablas.viviendaAnuncio.anuncioClave, v.claves)))

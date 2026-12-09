@@ -2,7 +2,7 @@
 title: Obra nueva — memoria de calidades, visita de obra y entrega
 description: Versión simple para evaluar si una obra nueva se construye con buenos materiales.
 orden: 7
-actualizado: 2026-12-02
+actualizado: 2026-12-09
 ---
 
 # Obra nueva (versión simple)
@@ -60,7 +60,7 @@ Todo defecto → **por escrito en el acta de entrega** (lista de repasos), con f
 
 | Concepto | Segunda mano | Obra nueva (primera entrega del promotor) | Fuente |
 |---|---|---|---|
-| Impuesto principal | ITP 7 % (3,5 % menor de 35 años, vivienda habitual ≤ 150.000 €) | **IVA 10 %** (4 % en VPO de régimen especial/promoción pública) | [F] administracion.gob.es, "Impuestos" compraventa de inmuebles (act. 20‑03‑2026) |
+| Impuesto principal | ITP 7 % (vivienda habitual ≤ 150.000 €: 6 %, o 3,5 % si el comprador tiene menos de 35 años; ver `brain/finanzas/02-impuestos-compra.md`) | **IVA 10 %** (4 % en VPO de régimen especial/promoción pública) | [F] administracion.gob.es, "Impuestos" compraventa de inmuebles (act. 20‑03‑2026) |
 | AJD (escritura) | — | **1,2 %**; **0,3 %** si menor de 35, vivienda habitual y valor ≤ 150.000 € (art. 50 Ley 5/2021 Tributos Cedidos Andalucía) | [F] interforoabogados.com guía 2026; [F] iberley art. 50 |
 | Plaza de garaje comprada aparte | ITP | IVA 21 % si no va como anejo de la vivienda (hasta 2 plazas en la misma transmisión van al 10 %) | [F] N26 / [E] regla general LIVA |
 

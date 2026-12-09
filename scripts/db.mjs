@@ -2,8 +2,9 @@
 //   up       comprueba Docker Engine, arranca el contenedor, espera a que acepte conexiones, aplica migraciones y crea el usuario inicial
 //   stop     para el contenedor (los datos se quedan en el volumen)
 //   migrate  aplica las migraciones de server/db/migrations
-//   dump     vuelca la base de datos a data/viviendas/db.sql (texto, va a git)
-//   restore  carga data/viviendas/db.sql en una base de datos vacía
+//   dump     vuelca la base de datos a data/viviendas/db.sql (texto, va a git) sin los datos de las tablas privadas,
+//            que van a data/privado/privado.sql (fuera de git)
+//   restore  carga data/viviendas/db.sql en una base de datos vacía (y la copia privada, si existe)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import postgres from 'postgres'
@@ -12,6 +13,9 @@ import { migrate } from 'drizzle-orm/postgres-js/migrator'
 
 const URL = process.env.DATABASE_URL ?? 'postgres://ser:ser@127.0.0.1:5433/ser_propietario'
 const DUMP = 'data/viviendas/db.sql'
+// Tablas con datos personales (ver server/db/schema.ts): su contenido NO va al volcado de Git, sino a una copia privada
+const TABLAS_PRIVADAS = ['perfil']
+const DUMP_PRIVADO = 'data/privado/privado.sql'
 
 function falla(msg) {
   console.error(`\n✖ ${msg}\n`)
@@ -64,15 +68,23 @@ if (orden === 'up') {
   console.log('✔ Migraciones aplicadas')
 } else if (orden === 'dump') {
   compruebaDocker()
-  const out = execFileSync('docker', ['compose', 'exec', '-T', 'db', 'pg_dump', '-U', 'ser', '--no-owner', '--no-privileges', 'ser_propietario'], { encoding: 'utf-8', maxBuffer: 512 * 1024 * 1024 })
+  const pgDump = args => execFileSync('docker', ['compose', 'exec', '-T', 'db', 'pg_dump', '-U', 'ser', '--no-owner', '--no-privileges', ...args, 'ser_propietario'], { encoding: 'utf-8', maxBuffer: 512 * 1024 * 1024 })
+  const limpia = out => out.replace(/^\\restrict .*$|^\\unrestrict .*$/gm, '')
+  // Las tablas privadas van con su estructura pero sin datos: el volcado se sube a Git
+  const out = pgDump(TABLAS_PRIVADAS.map(t => `--exclude-table-data=${t}`))
   mkdirSync('data/viviendas', { recursive: true })
-  writeFileSync(DUMP, out.replace(/^\\restrict .*$|^\\unrestrict .*$/gm, ''), 'utf-8')
-  console.log(`✔ Volcado en ${DUMP}`)
+  writeFileSync(DUMP, limpia(out), 'utf-8')
+  console.log(`✔ Volcado en ${DUMP} (sin los datos de: ${TABLAS_PRIVADAS.join(', ')})`)
+  // Sus datos, en una copia privada fuera de Git
+  mkdirSync('data/privado', { recursive: true })
+  writeFileSync(DUMP_PRIVADO, limpia(pgDump(['--data-only', ...TABLAS_PRIVADAS.map(t => `--table=${t}`)])), 'utf-8')
+  console.log(`✔ Copia privada en ${DUMP_PRIVADO} (fuera de Git)`)
 } else if (orden === 'restore') {
   compruebaDocker()
   if (!existsSync(DUMP)) falla(`No existe ${DUMP}`)
-  const r = docker(['compose', 'exec', '-T', 'db', 'psql', '-U', 'ser', '-d', 'ser_propietario', '-v', 'ON_ERROR_STOP=1'], { input: readFileSync(DUMP, 'utf-8'), stdio: ['pipe', 'inherit', 'inherit'] })
-  if (r.status !== 0) falla('No se pudo restaurar (¿la base de datos no estaba vacía?)')
+  const psql = sqlTexto => docker(['compose', 'exec', '-T', 'db', 'psql', '-U', 'ser', '-d', 'ser_propietario', '-v', 'ON_ERROR_STOP=1'], { input: sqlTexto, stdio: ['pipe', 'inherit', 'inherit'] })
+  if (psql(readFileSync(DUMP, 'utf-8')).status !== 0) falla('No se pudo restaurar (¿la base de datos no estaba vacía?)')
+  if (existsSync(DUMP_PRIVADO) && psql(readFileSync(DUMP_PRIVADO, 'utf-8')).status !== 0) falla(`No se pudo cargar la copia privada ${DUMP_PRIVADO}`)
 } else {
   falla('Uso: node scripts/db.mjs <up|stop|migrate|dump|restore>')
 }

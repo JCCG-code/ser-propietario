@@ -45,8 +45,15 @@ export function pesosDeSerie(): Pesos {
   }
 }
 
-export function ajustesDe(u: FilaUsuario): Ajustes {
+// Ajustes de un usuario con su perfil privado (fecha de nacimiento)
+export async function ajustesDeUsuario(u: FilaUsuario): Promise<Ajustes> {
+  const [p] = await useDb().select().from(tablas.perfil).where(eq(tablas.perfil.usuarioId, u.id))
+  return ajustesDe(u, p?.nacimiento ?? null)
+}
+
+export function ajustesDe(u: FilaUsuario, nacimiento: string | null = null): Ajustes {
   return {
+    nacimiento,
     nombre: u.nombre,
     presupuesto: { ideal: u.presupuestoIdeal, objetivo: u.presupuestoObjetivo, maximo: u.presupuestoMaximo },
     reforma_tope_m2: u.reformaTopeM2,
@@ -58,6 +65,11 @@ export function ajustesDe(u: FilaUsuario): Ajustes {
 
 export function motorDe(aj: Ajustes): Motor {
   return creaMotor(ranking as unknown as Barrio[], aj.pesos ?? pesosDeSerie(), aj.presupuesto, aj.filtros)
+}
+
+export async function guardaPerfil(usuarioId: number, cambios: { nacimiento?: string | null }) {
+  await useDb().insert(tablas.perfil).values({ usuarioId, ...cambios })
+    .onConflictDoUpdate({ target: tablas.perfil.usuarioId, set: cambios })
 }
 
 export async function actualizaUsuario(id: number, cambios: Partial<typeof tablas.usuario.$inferInsert>) {

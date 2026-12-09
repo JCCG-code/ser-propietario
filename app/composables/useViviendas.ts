@@ -32,6 +32,9 @@ export interface ViviendaValorada {
   principalElegido: boolean // el usuario eligió qué anuncio da la cara
   exterior: boolean | null // terraza/azotea/patio/jardín marcado a mano (null = no lo ha mirado)
   exteriorEstado: Exterior // sí / no / por revisar (casa cuyo anuncio no lo menciona)
+  garaje: boolean | null // cochera marcada a mano (null = la que diga el anuncio)
+  garajePrecio: number | null // precio de la cochera si se paga aparte (ya sumado al coste); null = incluida en el precio
+  conGaraje: boolean // tiene cochera: con precio aparte, lo marcado a mano o, si no, lo que dice el anuncio principal
   analisis: Analisis | null
 }
 
@@ -58,7 +61,7 @@ export function useViviendas() {
     const cambios = new Map<string, CambioApp[]>()
     for (const c of data.value.cambios) cambios.set(c.clave, [...(cambios.get(c.clave) ?? []), c])
     return data.value.viviendas.map((v) => {
-      const anuncios = v.anuncios.map(a => valora(a, aj, motor, v.exterior))
+      const anuncios = v.anuncios.map(a => valora(a, aj, motor, v))
       const activos = anuncios.filter(a => a.estado_anuncio === 'activo')
       const orden = (xs: Valorada[]) => [...xs].sort((a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity))
       const elegido = v.principal ? anuncios.find(a => a.clave === v.principal) : undefined
@@ -78,6 +81,9 @@ export function useViviendas() {
         exterior: v.exterior,
         // Si algún anuncio de la vivienda lo menciona, vale para todos
         exteriorEstado: anuncios.some(a => exteriorDe(a, v.exterior) === 'si') ? 'si' as const : exteriorDe(principal, v.exterior),
+        garaje: v.garaje,
+        garajePrecio: v.garajePrecio,
+        conGaraje: tieneGaraje(principal, v),
         analisis: anuncios.map(a => data.value!.analisis[a.clave]).find(Boolean) ?? null
       }
     })
@@ -95,14 +101,14 @@ export function useViviendas() {
   // Estado de unas viviendas (sus anuncios, marca, nota y principal) para poder deshacer
   function estadoDe(ids: number[]) {
     return (data.value?.viviendas ?? []).filter(v => ids.includes(v.id))
-      .map(v => ({ id: v.id, claves: v.anuncios.map(a => a.clave), marca: v.marca, nota: v.nota, principal: v.principal, exterior: v.exterior }))
+      .map(v => ({ id: v.id, claves: v.anuncios.map(a => a.clave), marca: v.marca, nota: v.nota, principal: v.principal, exterior: v.exterior, garaje: v.garaje, garajePrecio: v.garajePrecio }))
   }
   const idDe = (clave: string) => porClave.value.get(clave)?.id
   const restaura = (antes: ReturnType<typeof estadoDe>) => post('/api/viviendas/restaurar', { viviendas: antes })
 
-  async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null, exterior?: boolean | null }) {
+  async function marcar(id: number, cambio: { marca?: Marca | null, nota?: string | null, exterior?: boolean | null, garaje?: boolean | null, garajePrecio?: number | null }) {
     const v = data.value?.viviendas.find(x => x.id === id)
-    const antes = v ? { marca: v.marca, nota: v.nota, exterior: v.exterior } : null
+    const antes = v ? { marca: v.marca, nota: v.nota, exterior: v.exterior, garaje: v.garaje, garajePrecio: v.garajePrecio } : null
     // Al momento: data es superficial (Nuxt 4), hay que sustituirla entera para que se repinte; el servidor confirma
     if (data.value) data.value = { ...data.value, viviendas: data.value.viviendas.map(x => x.id === id ? { ...x, ...cambio } : x) }
     try {
@@ -124,6 +130,20 @@ export function useViviendas() {
         texto: cambio.exterior === true ? 'Marcada: con terraza o patio' : cambio.exterior === false ? 'Marcada: sin terraza ni patio' : 'Exterior por revisar',
         deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { exterior: antes.exterior } }),
         rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { exterior: cambio.exterior } })
+      })
+    }
+    if (cambio.garaje !== undefined && antes) {
+      hecho({
+        texto: cambio.garaje === true ? 'Marcada: con cochera' : cambio.garaje === false ? 'Marcada: sin cochera' : 'Cochera: la que diga el anuncio',
+        deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { garaje: antes.garaje } }),
+        rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { garaje: cambio.garaje } })
+      })
+    }
+    if (cambio.garajePrecio !== undefined && antes) {
+      hecho({
+        texto: cambio.garajePrecio ? `Cochera aparte: ${cambio.garajePrecio.toLocaleString('es-ES')} €` : 'Cochera incluida en el precio',
+        deshacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { garajePrecio: antes.garajePrecio } }),
+        rehacer: () => $fetch(`/api/viviendas/${id}`, { method: 'PATCH', body: { garajePrecio: cambio.garajePrecio } })
       })
     }
   }

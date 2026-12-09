@@ -22,3 +22,4 @@ Cómo se generan: `tools/barrios/README.md`. Cómo se interpretan: `brain/barrio
 
 Las viviendas escaneadas **no** viven en ficheros: están en PostgreSQL (Docker, ver `docker-compose.yml` y `server/db/schema.ts`).
 `viviendas/db.sql` es el volcado de la base de datos que se hace y se commitea tras cada escaneo (`pnpm db:dump`); para restaurarlo en una base de datos vacía: `pnpm db:restore`.
+Las tablas con datos personales (`perfil`; lista en `TABLAS_PRIVADAS` de `scripts/db.mjs`) van al volcado sin sus filas: estas se guardan en `privado/privado.sql`, **fuera de Git**, y `pnpm db:restore` las carga si existe.

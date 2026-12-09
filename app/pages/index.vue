@@ -75,7 +75,7 @@ const filtradas = computed(() => {
     if (habMin.value !== 'todas' && p.hab != null && p.hab < Number(habMin.value)) return false
     if (m2Min.value && p.m2 != null && p.m2 < m2Min.value) return false
     if (estadoLista.value !== 'todos' && !ESTADO_LISTA[estadoLista.value].es(p)) return false
-    if (soloGaraje.value && !tieneGaraje(p)) return false
+    if (soloGaraje.value && !v.conGaraje) return false
     if (p.nota < notaRango.value[0]! || p.nota > notaRango.value[1]!) return false
     if (conCambios.value && !v.cambios.length && !v.duplicados.length) return false
     if (q && !normal(v.anuncios.flatMap(a => [a.titulo, a.barrio, a.zona_portal, a.calle, ...a.barrios_posibles]).filter(Boolean).join(' ')).includes(q)) return false

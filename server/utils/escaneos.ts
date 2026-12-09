@@ -10,7 +10,8 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm'
-import { barrioPorCoordenadas, costeCompra, type FilaAnuncio, type ItemLeido } from './normaliza'
+import { costeCompra } from '../../shared/utils/coste'
+import { barrioPorCoordenadas, type FilaAnuncio, type ItemLeido } from './normaliza'
 
 type Escaneo = typeof tablas.escaneo.$inferSelect
 type Resumen = Record<string, number>
@@ -95,7 +96,7 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
   const nuevasClaves: string[] = []
   {
     const [u] = await db.select().from(tablas.usuario).where(eq(tablas.usuario.id, e.usuarioId))
-    const aj = ajustesDe(u!)
+    const aj = await ajustesDeUsuario(u!)
     const motor = motorDe(aj)
     const candidatas: { fila: FilaAnuncio, nota: number }[] = []
     for (const [clave, f] of filas) {
@@ -136,12 +137,14 @@ export async function procesaListado(e: Escaneo, items: ItemLeido[], meta: MetaL
   // otro en el listado; la ficha sí) y no las que ya están fuera de los filtros del usuario (descartadas: no hace falta
   // seguirlas). Si el listado no se leyó entero, solo esas que falta completar.
   const [u] = await db.select().from(tablas.usuario).where(eq(tablas.usuario.id, e.usuarioId))
-  const aj = ajustesDe(u!)
+  const aj = await ajustesDeUsuario(u!)
   const motor = motorDe(aj)
   const activas = await db.select().from(tablas.anuncio).where(and(eq(tablas.anuncio.fuente, e.fuente), eq(tablas.anuncio.estado, 'activo')))
+  // Con lo que el usuario marcó a mano: si dijo que tiene cochera o patio, se sigue aunque el anuncio no lo diga
+  const manuales = await manualesDe(e.usuarioId)
   const objetivos = activas
     .filter(a => !negra.includes(a.clave) && (incompleta(a) || (meta.completo && !filas.has(a.clave))))
-    .filter(a => incompleta(a) || !valora(aApp(a, []), aj, motor).motivos.some(m => m.startsWith('Fuera de tus filtros')))
+    .filter(a => incompleta(a) || !valora(aApp(a, []), aj, motor, manuales.get(a.clave)).motivos.some(m => m.startsWith('Fuera de tus filtros')))
     .map(a => ({ clave: a.clave, id: a.idPortal, url: a.url, precio: a.precio }))
   return { ...r, huellas: await sinHuellas(e.fuente), objetivos }
 }

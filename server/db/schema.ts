@@ -3,8 +3,10 @@
 //
 // Comunes a todos los usuarios: anuncio, cambio, escaneo.
 // De cada usuario: usuario (ajustes), vivienda + vivienda_anuncio (agrupación y marcas), duplicado, analisis.
+// PRIVADAS (datos personales): perfil. `pnpm db:dump` guarda su estructura pero no sus datos (van a data/privado/,
+// fuera de Git): ver TABLAS_PRIVADAS en scripts/db.mjs.
 import { sql } from 'drizzle-orm'
-import { boolean, doublePrecision, index, integer, jsonb, pgTable, primaryKey, real, serial, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
+import { boolean, date, doublePrecision, index, integer, jsonb, pgTable, primaryKey, real, serial, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
 
 import type { FiltrosEscaneo } from '../../shared/utils/valora'
 
@@ -24,6 +26,13 @@ export const usuario = pgTable('usuario', {
   filtros: jsonb('filtros').$type<FiltrosEscaneo>().notNull(),
   // Pesos del motor; null = los de data/processed/barrios/pesos.json
   pesos: jsonb('pesos').$type<Record<string, unknown>>()
+})
+
+// PRIVADA. Datos personales del usuario que cambian sus cálculos (no son preferencias): la edad decide el tipo reducido
+// del ITP/AJD (menores de 35) y, más adelante, los avales públicos.
+export const perfil = pgTable('perfil', {
+  usuarioId: integer('usuario_id').primaryKey().references(() => usuario.id, { onDelete: 'cascade' }),
+  nacimiento: date('nacimiento', { mode: 'string' }) // AAAA-MM-DD
 })
 
 export const anuncio = pgTable('anuncio', {
@@ -123,7 +132,9 @@ export const vivienda = pgTable('vivienda', {
   marca: text('marca'), // favorita | visitada | descartada
   nota: text('nota'),
   principal: text('principal'), // anuncio que da la cara (elegido por el usuario); null = el activo más barato
-  exterior: boolean('exterior') // terraza/azotea/patio/jardín según el usuario (mirando fotos); null = no lo ha mirado
+  exterior: boolean('exterior'), // terraza/azotea/patio/jardín según el usuario (mirando fotos); null = no lo ha mirado
+  garaje: boolean('garaje'), // cochera según el usuario; null = la que diga el anuncio
+  garajePrecio: integer('garaje_precio') // € de la cochera si se paga aparte (se suma al coste); null = incluida en el precio
 })
 
 // Anuncios que el usuario ha eliminado: no los ve, no se revisan ni se sugieren. Se sacan desde Ajustes.

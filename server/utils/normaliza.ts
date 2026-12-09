@@ -6,6 +6,7 @@ import ranking from '../../data/processed/barrios/ranking.json'
 import access from '../../data/processed/barrios/access.json'
 import zonasIdealista from '../../data/processed/barrios/zonas_idealista.json'
 import poligonos from '../../data/processed/barrios/poligonos.json'
+import { costeCompra } from '../../shared/utils/coste'
 
 export interface ItemLeido {
   id: string
@@ -41,19 +42,9 @@ export interface ItemLeido {
 }
 
 // --- Reglas de la app para Córdoba capital (no son ajustes del usuario) ---
-export const GASTOS = 2000 // notaría, registro, gestoría, tasación [E]
+// Impuestos y gastos de la compra: shared/utils/coste.ts (costeCompra), que usa también la app.
 // Reforma orientativa por estado (€/m² construido) [E] — brain/calidad/07-costes-reforma.md
 export const REFORMA_M2: Record<string, number> = { reformar: 650, actualizar: 250, buena: 80, reformado: 0, nueva: 0, desconocido: 150 }
-
-export function costeCompra(precio: number, obraNueva: boolean, masIva: boolean | null | undefined) {
-  if (obraNueva) {
-    const base = masIva || masIva == null ? precio : precio / 1.10
-    const ajd = base * 1.10 <= 150000 ? 0.003 : 0.012 // 0,3 % menor de 35 y ≤150k (art. 50 Tributos Cedidos Andalucía)
-    return { compra: Math.round(base * 1.10 + base * ajd + GASTOS), impuestos: 'IVA 10 % + AJD' }
-  }
-  const itp = precio <= 150000 ? 0.035 : 0.07
-  return { compra: Math.round(precio * (1 + itp) + GASTOS), impuestos: `ITP ${(itp * 100).toFixed(1).replace('.', ',')} %` }
-}
 
 const sinTildes = (s: string | null | undefined) => (s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
