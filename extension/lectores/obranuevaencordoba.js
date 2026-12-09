@@ -57,7 +57,8 @@ globalThis.__lectores.obranuevaencordoba = {
         if (k === 0 || c.length <= Math.max(ih, ip) || !/^\d+$/.test(c[ih])) continue
         const plano = [...trs[k].querySelectorAll('a[href]')].find(a => /plano/i.test(a.textContent) || /\.(pdf|jpe?g|png|webp)$/i.test(a.getAttribute('href')))
         unidades.push({
-          plano: plano?.getAttribute('href') || null,
+          // La web a veces pega la URL dos veces seguidas («https://…jpghttps://…jpg»): quedarse con la última.
+          plano: plano?.getAttribute('href')?.match(/https?:\/\/(?:(?!https?:\/\/).)+$/)?.[0] || plano?.getAttribute('href') || null,
           nombre: c[0],
           hab: Number(c[ih]),
           banos: ib != null && /^\d+$/.test(c[ib] ?? '') ? Number(c[ib]) : null,

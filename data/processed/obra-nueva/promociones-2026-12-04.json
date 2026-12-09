@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-12-04",
+  "fuentes": [
+    "https://www.idealista.com/venta-obranueva/cordoba-cordoba/",
+    "https://www.yaencontre.com/promocion/obra-nueva/cordoba",
+    "https://viviendasnuevas.com/cordoba/cordoba",
+    "https://grupoinsur.com/promocion-de-viviendas/pisos-obra-nueva-cordoba-insur-avora",
+    "https://www.neinorhomes.com/en/promociones/cordoba/"
+  ],
+  "sin_promociones": ["Metrovacesa (0 en Córdoba)", "Vía Célere (todas entregadas)", "Neinor: Almogávar, Azahar, Medina, Oasis, Palacio y Zahir (entregadas)"],
+  "excluidas_vpo": ["Edificio Conecta (VPO, cooperativa)"],
+  "promociones": [
+    {"nombre": "Residencial Alameda de Azahara", "promotora": "Grupo Magtel", "zona": "Parque Azahara", "desde": 186000, "iva_aparte": true, "dorm": "2–4", "estado": "Licencia concedida", "entrega": null, "aviso": null, "fuente": "idealista:112459708"},
+    {"nombre": "Insur Avora", "promotora": "Grupo Insur", "zona": "Parque Azahara", "desde": 197000, "iva_aparte": true, "dorm": "1–3", "estado": "En construcción (industrializada)", "entrega": null, "aviso": null, "fuente": "https://grupoinsur.com/promocion-de-viviendas/pisos-obra-nueva-cordoba-insur-avora"},
+    {"nombre": "Goya 12", "promotora": "BLUE Inmobiliaria", "zona": "Huerta de la Reina", "desde": 169900, "iva_aparte": false, "dorm": "1–2", "estado": null, "entrega": null, "aviso": "cooperativa", "fuente": "idealista:111610110"},
+    {"nombre": "Residencial Regina VI", "promotora": "Inmobiliaria Domus", "zona": "San Pedro", "desde": 149000, "iva_aparte": false, "dorm": "1–2", "estado": "6 viviendas; 2 dorm. ~207.000 €", "entrega": null, "aviso": "cooperativa", "fuente": "idealista:109175348"},
+    {"nombre": "Abejar 23", "promotora": "GADA Gestión", "zona": "San Lorenzo", "desde": 150000, "iva_aparte": false, "dorm": "1", "estado": "Llave en mano", "entrega": null, "aviso": "solo 1 dormitorio", "fuente": "idealista:112606386"},
+    {"nombre": "El Portalón del Brillante", "promotora": "Reymore", "zona": "Brillante", "desde": 170000, "iva_aparte": true, "dorm": "1–2", "estado": null, "entrega": null, "aviso": "apartamentos turísticos, no vivienda", "fuente": "idealista:107232868"},
+    {"nombre": "Altavera", "promotora": "Soldit Homes", "zona": "Noreña", "desde": 249800, "iva_aparte": false, "dorm": "2–4", "estado": null, "entrega": null, "aviso": null, "fuente": "idealista:109713656"},
+    {"nombre": "Residencial Alminara", "promotora": "Urbanable Homes", "zona": "Huerta Santa Isabel", "desde": 247750, "iva_aparte": false, "dorm": "2–4", "estado": "Obra iniciada", "entrega": null, "aviso": null, "fuente": "idealista:107185214"},
+    {"nombre": "Residencial Medina de Poniente", "promotora": null, "zona": "Noreña", "desde": 273200, "iva_aparte": false, "dorm": "3", "estado": "En construcción", "entrega": "diciembre 2027", "aviso": null, "fuente": "idealista:108890310"},
+    {"nombre": "Onsen Residencial", "promotora": "Efico Homes", "zona": "Valdeolleros", "desde": 280000, "iva_aparte": false, "dorm": "2–4", "estado": "Avanza hacia su finalización (138 viv.)", "entrega": null, "aviso": null, "fuente": "idealista:105304269"},
+    {"nombre": "Residencial El Mirador", "promotora": "Impact Homes", "zona": "Valdeolleros", "desde": 280000, "iva_aparte": false, "dorm": "3", "estado": null, "entrega": null, "aviso": null, "fuente": "idealista:99487803"},
+    {"nombre": "Cruz Conde Living", "promotora": "(comercializa Century 21)", "zona": "Vistalegre", "desde": 288417, "iva_aparte": false, "dorm": "2–4", "estado": "En construcción (100 viv.)", "entrega": "3.er trimestre 2026", "aviso": null, "fuente": "idealista:109750708"},
+    {"nombre": "Residencial Viana", "promotora": "Villacor21", "zona": "Casco (c/ Moriscos)", "desde": 293000, "iva_aparte": false, "dorm": "2–3", "estado": null, "entrega": null, "aviso": null, "fuente": "idealista:109128967"},
+    {"nombre": "Innova Living Homes", "promotora": "Neinor Homes", "zona": "Tablero / Nuevo Patriarca", "desde": 321000, "iva_aparte": false, "dorm": "2–4", "estado": null, "entrega": null, "aviso": null, "fuente": "https://www.neinorhomes.com/en/promociones/cordoba/"},
+    {"nombre": "Gran Capitán Homes", "promotora": "Neinor Homes", "zona": "El Vial", "desde": 328250, "iva_aparte": false, "dorm": "3", "estado": "Terminada (últimas unidades)", "entrega": "inmediata", "aviso": null, "fuente": "idealista:101761585"},
+    {"nombre": "Alvir Córdoba", "promotora": "Aelca", "zona": "Noreña (zona Hipercor)", "desde": 345000, "iva_aparte": false, "dorm": "3", "estado": "Últimos áticos", "entrega": null, "aviso": null, "fuente": "idealista:101739099"},
+    {"nombre": "Samira Homes", "promotora": "Neinor Homes", "zona": null, "desde": null, "iva_aparte": false, "dorm": null, "estado": "En venta, sin precio publicado", "entrega": null, "aviso": null, "fuente": "https://www.neinorhomes.com/en/promociones/cordoba/"},
+    {"nombre": "Villa Huerta de los Arcos", "promotora": "GADA Gestión", "zona": "Brillante", "desde": 990000, "iva_aparte": false, "dorm": "4 (chalets)", "estado": "Licencia concedida; inicio de obras 02/11/2026", "entrega": null, "aviso": null, "fuente": "idealista:111329679"},
+    {"nombre": "Terrazas de Santa Rosa", "promotora": "Grupo Insur", "zona": "Valdeolleros", "desde": 103476, "iva_aparte": false, "dorm": null, "estado": "Fase II terminada; resto de stock", "entrega": "terminada (2.º semestre 2025)", "aviso": null, "fuente": "idealista:101320708"}
+  ]
+}

@@ -9,6 +9,7 @@
 | `raw/catastro/edificios/` | Edificios del Catastro (GML INSPIRE) por barrio; `_tN` = trozos de una misma zona | Catastro, WFS INSPIRE BU | 2026-12-02 |
 | `raw/idealista/` | Precios de venta €/m² por distrito y subzona, noviembre 2026 (copiados del navegador, con URL por fila) | idealista | 2026-12-02 |
 | `processed/barrios/` | `access.json` (tiempos andando/coche), `amen_stats.json` (servicios, verde, ruido proxy), `catastro_stats.json` (épocas y tipología), `ranking.json`/`ranking.csv` (67 zonas, con subíndices 0–100), `pesos.json` (pesos v3 + penalizaciones, editables por la app), `riesgo_stats.json` (inundable y suelo rústico), `poligonos.json` (contorno de cada barrio, para situar anuncios; `tools/barrios/poligonos.py`) | Scripts de `tools/barrios/` | 2026-12-02 |
+| `processed/obra-nueva/` | Fotos fechadas de las promociones de obra nueva libre (no VPO) de Córdoba capital: `promociones-AAAA-MM-DD.json` (datos) y `.md` (tabla), con precio, estado, entrega y avisos | Skill `/obra-nueva` (navegando con Chrome: idealista, otros portales, promotoras, prensa) | 2026-12-04 |
 
 Cómo se generan: `tools/barrios/README.md`. Cómo se interpretan: `brain/barrios/criterio-ranking.md`.
 
