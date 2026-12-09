@@ -12,7 +12,7 @@ watch(status, (s) => {
 const { yo } = useYo()
 
 // Filtros de la lista en la URL (useFiltrosLista): sobreviven a recargas y funcionan con atrás/adelante
-const { vista, tipo, coste: presupuesto, exterior: soloExterior, cochera: soloGaraje, cambios: conCambios, duplicados: soloDuplicados, revisarExterior, hab: habMin, m2: m2Min, estado: estadoLista, analizadas: soloAnalizadas, busca, nota: notaRango, notaFiltrada, orden, sentido, ordena, ordenBarrios, sentidoBarrios, ordenaBarrios, activos, limpia } = useFiltrosLista()
+const { vista, tipo, coste: presupuesto, exterior: soloExterior, cochera: soloGaraje, cambios: conCambios, duplicados: soloDuplicados, revisarExterior, hab: habMin, m2: m2Min, estado: estadoLista, busca, nota: notaRango, notaFiltrada, orden, sentido, ordena, ordenBarrios, sentidoBarrios, ordenaBarrios, activos, limpia } = useFiltrosLista()
 // Criterios de orden: valor de cada vivienda y sentido por defecto. Sin dato → siempre al final.
 const ORDENES: Record<OrdenLista, { label: string, icon: string, valor: (v: Valorada) => number | null }> = {
   nota: { label: 'Puntuación', icon: 'i-lucide-star', valor: v => v.nota },
@@ -35,6 +35,7 @@ const vistas = computed(() => [
   { label: 'Todas', value: 'todas', icon: 'i-lucide-list', badge: { label: num(viviendas.value.filter(v => !fuera(v)).length), color: 'neutral' as const, variant: 'subtle' as const } },
   { label: 'Por barrios', value: 'barrios', icon: 'i-lucide-map-pin', badge: { label: num(new Set(viviendas.value.filter(v => !fuera(v)).map(v => barrioDe(v) ?? '')).size), color: 'neutral' as const, variant: 'subtle' as const } },
   { label: 'Me interesan', value: 'me-interesan', icon: 'i-lucide-heart', badge: { label: num(viviendas.value.filter(meInteresa).length), color: 'neutral' as const, variant: 'subtle' as const } },
+  { label: 'Analizadas', value: 'analizadas', icon: 'i-lucide-clipboard-check', badge: { label: num(viviendas.value.filter(v => v.analisis).length), color: 'neutral' as const, variant: 'subtle' as const } },
   { label: 'Descartadas', value: 'descartadas', icon: 'i-lucide-circle-x', badge: { label: num(viviendas.value.filter(fuera).length), color: 'neutral' as const, variant: 'subtle' as const } }
 ])
 
@@ -53,7 +54,6 @@ const presupuestoItems = computed(() => [
 const itemsHab = [{ label: 'Cualquiera', value: 'todas' }, { label: '3 o más', value: '3' }, { label: '4 o más', value: '4' }]
 const itemsM2 = [0, 90, 100, 120, 150].map(n => ({ label: n ? `Desde ${n} m²` : 'Cualquiera', value: n }))
 const itemsEstado = [{ label: 'Cualquiera', value: 'todos' }, ...Object.entries(ESTADO_LISTA).map(([value, e]) => ({ label: e.label, value }))]
-const analizadasN = computed(() => viviendas.value.filter(v => v.analisis).length)
 
 const normal = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -64,6 +64,7 @@ const filtradas = computed(() => {
     const p = v.principal
     if ((vista.value === 'todas' || vista.value === 'barrios') && fuera(v)) return false
     if (vista.value === 'me-interesan' && !meInteresa(v)) return false
+    if (vista.value === 'analizadas' && !v.analisis) return false // todas las analizadas, también las descartadas
     if (vista.value === 'descartadas' && !fuera(v)) return false
     if (tipo.value !== 'todas' && p.categoria !== tipo.value) return false
     if (soloExterior.value && v.exteriorEstado !== 'si') return false
@@ -74,7 +75,6 @@ const filtradas = computed(() => {
     if (habMin.value !== 'todas' && p.hab != null && p.hab < Number(habMin.value)) return false
     if (m2Min.value && p.m2 != null && p.m2 < m2Min.value) return false
     if (estadoLista.value !== 'todos' && !ESTADO_LISTA[estadoLista.value].es(p)) return false
-    if (soloAnalizadas.value && !v.analisis) return false
     if (soloGaraje.value && !tieneGaraje(p)) return false
     if (p.nota < notaRango.value[0]! || p.nota > notaRango.value[1]!) return false
     if (conCambios.value && !v.cambios.length && !v.duplicados.length) return false
@@ -93,7 +93,7 @@ const filtradas = computed(() => {
   })
 })
 
-watch([vista, tipo, presupuesto, orden, sentido, soloExterior, soloGaraje, conCambios, busca, soloDuplicados, notaRango, revisarExterior, habMin, m2Min, estadoLista, soloAnalizadas], () => {
+watch([vista, tipo, presupuesto, orden, sentido, soloExterior, soloGaraje, conCambios, busca, soloDuplicados, notaRango, revisarExterior, habMin, m2Min, estadoLista], () => {
   cuantas.value = BLOQUE
 })
 const visibles = computed(() => filtradas.value.slice(0, cuantas.value))
@@ -195,6 +195,7 @@ async function eliminaSeleccion() {
 const vacio = computed(() => {
   if (busca.value || activos.value || tipo.value !== 'todas') return { icon: 'i-lucide-filter-x', title: 'Nada con estos filtros', description: 'Prueba a quitar alguno.' }
   if (vista.value === 'me-interesan') return { icon: 'i-lucide-heart', title: 'Aún no te interesa ninguna', description: 'Pulsa el corazón de una tarjeta para tenerla aquí.' }
+  if (vista.value === 'analizadas') return { icon: 'i-lucide-clipboard-check', title: 'Aún no hay ninguna analizada', description: 'Pídeme «/vivienda analiza <clave>» para un análisis de calidad a fondo.' }
   if (vista.value === 'descartadas') return { icon: 'i-lucide-circle-x', title: 'Ninguna descartada' }
   return { icon: 'i-lucide-house', title: 'No hay viviendas' }
 })
@@ -208,7 +209,6 @@ const chips = computed(() => [
   habMin.value !== 'todas' && { label: `${habMin.value}+ dorm.`, quita: () => (habMin.value = 'todas') },
   m2Min.value > 0 && { label: `≥ ${m2Min.value} m²`, quita: () => (m2Min.value = 0) },
   estadoLista.value !== 'todos' && { label: ESTADO_LISTA[estadoLista.value as Exclude<EstadoLista, 'todos'>].label, quita: () => (estadoLista.value = 'todos') },
-  soloAnalizadas.value && { label: 'Analizadas a fondo', quita: () => (soloAnalizadas.value = false) },
   notaFiltrada.value && { label: `Puntuación ${notaRango.value[0]}–${notaRango.value[1]}`, quita: () => (notaRango.value = [0, 100]) }
 ].filter(Boolean) as { label: string, quita: () => void }[])
 const hayFiltros = computed(() => chips.value.length > 0 || !!busca.value || tipo.value !== 'todas')
@@ -415,11 +415,6 @@ const conCambiosN = computed(() => viviendas.value.filter(v => v.cambios.length)
                       class="w-full"
                     />
                   </UFormField>
-                  <USwitch
-                    v-model="soloAnalizadas"
-                    label="Analizadas a fondo"
-                    :description="analizadasN ? `${analizadasN} con análisis de calidad (/vivienda analiza)` : 'Aún no hay ninguna'"
-                  />
                 </div>
                 <USeparator />
                 <USwitch
