@@ -24,8 +24,6 @@ export interface Ajustes {
   webs: string[]
   filtros: FiltrosEscaneo
   pesos: Pesos | null // null = los de serie (pesos.json)
-  escaneo_diario: string | null // «HH:MM»: la extensión escanea sola cada día; null = no
-  correo: string | null // a dónde mandar el resumen del escaneo diario (solo si hay novedades)
 }
 
 // Lo que la app necesita de un anuncio (sale de la tabla anuncio; ver server/utils/viviendas.ts)

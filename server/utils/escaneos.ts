@@ -382,12 +382,20 @@ export async function cierraEscaneo(e: Escaneo, estado: string, errores: string[
   const db = useDb()
   await db.update(tablas.escaneo).set({ estado, fin: new Date(), errores: [...e.errores, ...errores] })
     .where(and(eq(tablas.escaneo.id, e.id), eq(tablas.escaneo.estado, 'en_curso')))
-  const [abiertos] = await db.select({ n: sql<number>`count(*)::int` }).from(tablas.escaneo)
-    .where(and(eq(tablas.escaneo.tanda, e.tanda), eq(tablas.escaneo.estado, 'en_curso')))
-  if (!abiertos?.n) {
+  if (await tandaAcabada(e.tanda)) {
     void guardaCopia(e.tanda)
-    void avisaTanda(e.tanda)
   }
+}
+
+// Una tanda acaba cuando la extensión ya no va a abrir más webs: todas las del usuario cerradas, o se paró (detenido o
+// captcha). Entre una web y la siguiente no hay ninguna «en curso», así que eso solo no basta.
+async function tandaAcabada(tanda: string) {
+  const filas = await useDb().select({ estado: tablas.escaneo.estado, usuarioId: tablas.escaneo.usuarioId })
+    .from(tablas.escaneo).where(eq(tablas.escaneo.tanda, tanda))
+  if (!filas.length || filas.some(f => f.estado === 'en_curso')) return false
+  if (filas.some(f => f.estado === 'detenido' || f.estado === 'captcha')) return true
+  const [u] = await useDb().select({ webs: tablas.usuario.webs }).from(tablas.usuario).where(eq(tablas.usuario.id, filas[0]!.usuarioId))
+  return filas.length >= (u?.webs.length ?? 0)
 }
 
 // Escaneos sin latido desde hace más de 2 minutos: la extensión se cerró o se perdió.
@@ -396,10 +404,7 @@ export async function marcaInterrumpidos() {
   const viejos = await db.update(tablas.escaneo).set({ estado: 'interrumpido', fin: new Date() })
     .where(and(eq(tablas.escaneo.estado, 'en_curso'), sql`${tablas.escaneo.latido} < now() - interval '2 minutes'`))
     .returning({ tanda: tablas.escaneo.tanda })
-  for (const t of new Set(viejos.map(v => v.tanda))) {
-    void guardaCopia(t)
-    void avisaTanda(t)
-  }
+  for (const t of new Set(viejos.map(v => v.tanda))) void guardaCopia(t)
 }
 
 // Al acabar una tanda: volcado de la base de datos a data/viviendas/db.sql y commit de ese fichero solo.

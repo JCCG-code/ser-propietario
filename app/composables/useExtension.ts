@@ -20,7 +20,8 @@ export function useExtension() {
         if (ev.source !== window || ev.data?.origen !== 'ser-ext' || ev.data.id !== id) return
         clearTimeout(fin)
         window.removeEventListener('message', oye)
-        if (ev.data.error) mal(new Error(ev.data.error))
+        // «Extension context invalidated»: la extensión se recargó/actualizó y esta pestaña tiene el puente viejo
+        if (ev.data.error) mal(new Error(/context invalidated/i.test(ev.data.error) ? 'La extensión se ha actualizado: recarga esta página (F5) y vuelve a intentarlo.' : ev.data.error))
         else ok(ev.data.respuesta as T)
       }
       window.addEventListener('message', oye)

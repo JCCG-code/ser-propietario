@@ -11,8 +11,6 @@ const aj = (o: Partial<Ajustes> = {}): Ajustes => ({
   webs: [],
   filtros: { precio_max_portal: 225000, hab_min: 2, tipo: 'ambos', m2_min: 0, banos_min: 1, exterior: false, ascensor_o_bajo: false, garaje: false, excluir_reformar: false },
   pesos: null,
-  escaneo_diario: null,
-  correo: null,
   ...o
 })
 

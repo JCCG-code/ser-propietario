@@ -73,8 +73,8 @@ async function huellas(pendientes, alAvanzar) {
 }
 
 // --- Pestañas ---
-async function abrePestana(url, windowId) {
-  const tab = await chrome.tabs.create({ url, active: false, ...(windowId ? { windowId } : {}) })
+async function abrePestana(url) {
+  const tab = await chrome.tabs.create({ url, active: false })
   await new Promise((ok, mal) => {
     const fin = setTimeout(() => {
       chrome.tabs.onUpdated.removeListener(oye)
@@ -136,7 +136,7 @@ async function corre(t) {
       continue
     }
     if ((await estado()).detener) break
-    const esc = await api(t.api, 'POST', '/api/escaneos', { fuente: web, tanda: t.tanda, auto: !!t.auto })
+    const esc = await api(t.api, 'POST', '/api/escaneos', { fuente: web, tanda: t.tanda })
     await guarda({ trabajo: { ...t, web, escaneoId: esc.id } })
     let tabId
     const latido = async (hecho, total, nota) => {
@@ -145,7 +145,7 @@ async function corre(t) {
     }
     const captcha = () => new Parar('captcha', `Captcha en ${lector.nombre}: resuélvelo en la pestaña y vuelve a lanzar`)
     try {
-      const tab = await abrePestana(lector.inicio(esc.filtros), t.ventana)
+      const tab = await abrePestana(lector.inicio(esc.filtros))
       tabId = tab.id
       await guarda({ trabajo: { ...t, web, escaneoId: esc.id, tabId } })
 
@@ -218,57 +218,12 @@ async function corre(t) {
       const est = e instanceof Parar ? e.estado : 'error'
       await api(t.api, 'POST', `/api/escaneos/${esc.id}/fin`, { estado: est, errores: [e.message] }).catch(() => {})
       resumen.push({ web, estado: est, motivo: e.message })
-      // Escaneo diario (sin nadie delante): sin enseñar nada; el captcha sale en el correo y se sigue con la siguiente web
-      if (est === 'captcha' && tabId && !t.auto) await muestraPestana(tabId)
+      if (est === 'captcha' && tabId) await muestraPestana(tabId)
       else if (tabId) await cierraPestana(tabId)
-      if (est === 'detenido' || (est === 'captcha' && !t.auto)) break // no seguir con las demás webs
+      if (est !== 'error') break // detenido o captcha: no seguir con las demás webs
     }
   }
   return resumen
-}
-
-// --- Escaneo diario automático ---
-// Cada 15 min (y al arrancar Chrome) pregunta a la app si toca: hay hora puesta en Ajustes, ya ha pasado la hora de hoy
-// y hoy no se ha hecho. Así, si el PC estaba apagado a esa hora, escanea al encenderlo. Sin notificaciones: las pestañas
-// se abren en una ventana minimizada que se cierra al acabar; el resultado llega por correo (si hay algo).
-const APP_POR_DEFECTO = 'http://localhost:3001'
-const appBase = async () => (await chrome.storage.local.get({ app: APP_POR_DEFECTO })).app
-
-chrome.alarms.create('escaneo-diario', { periodInMinutes: 15, delayInMinutes: 1 })
-chrome.alarms.onAlarm.addListener((a) => {
-  if (a.name === 'escaneo-diario') compruebaDiario().catch(e => console.warn('[escaneo diario]', e.message))
-})
-
-async function compruebaDiario() {
-  if ((await estado()).trabajo) return // ya hay uno en marcha
-  const base = await appBase()
-  let d
-  try {
-    d = await api(base, 'GET', '/api/escaneo-diario')
-  } catch {
-    return // la app no está arrancada: se vuelve a mirar en 15 min
-  }
-  if (!d.hora || !d.webs?.length) return
-  const ahora = new Date()
-  const [h, m] = d.hora.split(':').map(Number)
-  const hoyHora = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), h, m)
-  if (ahora < hoyHora) return
-  const hoy0 = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate())
-  if (d.ultimo && new Date(d.ultimo) >= hoy0) return // hoy ya se hizo
-  const ventana = await chrome.windows.create({ state: 'minimized', focused: false, url: 'about:blank' })
-  const t = { tanda: crypto.randomUUID(), webs: d.webs, api: base, auto: true, ventana: ventana.id }
-  await guarda({ trabajo: t, detener: false })
-  // Sin la app abierta nadie mantiene vivo el service worker: una llamada a la API cada 20 s lo mantiene
-  const vivo = setInterval(() => chrome.runtime.getPlatformInfo(), 20000)
-  try {
-    await corre(t)
-  } finally {
-    clearInterval(vivo)
-    await guarda({ trabajo: null, detener: false })
-    try {
-      await chrome.windows.remove(ventana.id)
-    } catch { /* ya cerrada */ }
-  }
 }
 
 // --- Guardar una página real como prueba de un lector (solo desarrollo; ver README) ---
@@ -301,10 +256,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, responder) => {
   (async () => {
     const { accion, datos = {} } = msg ?? {}
     const st = await estado()
-    if (accion === 'hola') {
-      if (datos.api) await chrome.storage.local.set({ app: datos.api }) // dónde está la app (para el escaneo diario)
-      return { version: chrome.runtime.getManifest().version, webs: Object.keys(L), ocupado: !!st.trabajo }
-    }
+    if (accion === 'hola') return { version: chrome.runtime.getManifest().version, webs: Object.keys(L), ocupado: !!st.trabajo }
     if (accion === 'detener') {
       await guarda({ detener: true })
       if (st.trabajo?.tabId) await cierraPestana(st.trabajo.tabId)

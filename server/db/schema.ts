@@ -23,10 +23,7 @@ export const usuario = pgTable('usuario', {
   webs: text('webs').array().notNull().default(sql`'{}'::text[]`),
   filtros: jsonb('filtros').$type<FiltrosEscaneo>().notNull(),
   // Pesos del motor; null = los de data/processed/barrios/pesos.json
-  pesos: jsonb('pesos').$type<Record<string, unknown>>(),
-  // Escaneo diario automático (lo lanza la extensión) y correo con el resumen si hay novedades; null = desactivado
-  escaneoDiario: text('escaneo_diario'), // «HH:MM»
-  correo: text('correo')
+  pesos: jsonb('pesos').$type<Record<string, unknown>>()
 })
 
 export const anuncio = pgTable('anuncio', {
@@ -96,9 +93,7 @@ export const escaneo = pgTable('escaneo', {
   leidos: integer('leidos'),
   completo: boolean('completo'),
   errores: text('errores').array().notNull().default(sql`'{}'::text[]`),
-  resumen: jsonb('resumen').$type<Record<string, number>>(),
-  auto: boolean('auto').notNull().default(false), // lanzado por el escaneo diario (no por el botón)
-  avisado: ts('avisado') // cuándo se mandó el correo de su tanda (una sola vez)
+  resumen: jsonb('resumen').$type<Record<string, number>>()
 }, t => [index('escaneo_tanda_idx').on(t.tanda)])
 
 export const cambio = pgTable('cambio', {

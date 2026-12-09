@@ -13,24 +13,19 @@ const f = reactive({
   presupuesto: { ideal: 0, objetivo: 0, maximo: 0 },
   reforma_tope_m2: 0,
   webs: [] as string[],
-  filtros: {} as FiltrosEscaneo,
-  diario: false,
-  hora: '09:00',
-  correo: ''
+  filtros: {} as FiltrosEscaneo
 })
 watch(yo, (y) => {
   if (!y) return
-  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros }, diario: !!y.escaneo_diario, hora: y.escaneo_diario ?? '09:00', correo: y.correo ?? '' })
+  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros } })
 }, { immediate: true })
-const diario = () => ({ escaneo_diario: f.diario ? f.hora : null, correo: f.correo.trim() || null })
-
-const cambiado = computed(() => !!yo.value && JSON.stringify({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros, ...diario() })
-  !== JSON.stringify({ nombre: yo.value.nombre, presupuesto: yo.value.presupuesto, reforma_tope_m2: yo.value.reforma_tope_m2, webs: yo.value.webs, filtros: yo.value.filtros, escaneo_diario: yo.value.escaneo_diario, correo: yo.value.correo }))
+const cambiado = computed(() => !!yo.value && JSON.stringify({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros })
+  !== JSON.stringify({ nombre: yo.value.nombre, presupuesto: yo.value.presupuesto, reforma_tope_m2: yo.value.reforma_tope_m2, webs: yo.value.webs, filtros: yo.value.filtros }))
 const guardando = ref(false)
 async function guardar() {
   guardando.value = true
   try {
-    await guarda({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros, ...diario() })
+    await guarda({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros })
     await refreshNuxtData('viviendas')
     toast.add({ title: 'Ajustes guardados', icon: 'i-lucide-check' })
   } catch (e) {
@@ -43,19 +38,6 @@ async function guardar() {
 
 function alternaWeb(id: string, si: boolean | 'indeterminate') {
   f.webs = si === true ? [...new Set([...f.webs, id])] : f.webs.filter(x => x !== id)
-}
-const probando = ref(false)
-async function pruebaCorreo() {
-  probando.value = true
-  try {
-    await $fetch('/api/escaneo-diario/prueba', { method: 'POST' })
-    toast.add({ title: 'Correo de prueba enviado', description: `Mira la bandeja de ${yo.value?.correo}`, icon: 'i-lucide-mail-check' })
-  } catch (e) {
-    const m = e as { data?: { statusMessage?: string }, message?: string }
-    toast.add({ title: 'No se pudo enviar', description: m.data?.statusMessage ?? m.message, color: 'error', icon: 'i-lucide-circle-x' })
-  } finally {
-    probando.value = false
-  }
 }
 const euro = { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 } as const
 onMounted(() => setTimeout(detecta, 400))
@@ -150,55 +132,6 @@ onMounted(() => setTimeout(detecta, 400))
             :description="w.url"
             @update:model-value="v => alternaWeb(w.id, v)"
           />
-        </div>
-      </UCard>
-
-      <UCard id="escaneo-diario">
-        <template #header>
-          <h2 class="font-semibold">
-            Escaneo diario
-          </h2>
-        </template>
-        <div class="space-y-4">
-          <USwitch
-            v-model="f.diario"
-            label="Escanear solo cada día"
-            description="La extensión lo lanza a esa hora, en segundo plano (ventana minimizada, sin avisos). Si el PC estaba apagado, lo hace al encenderlo. Necesita Chrome abierto y la app arrancada."
-          />
-          <div
-            v-if="f.diario"
-            class="grid gap-4 sm:grid-cols-[8rem_1fr]"
-          >
-            <UFormField label="Hora">
-              <UInput
-                v-model="f.hora"
-                type="time"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              label="Correo"
-              help="Solo llega si hay algo: nuevas, bajadas de precio, retiradas que te interesaban o un problema (p. ej. captcha)."
-            >
-              <div class="flex gap-2">
-                <UInput
-                  v-model="f.correo"
-                  type="email"
-                  placeholder="tu@correo.com"
-                  class="flex-1"
-                />
-                <UButton
-                  label="Probar"
-                  icon="i-lucide-send"
-                  color="neutral"
-                  variant="outline"
-                  :loading="probando"
-                  :disabled="!yo?.correo || cambiado"
-                  @click="pruebaCorreo"
-                />
-              </div>
-            </UFormField>
-          </div>
         </div>
       </UCard>
 
