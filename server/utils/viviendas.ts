@@ -50,7 +50,17 @@ export function aApp(r: FilaAnuncio, historial: { fecha: string, precio: number 
     anunciante: r.anunciante,
     promocion: r.promocion,
     unidad: r.unidad,
-    plano: r.plano,
+    plano: planosLocales().get(r.clave) ?? r.plano,
+    modelo: r.modeloEstado
+      ? {
+          estado: r.modeloEstado as ModeloAnuncio['estado'],
+          slug: r.modelo,
+          motivo: r.modeloMotivo,
+          paso: r.modeloPaso,
+          fecha: iso(r.modeloFecha),
+          parado: modeloParado(r.modeloEstado, r.modeloLatido)
+        }
+      : null,
     historial_precio: historial
   }
 }

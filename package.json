@@ -23,17 +23,18 @@
     "@iconify-json/simple-icons": "^1.2.104",
     "@nuxt/ui": "^4.13.1",
     "drizzle-orm": "^0.45.4",
-    "nodemailer": "^10.6.3",
     "nuxt": "^4.7.0",
     "postgres": "^4.2.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
     "@tanstack/vue-table": "8.21.3",
     "@types/chrome": "^0.3.9",
     "@types/node": "^26.6.11",
-    "@types/nodemailer": "^8.0.2",
+    "@types/three": "^0.187.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.16.0",
     "eslint-plugin-better-tailwindcss": "^4.11.0",

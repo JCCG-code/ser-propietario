@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "nombre": "fotocasa-190117467",
+  "glb": "vivienda.glb",
+  "cielo": "cielo.hdr",
+  "sol": {
+    "dir": [
+      -0.1314,
+      0.6555,
+      -0.7437
+    ],
+    "elevacion": 41.0
+  },
+  "ojos": 1.65,
+  "alto_techo": 2.6,
+  "inicio": {
+    "pos": [
+      1.12,
+      0.0,
+      -3.3
+    ],
+    "mira": [
+      1.2,
+      1.65,
+      -10.7
+    ]
+  },
+  "triangulos": 88758,
+  "luces": 10,
+  "mb": 7.6,
+  "fecha": "2026-12-04T13:38:16+00:00"
+}

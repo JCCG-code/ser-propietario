@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "nombre": "alameda-azahara-p1-1b",
+  "glb": "vivienda.glb",
+  "cielo": "cielo.hdr",
+  "sol": {
+    "dir": [
+      -0.1314,
+      0.6555,
+      -0.7437
+    ],
+    "elevacion": 41.0
+  },
+  "ojos": 1.65,
+  "alto_techo": 2.6,
+  "inicio": {
+    "pos": [
+      2.6,
+      0.0,
+      -2.4
+    ],
+    "mira": [
+      1.5,
+      1.65,
+      -8.0
+    ]
+  },
+  "triangulos": 153532,
+  "luces": 9,
+  "mb": 8.4,
+  "fecha": "2026-12-04T10:55:59+00:00"
+}

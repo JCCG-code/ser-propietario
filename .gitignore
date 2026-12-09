@@ -1,5 +1,5 @@
 # Claude Code
-.claude/progreso/
+**/.claude/progreso/
 .claude/settings.local.json
 
 # Python
@@ -23,3 +23,6 @@ dist/
 .fleet
 logs
 .claude/puente/
+
+# Blender (copias de seguridad automáticas)
+*.blend1

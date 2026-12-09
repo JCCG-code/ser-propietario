@@ -27,6 +27,31 @@ export interface Ajustes {
 }
 
 // Lo que la app necesita de un anuncio (sale de la tabla anuncio; ver server/utils/viviendas.ts)
+export interface ModeloAnuncio {
+  // en_cola → generando → generado | no_se_puede | bloqueado (ver scripts/modelo.mjs)
+  estado: 'en_cola' | 'generando' | 'generado' | 'no_se_puede' | 'bloqueado'
+  slug: string | null // carpeta modelos/<slug>/ si se generó alguna vez (sigue valiendo mientras se regenera)
+  motivo: string | null // no_se_puede/bloqueado: por qué; generando: lo que está haciendo
+  paso: number | null // generando: 1–MODELO_PASOS
+  fecha: string | null
+  parado: boolean // en_cola/generando sin señales del subagente: se cortó
+}
+
+export const MODELO_PASOS = 8
+
+/** Tiene un modelo que pasear (aunque se esté regenerando). */
+export const tieneModelo = (a: { modelo: ModeloAnuncio | null }) => !!a.modelo?.slug && a.modelo.estado !== 'no_se_puede'
+/** Su modelo está en la cola o generándose ahora. */
+export const modeloEnCurso = (a: { modelo: ModeloAnuncio | null }) =>
+  (a.modelo?.estado === 'en_cola' || a.modelo?.estado === 'generando') && !a.modelo.parado
+
+/** Igual que en scripts/modelo.mjs: sin señales en este tiempo, el subagente se cortó. */
+export function modeloParado(estado: string | null, latido: Date | null, ahora = Date.now()): boolean {
+  if (estado !== 'en_cola' && estado !== 'generando') return false
+  const max = (estado === 'en_cola' ? 2 : 20) * 60_000
+  return !latido || ahora - latido.getTime() > max
+}
+
 export interface AnuncioApp {
   clave: string
   fuente: string
@@ -67,6 +92,8 @@ export interface AnuncioApp {
   promocion: string | null // obra nueva: título de la promoción
   unidad: string | null // obra nueva: el piso en la tabla de la promoción («ESC1.PRIMERO B»)
   plano: string | null
+  /** Modelo 3D de este anuncio: generado (carpeta modelos/<slug>/) o intentado sin éxito (motivo). */
+  modelo: ModeloAnuncio | null
   historial_precio: { fecha: string, precio: number }[]
 }
 

@@ -653,6 +653,12 @@ const hermanos = computed(() => {
             </template>
           </UAlert>
 
+          <ViviendasModelo3D
+            :vivienda-id="v.id"
+            :anuncios="v.anuncios"
+            :principal="p.clave"
+          />
+
           <UCard v-if="hermanos.length">
             <template #header>
               <h3 class="font-semibold">

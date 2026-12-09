@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "nombre": "conecta-esc2-2c",
+  "glb": "vivienda.glb",
+  "cielo": "cielo.hdr",
+  "sol": {
+    "dir": [
+      -0.0671,
+      0.6555,
+      0.7522
+    ],
+    "elevacion": 41.0
+  },
+  "ojos": 1.65,
+  "alto_techo": 2.6,
+  "inicio": {
+    "pos": [
+      0.65,
+      0.0,
+      -7.15
+    ],
+    "mira": [
+      2.2,
+      1.65,
+      -2.0
+    ]
+  },
+  "triangulos": 148020,
+  "luces": 8,
+  "mb": 8.0,
+  "fecha": "2026-12-04T13:01:24+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "nombre": "insur-avora-p3-1c",
+  "glb": "vivienda.glb",
+  "cielo": "cielo.hdr",
+  "sol": {
+    "dir": [
+      -0.5324,
+      0.6555,
+      -0.5356
+    ],
+    "elevacion": 41.0
+  },
+  "ojos": 1.65,
+  "alto_techo": 2.6,
+  "inicio": {
+    "pos": [
+      3.85,
+      0.0,
+      -0.8
+    ],
+    "mira": [
+      1.3,
+      1.65,
+      -4.5
+    ]
+  },
+  "triangulos": 150460,
+  "luces": 11,
+  "mb": 8.2,
+  "fecha": "2026-12-04T15:18:43+00:00"
+}

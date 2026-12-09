@@ -111,6 +111,14 @@ function alterna(m: Marca) {
         >
           Analizada
         </UBadge>
+        <UBadge
+          v-if="v.anuncios.some(tieneModelo)"
+          color="neutral"
+          variant="solid"
+          icon="i-lucide-box"
+        >
+          3D
+        </UBadge>
       </div>
     </NuxtLink>
 

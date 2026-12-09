@@ -65,6 +65,15 @@ export const anuncio = pgTable('anuncio', {
   promocion: text('promocion'),
   unidad: text('unidad'),
   plano: text('plano'),
+  // Modelo 3D (/generate-blender-model <clave>, ver scripts/modelo.mjs): carpeta modelos/<slug>/ si se generó
+  // alguna vez (se sigue enseñando mientras se regenera). Los modelos se hacen de uno en uno en el mismo Blender:
+  // en_cola → generando (paso 1–8) → generado | no_se_puede (motivo) | bloqueado (motivo: qué falta).
+  modelo: text('modelo'),
+  modeloEstado: text('modelo_estado'),
+  modeloMotivo: text('modelo_motivo'), // no_se_puede/bloqueado: por qué; generando: lo que está haciendo
+  modeloPaso: integer('modelo_paso'), // generando: paso de la skill (1–8)
+  modeloFecha: ts('modelo_fecha'), // en_cola: cuándo entró (orden de la cola); generando: cuándo empezó; si no, cuándo acabó
+  modeloLatido: ts('modelo_latido'), // última señal de vida del subagente (en_cola/generando)
   telefono: text('telefono'), // del anunciante, solo si la web lo da sin registrar un contacto (obranuevaencordoba sí; idealista y fotocasa no)
   anunciante: text('anunciante'), // agencia o particular, si la web lo dice
   imgs: text('imgs').array().notNull().default(sql`'{}'::text[]`), // hasta 5 fotos del listado

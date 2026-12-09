@@ -64,6 +64,20 @@
       "when": 1796378128128,
       "tag": "0008_spotty_veda",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796385976639,
+      "tag": "0009_dry_veda",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796390020056,
+      "tag": "0010_outgoing_steel_serpent",
+      "breakpoints": true
     }
   ]
 }
