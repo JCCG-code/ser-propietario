@@ -51,6 +51,8 @@ Todas las webs se leen igual: con la extensión, desde el Chrome del usuario. Lo
 4. Guardar páginas reales como pruebas: con la extensión recargada y la app abierta, ejecutar en la consola de la app `fixture('<id>', 'listado', '<url>')`, y lo mismo con `anuncio-vivo` y `anuncio-retirado`. Añadir el caso a `tests/lectores.test.ts` y pasar `pnpm test`.
 5. Subir la versión en `manifest.json` y avisar al usuario de que recargue la extensión en `chrome://extensions`. La web queda disponible en Ajustes para todos los usuarios.
 
+Los modelos 3D para pasear tienen su propia skill: `/generate-blender-model <plano>`.
+
 ## Reglas
 
 - Respetar las webs: 3–5 s entre páginas (lo pone `sw.js`), una web detrás de otra. Si hay captcha, la extensión para y avisa: nunca intentar saltarlo.

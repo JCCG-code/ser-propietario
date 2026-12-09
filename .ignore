@@ -1,0 +1,11 @@
+# Fuera de las búsquedas de Claude (Grep/Glob, ripgrep): pesado, generado o binario.
+# Sigue en git y se puede leer dando la ruta del fichero.
+data/raw/
+data/viviendas/db.sql
+extension/lectores/__fixtures__/
+modelos/_comun/texturas/
+modelos/**/web/
+*.blend
+*.glb
+*.hdr
+pnpm-lock.yaml

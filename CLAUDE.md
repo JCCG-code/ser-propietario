@@ -1,62 +1,73 @@
 # ser-propietario
 
-Proyecto personal de búsqueda y compra de vivienda en **Córdoba capital (España)**.
+App personal para buscar y comprar vivienda en **Córdoba capital (España)**: cada anuncio guardado lleva su veredicto. El usuario no es experto.
 
-## Fuente de verdad
+**Idioma: responder siempre en español** (chat, resúmenes y mensajes de commit), aunque el contexto o las herramientas estén en inglés.
 
-`brain/calidad/` es la **fuente de verdad** sobre calidad constructiva: materiales, criterio de evaluación, costes de reforma, obra nueva. Antes de analizar cualquier anuncio, visita, obra nueva o reforma, partir de:
+## Mapa del repo
 
-1. `brain/calidad/criterio-evaluacion.md` — regla de veredicto (🟢/🟡/🔴, descartes, tope de reforma).
-2. Las fichas por elemento (`brain/calidad/0*.md`).
-3. `brain/calidad/caso-referencia-casa-actual.md` — patrón de calibración ("algo así no está mal").
+| Qué | Dónde | Léelo antes de tocarlo |
+|---|---|---|
+| Criterio de calidad constructiva (**fuente de verdad**) | `brain/calidad/` | `brain/calidad/README.md`, `criterio-evaluacion.md` |
+| Reglas de finanzas: bancos, impuestos, avales, gastos, mercado (con fuentes) | `brain/finanzas/` | `brain/finanzas/README.md` |
+| Ranking de barrios (el «motor») | `brain/barrios/`, `tools/barrios/`, `data/processed/barrios/` | `tools/barrios/README.md` |
+| Datos descargados y derivados | `data/` | `data/README.md` |
+| App Nuxt 4 + Nuxt UI 4 | `app/` (páginas, componentes), `server/` (API, utils, db), `shared/utils/` (común a ambos) | — |
+| Base de datos (PostgreSQL + Drizzle) | `server/db/schema.ts`, migraciones en `server/db/migrations/` | — |
+| Escaneo de webs (extensión de Chrome) | `extension/` | `extension/README.md` |
+| Modelos 3D (Blender + visor web) | `modelos/`, `app/components/VisorPaseo.vue` | `modelos/README.md` |
+| Skills de Claude | `.claude/skills/` | `vivienda` (analiza, añade web), `obra-nueva` (repaso de promociones), `generate-blender-model`, `run-project` |
+| Tests | `tests/` (vitest) | — |
 
-Si se investiga algo nuevo, se **añade o corrige en `brain/calidad/`** (con fuente), no solo en la conversación.
+Búsquedas: `.ignore` deja fuera de Grep/Glob lo pesado (descargas, fixtures HTML, texturas, binarios 3D). Se puede leer igualmente dando la ruta.
 
-## `data/` — datos descargados y derivados
+## Comandos
 
-- `data/raw/` guarda las descargas originales (OSM, Catastro, idealista, SNCZI). Son lentas: no repetirlas sin motivo.
-- `data/processed/` guarda las métricas derivadas y los rankings.
-- Claude puede modificar y regenerar `data/` libremente (decisión del usuario, 2026-12-02).
-- Scripts que generan `data/`: `tools/barrios/` (ver su README).
-- Las viviendas escaneadas están en **PostgreSQL**, no en ficheros. `data/viviendas/db.sql` es su volcado (se commitea tras cada escaneo).
+- Arrancar: skill `run-project` (Docker → PostgreSQL en el 5433 → `pnpm dev --port 3001`; el 3000 es de otro proyecto). `pnpm db:stop` para la base de datos.
+- Comprobar siempre tras cambiar código: `pnpm lint`, `pnpm typecheck`, `pnpm test`.
+- Base de datos: tablas **solo** en `server/db/schema.ts`; `pnpm db:generate` crea la migración y `pnpm db:migrate` la aplica. Volcado: `pnpm db:dump` → `data/viviendas/db.sql` (se commitea tras cada escaneo).
+- Consulta a mano: `docker compose exec -T db psql -U ser -d ser_propietario -c "…"`.
 
-## Criterios del usuario
+## Reglas
 
-- Ciudad: Córdoba capital. Zona concreta: pendiente (se acotará en el análisis de barrios).
-- Tipología: pisos (incl. bajos con patio, áticos, terrazas) **y casas** — al mismo nivel. Siempre ha vivido en casa.
-- Mínimo **2 dormitorios**. Vive solo con dos gatos → **exterior obligatorio**: terraza, azotea, patio o jardín (el balcón no cuenta; 2026-12-03). Casa cuyo anuncio no lo dice → «por revisar»: lo marca él mirando las fotos.
-- Lo que exige en sus filtros (exterior, cochera) **filtra, no puntúa**; y no es cosa del barrio, sino de cada vivienda.
-- **Presupuesto total (compra + impuestos + gastos + reforma): 220.000 €** como objetivo. Hasta **240.000 €** solo para la minoría (~5 %) de casas/pisos que de verdad merezcan la pena; > 240k no.
-- **Tope de reforma: 1.200 €/m²** (cifra de "reforma top" según su tío arquitecto). Por encima → descartar.
-- Estas cifras son **su configuración** (tabla `usuario`, editable en Ajustes), no reglas de la app: cada usuario tendrá las suyas. En el código no hay presupuestos fijos.
-- Ámbito de la app: solo Córdoba capital. Las reglas fiscales (ITP, IVA + AJD de Andalucía) y la reforma orientativa por estado sí son de la app (`server/utils/normaliza.ts`).
-- Lo que importa es **material y calidad**, no la época.
-- El usuario no es experto.
+- **Calidad:** antes de analizar un anuncio, visita, obra nueva o reforma, partir de `brain/calidad/criterio-evaluacion.md`, las fichas `brain/calidad/0*.md` y `caso-referencia-casa-actual.md`. Lo nuevo que se investigue se **añade a `brain/calidad/`** con su fuente.
+- **`brain/`** es el brain de Claude: solo conocimiento duradero, denso, Markdown con frontmatter y tablas de columnas fijas (Nuxt Content). Distinguir **dato con fuente** de **estimación**. `privado: true` = no publicar. Las pruebas del sistema son temporales: lo aprendido pasa al brain y la prueba se borra.
+- **`data/`** se puede modificar y regenerar libremente (2026-12-02). Las descargas de `data/raw/` son lentas: no repetirlas sin motivo.
+- **Un solo método de lectura de webs:** la extensión. Nada de curl, Python ni subagentes para leer webs de anuncios; una web nueva = un lector nuevo (`/vivienda añade <url>`). El escaneo gasta 0 tokens y solo lo lanza el usuario con «Escanear» (sin escaneo diario ni correo, 2026-12-04). Excepción: `/obra-nueva`, repaso de mercado a mano con Claude in Chrome cuando lo pide el usuario (2026-12-06).
+- **Nada personal en el código:** presupuesto, tope de reforma, filtros y pesos son configuración del usuario (tabla `usuario`, Ajustes). Los datos personales que cambian las cuentas (fecha de nacimiento → tipo de ITP/AJD) van en tablas **privadas** (`perfil`): fuera de `db.sql` y de Git, copia en `data/privado/`. Sí son de la app las reglas fiscales de Andalucía (`shared/utils/coste.ts`) y la reforma orientativa (`server/utils/normaliza.ts`).
+- **Motor de barrios:** la fórmula de `shared/utils/ranking.ts` debe coincidir con `tools/barrios/score.py`. Si cambia en uno, cambiarla en el otro.
+- **Comandos para Claude en la app** (`/vivienda analiza …`, `/generate-blender-model …`): siempre con el componente `ComandoClaude` (clic = copiar). En el chat, solo y en bloque de código.
+- **Ranking:** no imprimirlo entero en el chat (resumir cambios); completo solo en ficheros. Sin cortes top-N inventados: el usuario quiere ver todas las opciones.
+- En rondas de preguntas, lo que el usuario no contesta acepta la recomendación.
 
-## Convenciones de `brain/`
+## Criterios del usuario (su configuración actual)
 
-- `brain/` (antes `docs/`) es el **brain** de Claude: registro técnico, denso. Las pruebas del sistema son temporales: lo aprendido se pasa al brain y la prueba se borra.
-- Markdown con frontmatter y tablas uniformes (columnas fijas), pensado para leerse con **Nuxt Content**.
-- Distinguir siempre **dato con fuente** de **estimación/inferencia**.
-- Ficheros con `privado: true` en frontmatter **no** deben publicarse en la web.
+- Pisos (bajos con patio, áticos, terrazas) **y casas**, al mismo nivel. Mínimo **2 dormitorios**.
+- Vive solo con dos gatos → **exterior obligatorio**: terraza, azotea, patio o jardín (el balcón no cuenta). Casa cuyo anuncio no lo dice → «por revisar» (lo marca él viendo las fotos).
+- Lo que exige (exterior, cochera) **filtra, no puntúa**, y es de cada vivienda, no del barrio. Los dos se pueden marcar a mano en la ficha (`vivienda.exterior`, `vivienda.garaje`) y lo marcado manda sobre el anuncio. Cochera que se paga aparte: su precio (`vivienda.garaje_precio`) se suma al coste con los impuestos de la compra; vacío = incluida en el precio (decisión del usuario, 2026-12-09).
+- **Presupuesto total** (compra + impuestos + gastos + reforma): **220.000 €**; hasta **240.000 €** solo para el ~5 % que de verdad merezca la pena.
+- **Tope de reforma: 1.200 €/m²**; por encima, descartar.
+- Importan **material y calidad**, no la época.
 
-## App (Nuxt 4 + Nuxt UI 4)
+## La app
 
-- **Lo principal son las opciones de vivienda** (anuncios que el usuario considera): cada una con su veredicto. El ranking de barrios es el **motor** que alimenta ese veredicto; va en una pestaña secundaria («Motor») para ajustarlo, no es protagonista. Sin mapa.
-- La raíz del proyecto es la app Nuxt: código en `app/` (estructura de Nuxt 4), dependencias con **pnpm**.
-- Arrancar: `pnpm dev` (si el puerto 3000 está ocupado, Nuxt usa el 3001). Antes comprueba Docker Engine, arranca PostgreSQL (`docker compose`, puerto 5433, solo local, `restart: "no"`) y aplica migraciones; si Docker no está en marcha, para con un mensaje. `pnpm db:stop` para la base de datos.
-- Comprobar: `pnpm lint`, `pnpm typecheck` y `pnpm test` (vitest: normaliza, valora y los lectores con páginas guardadas).
-- **Base de datos**: tablas definidas solo en `server/db/schema.ts` (Drizzle). `pnpm db:generate` crea la migración y `pnpm db:migrate` la aplica. Las tablas comunes son `anuncio` (`fuente:id`), `cambio` y `escaneo`. Las de cada usuario cuelgan de `usuario` (de momento uno, sin inicio de sesión): ajustes, pesos, `vivienda`/`vivienda_anuncio` (agrupación y marcas), `duplicado` y `analisis`.
-- **Valoración**: `shared/utils/valora.ts` (filtros, presupuesto y nota del usuario) y `shared/utils/ranking.ts` (motor de barrios). Se comparten entre la app y el servidor. La fórmula del motor debe coincidir con `tools/barrios/score.py`: **si cambia en uno, cambiarla en el otro.**
-- **Escaneo = extensión de Chrome** (`extension/`, ver su README): un motor común (`sw.js`) y un lector probado por web (`extension/lectores/<id>.js`). Gasta 0 tokens. Un solo botón, «Escanear» (decisión del usuario 2026-12-03: leer el listado entero no gasta tokens, solo tiempo): por web, lee el listado entero (superficie, precio, dormitorios y baños ya van en la URL; en idealista también la cochera), guarda todas las nuevas que pasan los filtros del usuario, actualiza las guardadas que salen, calcula huellas de fotos y, si el listado se leyó entero, abre una a una las guardadas que no salieron → vivo, retirado o «no se sabe». La API de escaneos está en `server/api/escaneos/`; el proceso, en `server/utils/escaneos.ts`.
-- **Misma casa en varios anuncios**: sugerencias que el usuario confirma (entre webs: mismos m², dormitorios y precio ±1 %; en la misma web: mismo precio, <500 m, m² ±10 %); fotos iguales (huella dHash que calcula la extensión) → se juntan solas en segunda mano. Obra nueva: obranuevaencordoba se parte en un anuncio por piso de la tabla de la promoción (con plano), y el piso de fotocasa/idealista se empareja con su fila. Edición a mano: juntar, separar, eliminar (= lista negra del usuario, se saca en Ajustes) y anuncio principal; todo con Ctrl+Z / Ctrl+Y (`app/composables/useDeshacer.ts`). No se guarda el texto de los anuncios (basta el enlace). Teléfono solo donde la web lo da sin registrar un contacto (obranuevaencordoba; en idealista y fotocasa, botón al anuncio).
-- **Escaneo diario** (opcional, Ajustes): la extensión escanea sola a la hora elegida y el servidor manda un correo solo si hay novedades (ver `extension/README.md`).
-- Un solo método de lectura (mantenibilidad): nada de curl, Python ni subagentes para descargar webs. Una web nueva = un lector nuevo (`/vivienda añade <url>`).
-- Secciones: Viviendas (principal, en `/`, una tarjeta por vivienda, scroll infinito; detalle en `/viviendas/<id>`), Ajustes (`/ajustes`), Motor (`/motor`), Guía de calidad (pendiente). El texto en lenguaje llano irá en `content/`; `brain/` sigue siendo la fuente de verdad técnica.
+- **Lo principal son las viviendas** (`/`, una tarjeta por vivienda; ficha en `/viviendas/<id>`). El ranking de barrios es el motor del veredicto, en la pestaña secundaria «Motor». Sin mapa.
+- Otras secciones: Ajustes (`/ajustes`), Guía de calidad (pendiente: lenguaje llano en `content/`).
+- **Tablas:** comunes `anuncio` (clave `fuente:id`), `cambio`, `escaneo`; de cada usuario (cuelgan de `usuario`; de momento uno, sin inicio de sesión) `vivienda`/`vivienda_anuncio` (agrupación y marcas), `duplicado`, `analisis`; privada `perfil`. `anuncio.compra` lleva el coste con el impuesto general; el de cada usuario (su edad, cochera aparte) lo calcula `valora`.
+- **Misma casa en varios anuncios:** sugerencias que confirma el usuario (entre webs: mismos m², dormitorios y precio ±1 %; misma web: mismo precio, <500 m, m² ±10 %). Fotos iguales (huella dHash) → se juntan solas en segunda mano. Obra nueva: obranuevaencordoba da un anuncio por piso (con su plano) y el piso de idealista/fotocasa se empareja con su fila. A mano: juntar, separar, eliminar (= lista negra, en Ajustes) y anuncio principal, con Ctrl+Z / Ctrl+Y (`app/composables/useDeshacer.ts`).
+- No se guarda el texto de los anuncios (basta el enlace) ni se descargan sus fotos. Teléfono solo donde la web lo da sin registrarse (obranuevaencordoba).
 
-## Trabajo futuro (fuera de alcance por ahora)
+## Modelos 3D
 
-- ~~Ranking de barrios~~ → **terminado (2026-12-02; pesos v5 desde 2026-12-03: sin cochera, acceso con Ronda Oeste + A-4 + A-45)**: `brain/barrios/` + `data/processed/barrios/` (ranking completo de 67 zonas, `pesos.json` editable). Sin lista corta: el usuario quiere ver todas las opciones; la app permitirá cambiar pesos.
-- ~~Rastreo de viviendas por subagentes~~ → sustituido (2026-12-03) por la extensión de Chrome + PostgreSQL. Claude: `/vivienda analiza <clave>` y `/vivienda añade <url>` (`.claude/skills/vivienda/SKILL.md`).
-- v2: más webs (pisos.com, habitaclia, yaencontre, milanuncios, portales de bancos), inicio de sesión y varios usuarios.
-- App: Guía de calidad en lenguaje llano (`content/`), publicar en internet sin ficheros `privado: true`.
+- Pasear por una vivienda a partir de su plano, en el navegador (three.js) o en Blender (decisión del usuario, 2026-12-04).
+- Desde la ficha de la vivienda (sección «Modelo 3D»): el usuario copia `/generate-blender-model <clave-del-anuncio>` y lo genera el subagente `modelador-3d` (`.claude/agents/`, Blender 5 + MCP `blender`) para no llenar la conversación; todo el procedimiento está en esa skill.
+- **Uno detrás de otro** en el mismo Blender (decisión del usuario, 2026-12-04): cola en `anuncio.modelo_estado` (`en_cola` → `generando` → `generado`/`no_se_puede`/`bloqueado`) con `scripts/modelo.mjs cola|turno|paso`; la ficha enseña la cola y el paso (1–8) y se actualiza sola.
+- Plano puesto a mano (enlace de la web roto): `modelos/<slug>/plano.*` + `origen.json` con el `anuncio`; la app lo enseña en «Ver plano» en vez del de la web. El modelo se enlaza al **anuncio** (columnas `anuncio.modelo*`, comunes a todos los usuarios) con `scripts/modelo.mjs`, y la tarjeta lleva la etiqueta «3D».
+- Solo con un **plano medible** (escala, cotas o m² por estancia): con fotos sueltas no se genera y se anota el motivo, que la ficha enseña. Con un **croquis sin medidas** se hace un modelo **aproximado** (±10 %) si hay m² del anuncio y piezas de tamaño conocido (bañera, puertas…), y la ficha lo avisa (decisión del usuario, 2026-12-04). Las fotos solo orientan los acabados; los muebles son estándar. Sin entorno exterior (paseo fluido).
+- Cada vivienda: `modelos/<slug>/planta.py` → `_comun/vivienda.py` (construye el `.blend`) → `_comun/exporta_web.py` (`web/`: GLB + cielo + visor.json). `mobiliario.md` con las medidas de los muebles (lo pidió el usuario).
+
+## Pendiente
+
+- Sección **Finanzas** (`/finanzas`, diseño acordado 2026-12-09): fase 1 (investigación, `brain/finanzas/`) hecha; faltan 2) asistente y cuatro cifras, 3) «¿Te la financian?» por vivienda, 4) avales públicos automáticos.
+- v2: más webs (pisos.com, habitaclia, yaencontre, milanuncios, bancos), inicio de sesión y varios usuarios.
+- Guía de calidad en lenguaje llano y publicar en internet sin ficheros `privado: true`.
