@@ -7,6 +7,8 @@ export function colorNota(v: number): 'success' | 'warning' | 'error' {
 
 // Clases literales para que Tailwind las genere (no vale `text-${color}`).
 export const TEXTO_COLOR = { success: 'text-success', warning: 'text-warning', error: 'text-error', info: 'text-info', neutral: 'text-muted' } as const
+// Color del coste con todo según el nivel de presupuesto (ver NivelCoste en shared/utils/valora.ts)
+export const COLOR_NIVEL = { ok: 'success', justo: 'warning', aval: 'info', fuera: 'error' } as const
 
 // «hoy 13:27», «ayer 9:05», «hace 3 días», «12 nov»: fechas cercanas como las diría una persona
 export function cuando(iso: string | null | undefined) {

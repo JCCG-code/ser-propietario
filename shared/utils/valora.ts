@@ -20,7 +20,8 @@ export interface FiltrosEscaneo {
 
 export interface Ajustes {
   nombre: string
-  presupuesto: { ideal: number, objetivo: number, maximo: number }
+  // conAval: tope con un aval (Finanzas, «máximo con aval»); entre el máximo y él, la vivienda no se descarta. null = sin aval
+  presupuesto: { ideal: number, objetivo: number, maximo: number, conAval?: number | null }
   reforma_tope_m2: number
   webs: string[]
   filtros: FiltrosEscaneo
@@ -101,7 +102,7 @@ export interface AnuncioApp {
   historial_precio: { fecha: string, precio: number }[]
 }
 
-// Alarmas que descartan siempre (brain/calidad/criterio-evaluacion.md §3): no dependen del usuario.
+// Alarmas que descartan siempre (brain/wiki/calidad/criterio-evaluacion.md §3): no dependen del usuario.
 export const DESCARTA: Record<string, string> = {
   no_hipotecable: 'El anuncio dice que no es hipotecable',
   rustica: 'Suelo rústico, proindiviso o parcelación (difícil o imposible hipotecar)',
@@ -152,10 +153,13 @@ export function conCoste(a: AnuncioApp, joven: boolean, garajePrecio?: number | 
 export const esAccesible = (a: Pick<AnuncioApp, 'ascensor' | 'planta' | 'categoria' | 'obra_nueva'>) =>
   a.ascensor === 1 || /bajo/i.test(a.planta ?? '') || a.categoria === 'casa' || (a.obra_nueva && a.ascensor == null)
 
+// ok: hasta el objetivo; justo: hasta el máximo; aval: hasta el máximo con aval (solo si lo tiene); fuera: por encima
+export type NivelCoste = 'ok' | 'justo' | 'aval' | 'fuera'
+
 export interface Evaluacion {
   motivos: string[] // por qué se descarta (alarmas, no vivienda, filtros del usuario)
   triaje: 'candidata' | 'descartada'
-  nivel: 'ok' | 'justo' | 'fuera' | null // coste con todo frente a SU presupuesto
+  nivel: NivelCoste | null // coste con todo frente a SU presupuesto
   deshabilitada: boolean // coste con todo por encima de su máximo
 }
 
@@ -176,9 +180,10 @@ export function evalua(a: AnuncioApp, aj: Ajustes, manual: Manual = {}): Evaluac
   if (F.garaje && !tieneGaraje(a, manual)) motivos.push('Fuera de tus filtros: sin cochera')
   if (F.excluir_reformar && a.estado === 'reformar') motivos.push('Fuera de tus filtros: para reformar')
   const total = a.coste.total
-  const nivel = total == null ? null : total <= P.objetivo ? 'ok' : total <= P.maximo ? 'justo' : 'fuera'
+  const conAval = P.conAval != null && P.conAval > P.maximo ? P.conAval : null
+  const nivel: NivelCoste | null = total == null ? null : total <= P.objetivo ? 'ok' : total <= P.maximo ? 'justo' : conAval != null && total <= conAval ? 'aval' : 'fuera'
   const deshabilitada = nivel === 'fuera'
-  if (deshabilitada) motivos.push(`Se sale de tu presupuesto: más de ${miles(P.maximo)} € con todo`)
+  if (deshabilitada) motivos.push(`Se sale de tu presupuesto: más de ${miles(conAval ?? P.maximo)} € con todo${conAval ? ' (tu máximo con aval)' : ''}`)
   return { motivos, triaje: motivos.length ? 'descartada' : 'candidata', nivel, deshabilitada }
 }
 

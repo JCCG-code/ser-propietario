@@ -15,7 +15,15 @@ const planta = computed(() => {
   if (!x || p.value.categoria === 'casa') return null
   return /^\d+$/.test(x) ? `${x}ª planta` : x
 })
-const colorCoste = computed(() => ({ ok: 'success', justo: 'warning', fuera: 'error' } as const)[p.value.nivel ?? 'fuera'])
+const colorCoste = computed(() => COLOR_NIVEL[p.value.nivel ?? 'fuera'])
+// Cuota de la hipoteca con el nivel en que ya cabe (o, si hoy no, con el más alto que tengas)
+const { hoy } = useFinanzas()
+const cuota = computed(() => {
+  const f = hoy(props.v)
+  if (!f) return null
+  const e = f.encajes[f.mejor ?? (f.encajes.aval ? 'aval' : 'maximo')]
+  return e?.cuota ? Math.round(e.cuota) : null
+})
 // Anuncios distintos que podrían ser esta misma casa (una sugerencia por cada pareja: se cuentan los de enfrente)
 const repetidas = computed(() => {
   const propia = new Set(props.v.anuncios.map(a => a.clave))
@@ -85,6 +93,14 @@ function alterna(m: Marca) {
           icon="i-lucide-ban"
         >
           Fuera de presupuesto
+        </UBadge>
+        <UBadge
+          v-if="p.nivel === 'aval'"
+          color="info"
+          variant="solid"
+          icon="i-lucide-handshake"
+        >
+          Con aval
         </UBadge>
         <UBadge
           v-for="e in etiquetas"
@@ -248,6 +264,13 @@ function alterna(m: Marca) {
             class="font-semibold"
           >
             {{ p.coste.total ? `${num(p.coste.total / 1000)}k` : '?' }}
+          </div>
+          <div
+            v-if="cuota"
+            class="text-[10px] text-muted"
+            title="Cuota de la hipoteca, según tus números de Finanzas"
+          >
+            ≈ {{ num(cuota) }} €/mes
           </div>
         </div>
         <div

@@ -1,5 +1,5 @@
 // --- Reglas de la app para Córdoba capital (Andalucía), no son ajustes del usuario ---
-// Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía (arts. 41, 43, 49 y 50) — brain/finanzas/02-impuestos-compra.md.
+// Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía (arts. 41, 43, 49 y 50) — brain/wiki/finanzas/02-impuestos-compra.md.
 // Las usan el servidor (coste general de cada anuncio al escanear) y la app (coste para cada usuario, con su edad y la
 // cochera que se paga aparte).
 export const GASTOS = 2000 // notaría, registro, gestoría, tasación [E]

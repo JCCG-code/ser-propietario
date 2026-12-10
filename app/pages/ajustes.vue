@@ -10,7 +10,7 @@ const toast = useToast()
 // Copia editable de los ajustes
 const f = reactive({
   nombre: '',
-  presupuesto: { ideal: 0, objetivo: 0, maximo: 0 },
+  presupuesto: { ideal: 0, objetivo: 0, maximo: 0, conAval: null as number | null },
   reforma_tope_m2: 0,
   webs: [] as string[],
   filtros: {} as FiltrosEscaneo,
@@ -18,7 +18,7 @@ const f = reactive({
 })
 watch(yo, (y) => {
   if (!y) return
-  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros }, nacimiento: y.nacimiento ?? '' })
+  Object.assign(f, { nombre: y.nombre, presupuesto: { ...y.presupuesto, conAval: y.presupuesto.conAval ?? null }, reforma_tope_m2: y.reforma_tope_m2, webs: [...y.webs], filtros: { ...y.filtros }, nacimiento: y.nacimiento ?? '' })
 }, { immediate: true })
 
 const cambiado = computed(() => !!yo.value && JSON.stringify({ nombre: f.nombre, presupuesto: f.presupuesto, reforma_tope_m2: f.reforma_tope_m2, webs: f.webs, filtros: f.filtros, nacimiento: f.nacimiento || null })
@@ -102,16 +102,28 @@ onMounted(() => setTimeout(detecta, 400))
 
       <UCard>
         <template #header>
-          <h2 class="font-semibold">
-            Presupuesto
-          </h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-semibold">
+              Presupuesto
+            </h2>
+            <UButton
+              to="/finanzas"
+              label="Calcúlalo en Finanzas"
+              icon="i-lucide-wallet"
+              color="neutral"
+              variant="outline"
+              size="sm"
+            />
+          </div>
           <p class="text-sm text-muted">
-            Coste total: compra, impuestos, gastos y reforma. Por encima del máximo, la vivienda se descarta.
+            Coste total: compra, impuestos, gastos y reforma. Por encima del máximo, la vivienda se descarta; si
+            alguien te avala, hasta el máximo con aval se queda como «Con aval».
           </p>
         </template>
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <UFormField label="Ideal">
             <UInputNumber
+              :step-snapping="false"
               v-model="f.presupuesto.ideal"
               :step="5000"
               :min="10000"
@@ -122,6 +134,7 @@ onMounted(() => setTimeout(detecta, 400))
           </UFormField>
           <UFormField label="Objetivo">
             <UInputNumber
+              :step-snapping="false"
               v-model="f.presupuesto.objetivo"
               :step="5000"
               :min="10000"
@@ -132,12 +145,29 @@ onMounted(() => setTimeout(detecta, 400))
           </UFormField>
           <UFormField label="Máximo">
             <UInputNumber
+              :step-snapping="false"
               v-model="f.presupuesto.maximo"
               :step="5000"
               :min="10000"
               locale="es-ES"
               :format-options="euro"
               class="w-full"
+            />
+          </UFormField>
+          <UFormField
+            label="Máximo con aval"
+            help="Vacío si nadie te avala."
+          >
+            <UInputNumber
+              :step-snapping="false"
+              :model-value="f.presupuesto.conAval ?? undefined"
+              :step="5000"
+              :min="10000"
+              locale="es-ES"
+              :format-options="euro"
+              placeholder="Sin aval"
+              class="w-full"
+              @update:model-value="x => (f.presupuesto.conAval = x ?? null)"
             />
           </UFormField>
         </div>
@@ -147,6 +177,7 @@ onMounted(() => setTimeout(detecta, 400))
           help="Por encima de esta cifra, una reforma no compensa."
         >
           <UInputNumber
+            :step-snapping="false"
             v-model="f.reforma_tope_m2"
             :step="50"
             :min="100"
@@ -191,6 +222,7 @@ onMounted(() => setTimeout(detecta, 400))
               help="Algo por encima de tu presupuesto: con impuestos sube."
             >
               <UInputNumber
+                :step-snapping="false"
                 v-model="f.filtros.precio_max_portal"
                 :min="30000"
                 :step="5000"
@@ -222,6 +254,7 @@ onMounted(() => setTimeout(detecta, 400))
               help="0 = sin mínimo"
             >
               <UInputNumber
+                :step-snapping="false"
                 v-model="f.filtros.m2_min"
                 :min="0"
                 :step="5"

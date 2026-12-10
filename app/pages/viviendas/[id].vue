@@ -64,7 +64,7 @@ const nota = ref('')
 watch(() => v.value?.nota, n => (nota.value = n ?? ''), { immediate: true })
 
 const slugBarrio = computed(() => (p.value?.barrio ? slugify(p.value.barrio) : null))
-const colorCoste = computed(() => ({ ok: 'success', justo: 'warning', fuera: 'error' } as const)[p.value?.nivel ?? 'fuera'])
+const colorCoste = computed(() => COLOR_NIVEL[p.value?.nivel ?? 'fuera'])
 const fallo = ref(false)
 const etiquetas = computed(() => (v.value?.cambios ?? []).map(etiquetaCambio).filter((e): e is Etiqueta => !!e))
 
@@ -427,6 +427,7 @@ const hermanos = computed(() => {
                 Precio de la cochera
               </dt><dd>
                 <UInputNumber
+                  :step-snapping="false"
                   :model-value="v.garajePrecio ?? undefined"
                   :min="0"
                   :step="500"
@@ -539,7 +540,15 @@ const hermanos = computed(() => {
                 v-if="yo"
                 class="text-xs text-muted"
               >
-                tu objetivo {{ euros(yo.presupuesto.objetivo) }} · máx. {{ euros(yo.presupuesto.maximo) }}
+                tu objetivo {{ euros(yo.presupuesto.objetivo) }} · máx. {{ euros(yo.presupuesto.maximo) }}<template v-if="yo.presupuesto.conAval">
+                  · con aval {{ euros(yo.presupuesto.conAval) }}
+                </template>
+              </p>
+              <p
+                v-if="p.nivel === 'aval'"
+                class="mt-1 text-xs"
+              >
+                Pasa de tu máximo: solo con el aval.
               </p>
             </UCard>
           </div>
@@ -572,6 +581,8 @@ const hermanos = computed(() => {
               La reforma es una cifra orientativa según el estado que declara el anuncio; el análisis a fondo la sustituye por partidas reales.
             </p>
           </UCard>
+
+          <ViviendasFinanciacion :v="v" />
 
           <UAlert
             v-if="p.motivos.length"

@@ -4,7 +4,7 @@
 
 export type Vista = 'todas' | 'me-interesan' | 'analizadas' | 'descartadas' | 'barrios'
 export type TipoLista = 'todas' | 'piso' | 'casa'
-export type CosteLista = 'todo' | 'ok' | 'justo' // coste con todo frente al presupuesto del usuario
+export type CosteLista = 'todo' | 'ok' | 'justo' | 'aval' // coste con todo frente al presupuesto del usuario
 export type HabLista = 'todas' | '3' | '4' // mínimo de dormitorios (el de 2 ya lo pone Ajustes)
 export type EstadoLista = 'todos' | 'nueva' | 'reformado' | 'buena' | 'reformar'
 export type OrdenLista = 'nota' | 'zona' | 'precio' | 'coste' | 'eurm2' | 'm2' | 'hab' | 'nuevas'
@@ -47,7 +47,7 @@ export function useFiltrosLista() {
   const cambios = bandera('cambios')
   const duplicados = bandera('repetidas')
   const revisarExterior = bandera('revisar-exterior') // casas cuyo anuncio no dice si tienen patio/terraza
-  const coste = texto<CosteLista>('coste', 'todo', ['todo', 'ok', 'justo'])
+  const coste = texto<CosteLista>('coste', 'todo', ['todo', 'ok', 'justo', 'aval'])
   const hab = texto<HabLista>('hab', 'todas', ['todas', '3', '4'])
   const estado = texto<EstadoLista>('estado', 'todos', ['todos', 'nueva', 'reformado', 'buena', 'reformar'])
   // Superficie mínima en m² (0 = cualquiera)

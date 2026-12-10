@@ -98,6 +98,17 @@ describe('valora (para cada usuario)', () => {
     expect(corto.motivos.join()).toContain('190.000')
   })
 
+  it('con aval: entre el máximo y el máximo con aval no se descarta (nivel «aval», nota de dinero 0)', () => {
+    const P = { ideal: 150000, objetivo: 170000, maximo: 190000 }
+    const conAval = evalua(anuncio(), aj({ presupuesto: { ...P, conAval: 210000 } }))
+    expect([conAval.nivel, conAval.deshabilitada, conAval.triaje]).toEqual(['aval', false, 'candidata'])
+    const corto = evalua(anuncio(), aj({ presupuesto: { ...P, conAval: 195000 } }))
+    expect([corto.nivel, corto.deshabilitada]).toEqual(['fuera', true])
+    expect(corto.motivos.join()).toContain('195.000')
+    const m = creaMotor(ranking as unknown as Barrio[], pesos as unknown as Pesos, { ...P, conAval: 210000 })
+    expect(puntua(anuncio(), m).notaDinero).toBe(0)
+  })
+
   it('dormitorios son un mínimo: 3 cumple «mínimo 2»; 1 no', () => {
     expect(evalua(anuncio({ hab: 3 }), aj()).triaje).toBe('candidata')
     expect(evalua(anuncio({ hab: 1 }), aj()).triaje).toBe('descartada')

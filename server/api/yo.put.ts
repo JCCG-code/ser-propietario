@@ -1,7 +1,7 @@
 // Guarda los ajustes del usuario actual. Solo cambia lo que llega.
 interface Cuerpo {
   nombre?: string
-  presupuesto?: { ideal: number, objetivo: number, maximo: number }
+  presupuesto?: { ideal: number, objetivo: number, maximo: number, conAval?: number | null }
   reforma_tope_m2?: number
   webs?: string[]
   filtros?: Record<string, unknown>
@@ -40,6 +40,12 @@ export default defineEventHandler(async (event) => {
     const maximo = entero(b.presupuesto.maximo, 'Presupuesto máximo', 10000, 5000000)
     if (!(ideal <= objetivo && objetivo <= maximo)) throw createError({ statusCode: 400, statusMessage: 'Debe cumplirse ideal ≤ objetivo ≤ máximo' })
     Object.assign(cambios, { presupuestoIdeal: ideal, presupuestoObjetivo: objetivo, presupuestoMaximo: maximo })
+    // Máximo con aval: opcional; si llega, por encima del máximo (vacío = sin aval)
+    if (b.presupuesto.conAval !== undefined) {
+      const conAval = b.presupuesto.conAval == null ? null : entero(b.presupuesto.conAval, 'Máximo con aval', 10000, 5000000)
+      if (conAval != null && conAval <= maximo) throw createError({ statusCode: 400, statusMessage: 'El máximo con aval debe ser mayor que el máximo' })
+      cambios.presupuestoConAval = conAval
+    }
   }
   if (b.reforma_tope_m2 != null) cambios.reformaTopeM2 = entero(b.reforma_tope_m2, 'Tope de reforma', 100, 5000)
   if (Array.isArray(b.webs)) {

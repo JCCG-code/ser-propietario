@@ -3,11 +3,12 @@
 //
 // Comunes a todos los usuarios: anuncio, cambio, escaneo.
 // De cada usuario: usuario (ajustes), vivienda + vivienda_anuncio (agrupación y marcas), duplicado, analisis.
-// PRIVADAS (datos personales): perfil. `pnpm db:dump` guarda su estructura pero no sus datos (van a data/privado/,
+// PRIVADAS (datos personales): perfil (fecha de nacimiento y datos de Finanzas). `pnpm db:dump` guarda su estructura pero no sus datos (van a data/privado/,
 // fuera de Git): ver TABLAS_PRIVADAS en scripts/db.mjs.
 import { sql } from 'drizzle-orm'
 import { boolean, date, doublePrecision, index, integer, jsonb, pgTable, primaryKey, real, serial, text, timestamp, unique, uuid } from 'drizzle-orm/pg-core'
 
+import type { DatosFinanzas } from '../../shared/utils/finanzas'
 import type { FiltrosEscaneo } from '../../shared/utils/valora'
 
 const ts = (n: string) => timestamp(n, { withTimezone: true, mode: 'date' })
@@ -20,6 +21,8 @@ export const usuario = pgTable('usuario', {
   presupuestoIdeal: integer('presupuesto_ideal').notNull(),
   presupuestoObjetivo: integer('presupuesto_objetivo').notNull(),
   presupuestoMaximo: integer('presupuesto_maximo').notNull(),
+  // Máximo con aval (Finanzas): entre el máximo y él, la vivienda no se descarta (nivel «Con aval»). null = sin aval
+  presupuestoConAval: integer('presupuesto_con_aval'),
   reformaTopeM2: integer('reforma_tope_m2').notNull(),
   // Webs que escanea su extensión (ids de extension/lectores)
   webs: text('webs').array().notNull().default(sql`'{}'::text[]`),
@@ -29,10 +32,13 @@ export const usuario = pgTable('usuario', {
 })
 
 // PRIVADA. Datos personales del usuario que cambian sus cálculos (no son preferencias): la edad decide el tipo reducido
-// del ITP/AJD (menores de 35) y, más adelante, los avales públicos.
+// del ITP/AJD (menores de 35) y el plazo de la hipoteca; Finanzas, cuánto se puede permitir.
 export const perfil = pgTable('perfil', {
   usuarioId: integer('usuario_id').primaryKey().references(() => usuario.id, { onDelete: 'cascade' }),
-  nacimiento: date('nacimiento', { mode: 'string' }) // AAAA-MM-DD
+  nacimiento: date('nacimiento', { mode: 'string' }), // AAAA-MM-DD
+  // Sección Finanzas: compradores, ingresos, gastos, ahorros, ayudas e hipoteca (ver shared/utils/finanzas.ts). El
+  // nacimiento del primer titular es la columna de arriba. null = aún no ha empezado.
+  finanzas: jsonb('finanzas').$type<DatosFinanzas>()
 })
 
 export const anuncio = pgTable('anuncio', {

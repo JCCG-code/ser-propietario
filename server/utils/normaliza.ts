@@ -43,7 +43,7 @@ export interface ItemLeido {
 
 // --- Reglas de la app para Córdoba capital (no son ajustes del usuario) ---
 // Impuestos y gastos de la compra: shared/utils/coste.ts (costeCompra), que usa también la app.
-// Reforma orientativa por estado (€/m² construido) [E] — brain/calidad/07-costes-reforma.md
+// Reforma orientativa por estado (€/m² construido) [E] — brain/wiki/calidad/07-costes-reforma.md
 export const REFORMA_M2: Record<string, number> = { reformar: 650, actualizar: 250, buena: 80, reformado: 0, nueva: 0, desconocido: 150 }
 
 const sinTildes = (s: string | null | undefined) => (s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()

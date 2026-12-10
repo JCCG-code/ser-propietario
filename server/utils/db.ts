@@ -45,17 +45,22 @@ export function pesosDeSerie(): Pesos {
   }
 }
 
+// Perfil privado de un usuario (fecha de nacimiento y datos de Finanzas); undefined si aún no tiene
+export async function perfilDe(usuarioId: number) {
+  const [p] = await useDb().select().from(tablas.perfil).where(eq(tablas.perfil.usuarioId, usuarioId))
+  return p
+}
+
 // Ajustes de un usuario con su perfil privado (fecha de nacimiento)
 export async function ajustesDeUsuario(u: FilaUsuario): Promise<Ajustes> {
-  const [p] = await useDb().select().from(tablas.perfil).where(eq(tablas.perfil.usuarioId, u.id))
-  return ajustesDe(u, p?.nacimiento ?? null)
+  return ajustesDe(u, (await perfilDe(u.id))?.nacimiento ?? null)
 }
 
 export function ajustesDe(u: FilaUsuario, nacimiento: string | null = null): Ajustes {
   return {
     nacimiento,
     nombre: u.nombre,
-    presupuesto: { ideal: u.presupuestoIdeal, objetivo: u.presupuestoObjetivo, maximo: u.presupuestoMaximo },
+    presupuesto: { ideal: u.presupuestoIdeal, objetivo: u.presupuestoObjetivo, maximo: u.presupuestoMaximo, conAval: u.presupuestoConAval },
     reforma_tope_m2: u.reformaTopeM2,
     webs: u.webs,
     filtros: u.filtros,
@@ -67,7 +72,7 @@ export function motorDe(aj: Ajustes): Motor {
   return creaMotor(ranking as unknown as Barrio[], aj.pesos ?? pesosDeSerie(), aj.presupuesto, aj.filtros)
 }
 
-export async function guardaPerfil(usuarioId: number, cambios: { nacimiento?: string | null }) {
+export async function guardaPerfil(usuarioId: number, cambios: { nacimiento?: string | null, finanzas?: DatosFinanzas | null }) {
   await useDb().insert(tablas.perfil).values({ usuarioId, ...cambios })
     .onConflictDoUpdate({ target: tablas.perfil.usuarioId, set: cambios })
 }

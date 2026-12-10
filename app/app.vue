@@ -43,6 +43,7 @@ const enlaces = computed(() => [
   { label: 'Viviendas', to: '/', icon: 'i-lucide-house', active: route.path === '/' || route.path.startsWith('/viviendas') },
   { label: 'Motor', to: '/motor', icon: 'i-lucide-settings-2' },
   { label: 'Guía de calidad', to: '/calidad', icon: 'i-lucide-hammer', badge: { label: 'Pronto', color: 'neutral' as const, variant: 'subtle' as const, size: 'sm' as const } },
+  { label: 'Finanzas', to: '/finanzas', icon: 'i-lucide-wallet' },
   { label: 'Ajustes', to: '/ajustes', icon: 'i-lucide-sliders-horizontal' }
 ])
 </script>

@@ -49,7 +49,8 @@ const ESTADO_LISTA: Record<Exclude<EstadoLista, 'todos'>, { label: string, es: (
 const presupuestoItems = computed(() => [
   { label: 'Cualquier coste', value: 'todo' },
   { label: `Hasta ${euros(yo.value?.presupuesto.objetivo ?? 0)} (tu objetivo)`, value: 'ok' },
-  { label: `Hasta ${euros(yo.value?.presupuesto.maximo ?? 0)} (tu máximo)`, value: 'justo' }
+  { label: `Hasta ${euros(yo.value?.presupuesto.maximo ?? 0)} (tu máximo)`, value: 'justo' },
+  ...(yo.value?.presupuesto.conAval ? [{ label: `Hasta ${euros(yo.value.presupuesto.conAval)} (máximo con aval)`, value: 'aval' }] : [])
 ])
 const itemsHab = [{ label: 'Cualquiera', value: 'todas' }, { label: '3 o más', value: '3' }, { label: '4 o más', value: '4' }]
 const itemsM2 = [0, 90, 100, 120, 150].map(n => ({ label: n ? `Desde ${n} m²` : 'Cualquiera', value: n }))
@@ -70,7 +71,8 @@ const filtradas = computed(() => {
     if (soloExterior.value && v.exteriorEstado !== 'si') return false
     if (revisarExterior.value && v.exteriorEstado !== 'revisar') return false
     if (presupuesto.value === 'ok' && p.nivel !== 'ok') return false
-    if (presupuesto.value === 'justo' && p.nivel === 'fuera') return false
+    if (presupuesto.value === 'justo' && (p.nivel === 'fuera' || p.nivel === 'aval')) return false
+    if (presupuesto.value === 'aval' && p.nivel === 'fuera') return false
     // Dato ausente no descarta (como en los filtros de Ajustes)
     if (habMin.value !== 'todas' && p.hab != null && p.hab < Number(habMin.value)) return false
     if (m2Min.value && p.m2 != null && p.m2 < m2Min.value) return false
@@ -205,7 +207,7 @@ const chips = computed(() => [
   revisarExterior.value && { label: 'Exterior por revisar', quita: () => (revisarExterior.value = false) },
   soloGaraje.value && { label: 'Con cochera', quita: () => (soloGaraje.value = false) },
   conCambios.value && { label: 'Con cambios o avisos', quita: () => (conCambios.value = false) },
-  presupuesto.value !== 'todo' && { label: `Coste hasta ${euros((presupuesto.value === 'ok' ? yo.value?.presupuesto.objetivo : yo.value?.presupuesto.maximo) ?? 0)}`, quita: () => (presupuesto.value = 'todo') },
+  presupuesto.value !== 'todo' && { label: `Coste hasta ${euros(({ ok: yo.value?.presupuesto.objetivo, justo: yo.value?.presupuesto.maximo, aval: yo.value?.presupuesto.conAval })[presupuesto.value] ?? 0)}`, quita: () => (presupuesto.value = 'todo') },
   habMin.value !== 'todas' && { label: `${habMin.value}+ dorm.`, quita: () => (habMin.value = 'todas') },
   m2Min.value > 0 && { label: `≥ ${m2Min.value} m²`, quita: () => (m2Min.value = 0) },
   estadoLista.value !== 'todos' && { label: ESTADO_LISTA[estadoLista.value as Exclude<EstadoLista, 'todos'>].label, quita: () => (estadoLista.value = 'todos') },
