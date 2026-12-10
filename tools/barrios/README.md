@@ -13,7 +13,7 @@ Ejecutar desde la raíz del proyecto, en este orden. Requiere Python 3 y `shapel
 | 5 | `score.py data/processed/barrios` | `access.json`, `amen_stats.json`, `catastro_stats.json`, **`pesos.json`** | `processed/barrios/ranking.json`, `ranking.csv` | — |
 | 5a | `pedanias_dl.py data/processed/barrios data/raw/catastro/pedanias` | `access.json` | `raw/catastro/pedanias/*.xml` (108 teselas, radio ~1,5 km) | ~12 min |
 | 5b | `riesgo.py data/raw data/processed/barrios` | `raw/inundabilidad/*.json`, catastro, `ranking.json` (lista de zonas) | `processed/barrios/riesgo_stats.json` | — |
-| 6 | `fichas.py data/processed/barrios brain/barrios/fichas` | `ranking.json` | `brain/barrios/fichas/*.md` (no toca `data/`) | — |
+| 6 | `fichas.py data/processed/barrios data/processed/barrios/fichas` | `ranking.json` | `data/processed/barrios/fichas/*.md` | — |
 
 Correspondencia consulta → fichero OSM:
 

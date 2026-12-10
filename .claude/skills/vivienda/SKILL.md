@@ -20,7 +20,7 @@ Base de datos: PostgreSQL en Docker (`pnpm db:up`). Tablas en `server/db/schema.
 1. Leer el anuncio de la base de datos (tabla `anuncio`, columna `clave`) y la configuración del usuario (tabla `usuario`: presupuesto y `reforma_tope_m2`).
 2. Abrir el anuncio en Chrome y leer el texto completo, las características y la memoria de calidades si es obra nueva. Consultar el Catastro por dirección o referencia si se puede.
    - **Obra nueva de obranuevaencordoba: leer también el dossier comercial.** Está en la página de la promoción («Puedes descargarte el dossier comercial … clicando este enlace», suele ser un PDF de Dropbox). Trae las calidades detalladas (estructura, fachada, cubierta, ventanas, instalaciones), mucho más que la «Memoria de calidades» de una página, y los planos de todos los pisos con la letra pequeña (licencia, fase de venta). Si el usuario ya lo tiene en `Descargas`, usar esa copia: `pdftotext -layout` y leer las páginas de texto (los planos se reconocen por «SUPERFICIE ÚTIL VIVIENDA»). Si el dossier y la memoria se contradicen, anotarlo como pregunta.
-3. Aplicar `brain/calidad/criterio-evaluacion.md` completo: descartes, elementos A–E con 🟢🟡🔴❓, costes con `07-costes-reforma.md`, margen frente al presupuesto **del usuario** (§5 paso 4b) y lecciones (§7).
+3. Aplicar `brain/wiki/calidad/criterio-evaluacion.md` completo: descartes, elementos A–E con 🟢🟡🔴❓, costes con `07-costes-reforma.md`, margen frente al presupuesto **del usuario** (§5 paso 4b) y lecciones (§7).
 4. Escribir el análisis en un fichero temporal (en el scratchpad) con este formato y guardarlo con `node scripts/analisis.mjs <fichero>`:
    ```json
    {
@@ -36,7 +36,7 @@ Base de datos: PostgreSQL en Docker (`pnpm db:up`). Tablas en `server/db/schema.
    }
    ```
 5. La app lo muestra en la ficha de la vivienda al recargar.
-6. Si se aprende algo nuevo y general, añadirlo a `brain/` con su fuente.
+6. Si se aprende algo nuevo y general, entra en el brain con la skill `karpathy-llm-wiki` (*Ingest*, raíz `brain/`): la fuente a `brain/raw/calidad/` (si sale del propio análisis, un extracto con la clave del anuncio y la fecha) y la lección al artículo (`criterio-evaluacion.md` §7). Si me equivoqué en algo, a `brain/agente/errores.md`.
 
 ## 2. Añadir una web — `/vivienda añade <url>`
 

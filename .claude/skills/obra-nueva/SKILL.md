@@ -39,7 +39,7 @@ Busca **todas** las promociones de obra nueva que se venden ahora en Córdoba ca
    - Avisos: cooperativas, turísticos y las que no cumplen los mínimos.
    - Al final, la ruta del fichero y una lista «Fuentes:» con enlaces markdown.
    - No imprimir la lista entera si es larga: está en el fichero.
-9. Si una promoción interesa, el análisis a fondo de su anuncio va con `/vivienda analiza <clave>`, que se le da al usuario en un bloque de código. Lo que se aprenda y sea general va a `brain/calidad/criterio-evaluacion.md` §7.
+9. Si una promoción interesa, el análisis a fondo de su anuncio va con `/vivienda analiza <clave>`, que se le da al usuario en un bloque de código. Lo que se aprenda y sea general entra con la skill `karpathy-llm-wiki` (*Ingest*, raíz `brain/`): fuente en `brain/raw/calidad/` y lección en `brain/wiki/calidad/criterio-evaluacion.md` §7.
 
 ## Reglas
 

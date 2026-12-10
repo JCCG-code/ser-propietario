@@ -8,15 +8,17 @@ App personal para buscar y comprar vivienda en **Córdoba capital (España)**: c
 
 | Qué | Dónde | Léelo antes de tocarlo |
 |---|---|---|
-| Criterio de calidad constructiva (**fuente de verdad**) | `brain/calidad/` | `brain/calidad/README.md`, `criterio-evaluacion.md` |
-| Reglas de finanzas: bancos, impuestos, avales, gastos, mercado (con fuentes) | `brain/finanzas/` | `brain/finanzas/README.md` |
-| Ranking de barrios (el «motor») | `brain/barrios/`, `tools/barrios/`, `data/processed/barrios/` | `tools/barrios/README.md` |
+| **Brain** de Claude: wiki con fuentes (`raw/` inmutable → `wiki/` compilado) y registro del agente | `brain/` | `brain/README.md`, `brain/wiki/index.md` |
+| Decisiones, aprendizajes y errores del agente | `brain/agente/` | los tres, antes de empezar una tarea grande |
+| Criterio de calidad constructiva (**fuente de verdad**) | `brain/wiki/calidad/` | `brain/wiki/calidad/resumen.md`, `criterio-evaluacion.md` |
+| Reglas de finanzas: bancos, impuestos, avales, gastos, mercado (con fuentes) | `brain/wiki/finanzas/` | `brain/wiki/finanzas/resumen.md` |
+| Ranking de barrios (el «motor») | `brain/wiki/barrios/`, `tools/barrios/`, `data/processed/barrios/` | `tools/barrios/README.md` |
 | Datos descargados y derivados | `data/` | `data/README.md` |
 | App Nuxt 4 + Nuxt UI 4 | `app/` (páginas, componentes), `server/` (API, utils, db), `shared/utils/` (común a ambos) | — |
 | Base de datos (PostgreSQL + Drizzle) | `server/db/schema.ts`, migraciones en `server/db/migrations/` | — |
 | Escaneo de webs (extensión de Chrome) | `extension/` | `extension/README.md` |
 | Modelos 3D (Blender + visor web) | `modelos/`, `app/components/VisorPaseo.vue` | `modelos/README.md` |
-| Skills de Claude | `.claude/skills/` | `vivienda` (analiza, añade web), `obra-nueva` (repaso de promociones), `generate-blender-model`, `run-project` |
+| Skills de Claude | `.claude/skills/` | `vivienda` (analiza, añade web), `obra-nueva` (repaso de promociones), `generate-blender-model`, `run-project`, `karpathy-llm-wiki` (el brain; instalada con `npx skills`, ver `skills-lock.json`) |
 | Tests | `tests/` (vitest) | — |
 
 Búsquedas: `.ignore` deja fuera de Grep/Glob lo pesado (descargas, fixtures HTML, texturas, binarios 3D). Se puede leer igualmente dando la ruta.
@@ -30,8 +32,9 @@ Búsquedas: `.ignore` deja fuera de Grep/Glob lo pesado (descargas, fixtures HTM
 
 ## Reglas
 
-- **Calidad:** antes de analizar un anuncio, visita, obra nueva o reforma, partir de `brain/calidad/criterio-evaluacion.md`, las fichas `brain/calidad/0*.md` y `caso-referencia-casa-actual.md`. Lo nuevo que se investigue se **añade a `brain/calidad/`** con su fuente.
-- **`brain/`** es el brain de Claude: solo conocimiento duradero, denso, Markdown con frontmatter y tablas de columnas fijas (Nuxt Content). Distinguir **dato con fuente** de **estimación**. `privado: true` = no publicar. Las pruebas del sistema son temporales: lo aprendido pasa al brain y la prueba se borra.
+- **Calidad:** antes de analizar un anuncio, visita, obra nueva o reforma, partir de `brain/wiki/calidad/criterio-evaluacion.md`, las fichas `brain/wiki/calidad/0*.md` y `caso-referencia-casa-actual.md`. Lo nuevo que se investigue entra en `brain/wiki/calidad/` con su fuente (ver la regla del brain).
+- **`brain/`** es el brain de Claude (`brain/README.md`). Conocimiento con la skill **`karpathy-llm-wiki`**, raíz `brain/`: la fuente se guarda tal cual en `brain/raw/<tema>/` (inmutable) y se compila en `brain/wiki/<tema>/` (tablas de columnas fijas, **[F]** dato con fuente / **[E]** estimación, cada cifra literal en su raw, `> Privado: sí` = no publicar), con `wiki/index.md` y `wiki/log.md` al día. Comprobar con `python .claude/skills/karpathy-llm-wiki/scripts/check_evidence.py brain`. Solo conocimiento duradero: las pruebas del sistema se destilan y se borran.
+- **Registro del agente** (`brain/agente/`), sin esperar a que lo pidan y con fecha, entrada nueva arriba: `decisiones.md` cada decisión del usuario o mía sin preguntar (marcada «Claude» para que pueda revisarla); `aprendizajes.md` lo que conviene recordar del proyecto, las herramientas o el usuario; `errores.md` cada error mío, con su causa y qué hago ahora. Leerlos antes de una tarea grande. Nada personal del usuario: va a Git.
 - **`data/`** se puede modificar y regenerar libremente (2026-12-02). Las descargas de `data/raw/` son lentas: no repetirlas sin motivo.
 - **Un solo método de lectura de webs:** la extensión. Nada de curl, Python ni subagentes para leer webs de anuncios; una web nueva = un lector nuevo (`/vivienda añade <url>`). El escaneo gasta 0 tokens y solo lo lanza el usuario con «Escanear» (sin escaneo diario ni correo, 2026-12-04). Excepción: `/obra-nueva`, repaso de mercado a mano con Claude in Chrome cuando lo pide el usuario (2026-12-06).
 - **Nada personal en el código:** presupuesto, tope de reforma, filtros y pesos son configuración del usuario (tabla `usuario`, Ajustes). Los datos personales que cambian las cuentas (fecha de nacimiento → tipo de ITP/AJD) van en tablas **privadas** (`perfil`): fuera de `db.sql` y de Git, copia en `data/privado/`. Sí son de la app las reglas fiscales de Andalucía (`shared/utils/coste.ts`) y la reforma orientativa (`server/utils/normaliza.ts`).
@@ -52,7 +55,7 @@ Búsquedas: `.ignore` deja fuera de Grep/Glob lo pesado (descargas, fixtures HTM
 ## La app
 
 - **Lo principal son las viviendas** (`/`, una tarjeta por vivienda; ficha en `/viviendas/<id>`). El ranking de barrios es el motor del veredicto, en la pestaña secundaria «Motor». Sin mapa.
-- Otras secciones: Ajustes (`/ajustes`), Guía de calidad (pendiente: lenguaje llano en `content/`).
+- Otras secciones: Finanzas (`/finanzas`, cuánto te puedes permitir), Ajustes (`/ajustes`), Guía de calidad (pendiente: lenguaje llano en `content/`).
 - **Tablas:** comunes `anuncio` (clave `fuente:id`), `cambio`, `escaneo`; de cada usuario (cuelgan de `usuario`; de momento uno, sin inicio de sesión) `vivienda`/`vivienda_anuncio` (agrupación y marcas), `duplicado`, `analisis`; privada `perfil`. `anuncio.compra` lleva el coste con el impuesto general; el de cada usuario (su edad, cochera aparte) lo calcula `valora`.
 - **Misma casa en varios anuncios:** sugerencias que confirma el usuario (entre webs: mismos m², dormitorios y precio ±1 %; misma web: mismo precio, <500 m, m² ±10 %). Fotos iguales (huella dHash) → se juntan solas en segunda mano. Obra nueva: obranuevaencordoba da un anuncio por piso (con su plano) y el piso de idealista/fotocasa se empareja con su fila. A mano: juntar, separar, eliminar (= lista negra, en Ajustes) y anuncio principal, con Ctrl+Z / Ctrl+Y (`app/composables/useDeshacer.ts`).
 - No se guarda el texto de los anuncios (basta el enlace) ni se descargan sus fotos. Teléfono solo donde la web lo da sin registrarse (obranuevaencordoba).
@@ -68,6 +71,6 @@ Búsquedas: `.ignore` deja fuera de Grep/Glob lo pesado (descargas, fixtures HTM
 
 ## Pendiente
 
-- Sección **Finanzas** (`/finanzas`, diseño acordado 2026-12-09): fase 1 (investigación, `brain/finanzas/`) hecha; faltan 2) asistente y cuatro cifras, 3) «¿Te la financian?» por vivienda, 4) avales públicos automáticos.
+- Sección **Finanzas** (`/finanzas`, diseño acordado 2026-12-09): hechas la fase 1 (investigación, `brain/wiki/finanzas/`) y las entregas 2a (asistente por pasos y cuatro cifras de hoy, `shared/utils/finanzas.ts`; datos en `perfil.finanzas`, privados) y 2b (gráfica de 0 a 36 meses en precios de hoy con la fecha de compra, `proyecta`; «Usar estas cifras» pasa las de la fecha de compra si la hay; máximo con aval en Ajustes, `usuario.presupuesto_con_aval`, y nivel «Con aval» en la lista). Fase 3 hecha: «¿Te la financian?» en la ficha (`financiaVivienda`, `ViviendasFinanciacion`: cada nivel hoy o en qué mes, tasación −10 %, aviso de los 150.000 € del ITP) y la cuota en la tarjeta (`useFinanzas`). Lo que quedaba de la fase 3 (viviendas a tu alcance por mes, filtrar la lista por mes) se descarta: duplica lo que ya enseña la app (decisión del usuario, 2026-12-10). Fase 4 hecha: avales públicos (Junta e ICO) comprobados solos con `avalesPublicos` (datos nuevos en Ayudas: bruto anual, patrimonio neto, primera vivienda, empadronamiento, residencia, menores); la cifra con aval usa el mejor camino (Junta, ICO o familia) y dice cuál; el ICO deja de contar en 2028. Finanzas completa; queda revisar los requisitos de los avales y el interés de mercado cuando cambien.
 - v2: más webs (pisos.com, habitaclia, yaencontre, milanuncios, bancos), inicio de sesión y varios usuarios.
 - Guía de calidad en lenguaje llano y publicar en internet sin ficheros `privado: true`.

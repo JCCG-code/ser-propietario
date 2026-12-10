@@ -1,4 +1,4 @@
-# Genera brain/barrios/fichas/<slug>.md desde data/processed/barrios/ranking.json (no toca data/)
+# Genera data/processed/barrios/fichas/<slug>.md (una ficha por barrio, datos generados) desde data/processed/barrios/ranking.json
 import json, sys, re, unicodedata, os
 D, OUT = sys.argv[1], sys.argv[2]
 rows=json.load(open(f'{D}/ranking.json',encoding='utf-8'))
